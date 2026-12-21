@@ -12,7 +12,7 @@ select,input{background:var(--p3);border:1px solid var(--ln2);border-radius:8px;
 .top{height:52px;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--p2);border-bottom:1px solid var(--ln);flex:none}
 .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#5b54f0,#a855f7);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none}
 .ttl{position:relative;border-radius:5px;overflow:hidden}.ttl canvas{display:block;width:196px;height:36px;image-rendering:pixelated}
-.tabs{display:flex;gap:2px;margin-left:18px}.tabs button{border:0;background:none;height:52px;padding:0 12px;color:var(--mu);font-weight:550;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}.tabs button:hover{color:var(--ink)}.tabs button.on{color:#fff;border-color:var(--pri)}
+.tabs{display:flex;gap:0;margin-left:10px;min-width:0;overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none;border:0;background:none;height:52px;padding:0 10px;color:var(--mu);font-weight:550;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}.tabs button:hover{color:var(--ink)}.tabs button.on{color:#fff;border-color:var(--pri)}
 .lockb{font-size:10px;font-weight:600;color:var(--mu);background:var(--p3);border:1px solid var(--ln2);border-radius:4px;padding:0 5px;line-height:16px}
 .sp{flex:1}.who{display:flex;align-items:center;gap:8px;color:var(--ink2)}.av{width:26px;height:26px;border-radius:50%;background:#e8730c;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
 .btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--ln2);background:var(--p3);color:#dcdde1;font-weight:600;display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:#55565d;background:#2e2f34}
@@ -75,17 +75,48 @@ tbody tr:hover td{background:#ffffff04}
 .ch3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.chc{background:#141517;border:1px solid var(--ln);border-radius:10px;color:#fff;padding:10px 12px}.chc h5{margin:0 0 8px;font-size:12px;color:var(--mu);font-weight:600}.chc .k{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff10;font-size:12px}.chc .k b{font-size:15px}
 .tot td{font-weight:700;background:#1f2023}.best{outline:2px solid var(--ok);outline-offset:-2px}
 .must{color:var(--bad);font-weight:700;margin-left:4px}
+/* 制作规范 */
+.spec{flex:1;display:grid;grid-template-columns:190px 1fr;min-height:0}
+.snav{border-right:1px solid var(--ln);padding:16px 10px;background:var(--p2);display:flex;flex-direction:column;gap:2px}
+.snav h4{margin:0 8px 2px;font-size:14px;color:#fff}.snav small{margin:0 8px 12px;color:var(--mu);font-size:11px;display:block}
+.snav button{border:0;background:none;text-align:left;padding:8px 10px;border-radius:7px;color:var(--ink2);font-weight:550}.snav button:hover{background:#ffffff08}.snav button.on{background:var(--pri2);color:#fff}
+.sbody{overflow:auto;padding:20px 26px 50px;scrollbar-width:thin;scrollbar-color:#3a3b40 transparent}
+.sbody h2{margin:0 0 4px;font-size:19px;color:#fff}.sbody .lede{margin:0 0 14px;color:var(--mu)}
+.ratio{display:inline-flex;gap:8px;align-items:center;background:var(--p3);border:1px solid var(--ln2);border-radius:999px;padding:4px 12px;font-size:12px;margin-bottom:14px}.ratio b{color:#a8a3ff}
+.ok1{color:#6ee7a0}.bd1{color:#ff8a8a}.wn1{color:#ffd77a}
+.chipv{display:inline-block;font-size:11.5px;border-radius:5px;padding:2px 7px;margin:2px 4px 2px 0;line-height:1.5}.chipv.ok{background:var(--okb);color:#6ee7a0}.chipv.bd{background:var(--badb);color:#ff9b9b}.chipv.wn{background:var(--warnb);color:#ffd77a}.chipv.in{background:#2a2b30;color:#b5b7bd}
+.ov td{vertical-align:top;white-space:normal;line-height:1.5}.ov td:first-child{width:150px}.ov td b{display:block}.ov td small{color:var(--mu)}
+.blk{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:16px 18px;margin-bottom:16px}.blk h3{margin:0 0 4px;font-size:14px;color:#fff}.blk p{margin:0 0 10px;color:var(--mu);font-size:12.5px}
+.lufs svg{width:100%;height:220px;display:block;background:#121315;border-radius:8px}
+.lufs .rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.stat3{display:flex;gap:18px;font:12px ui-monospace,Consolas,monospace;color:var(--ink2);margin-top:8px}.stat3 b{color:#fff}
+.tl2{position:relative;height:66px;background:#121315;border-radius:8px;margin:6px 0 4px;overflow:hidden}.tl2 .tk{position:absolute;left:0;right:0;height:22px}.tl2 .tk.v{top:8px}.tl2 .tk.a{top:36px}
+.tl2 .sg{position:absolute;top:0;bottom:0;border-radius:4px}.tl2 .tk.v .sg{background:#3b3a7a}.tl2 .tk.a .sg{background:#1f6b45}.tl2 .lab{position:absolute;left:6px;font:10px ui-monospace,Consolas,monospace;color:#9b9da4;z-index:2}
+.tl2 .red{position:absolute;top:0;bottom:0;width:2px;background:#ff5f5f}
+.syl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.syl button{border:1px solid var(--ln2);background:var(--p3);color:var(--ink2);border-radius:8px;padding:6px 10px;font-size:12px}.syl button.on{border-color:var(--pri);color:#fff;background:var(--pri2)}
+.sylbar{position:relative;height:28px;background:#121315;border-radius:6px;overflow:hidden;margin-top:6px}.sylbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3ccf7e,#2a9d63)}.sylbar i.over{background:linear-gradient(90deg,#f5a524,#ff5f5f)}.sylbar .red{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.85}.sylbar span{position:absolute;right:8px;top:5px;font:11px ui-monospace,Consolas,monospace;color:#fff}
+.es1{font:15px/1.5 Inter,sans-serif;color:#fff;background:#121315;border-radius:8px;padding:10px 12px;margin-top:8px}
+.sl{display:grid;grid-template-columns:130px 1fr 110px;gap:12px;align-items:center;margin:10px 0}.sl label{color:var(--ink2);font-size:12.5px}.sl input{accent-color:var(--pri)}.sl b{font:600 13px ui-monospace,Consolas,monospace;color:#fff;text-align:right}
+.vd{display:grid;gap:6px;margin-top:10px}.vd div{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;background:#121315;border-radius:8px;padding:8px 10px}.vd div i{font-style:normal;flex:none}
+.bri{display:grid;grid-template-columns:repeat(2,150px) 1fr;gap:14px;align-items:start}.bri figure{margin:0}.bri img{width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;image-rendering:pixelated;display:block;background:#000}.bri figcaption{font-size:11.5px;color:var(--mu);margin-top:4px;text-align:center}
+.phones{display:grid;grid-template-columns:repeat(3,190px);gap:18px}.ph{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;border:3px solid #2c2d32}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;filter:brightness(.8)}
+.ph .big{position:absolute;left:8%;right:8%;top:34%;text-align:center;font:900 22px/1.1 Inter,sans-serif;color:#fff;text-shadow:0 3px 0 #e8590c,0 0 18px #000;transform:rotate(-4deg)}.ph .stk{position:absolute;right:10%;top:22%;background:#ffd23f;color:#111;font:800 11px Inter,sans-serif;padding:3px 7px;border-radius:6px;transform:rotate(8deg)}
+.ph .card2{position:absolute;left:8%;right:8%;bottom:16%;background:#fff;border-radius:12px;padding:10px;color:#111;font:11px Inter,sans-serif}.ph .card2 b{display:block;font-size:20px}.ph .card2 i{display:block;height:5px;border-radius:3px;background:#e5e7eb;margin:8px 0;position:relative}.ph .card2 i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;background:#16a34a;border-radius:3px}.ph .card2 u{display:block;text-decoration:none;text-align:center;background:#16a34a;color:#fff;border-radius:7px;padding:5px;font-weight:700}
+.ph .sub{position:absolute;left:6%;right:6%;bottom:10%;text-align:center;font:600 12px Inter,sans-serif;color:#fff;background:#0009;padding:3px 4px;border-radius:3px}
+.ph .bdg{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px}.ph .bdg.ok{background:#173524;color:#6ee7a0}.ph .bdg.bd{background:#3d1f22;color:#ff9b9b}
+.ar2{display:flex;gap:18px;align-items:flex-end;margin-top:6px}.ar2 .fr{background:#121315;border:1px solid var(--ln2);border-radius:8px;display:grid;place-items:center;color:var(--ink2);font:600 12px Inter,sans-serif;text-align:center;padding:6px}
 .locked{position:relative;flex:1;min-height:0;overflow:hidden}.locked .ghost{filter:blur(7px) saturate(.4);opacity:.35;pointer-events:none;padding:20px 24px}
 .locked .gate{position:absolute;inset:0;display:grid;place-items:center}.gate>div{width:420px;text-align:center;background:var(--p2);border:1px solid var(--ln2);border-radius:14px;padding:26px 28px;box-shadow:0 20px 60px #000a}
 .gate .ico{width:44px;height:44px;margin:0 auto 12px;border-radius:12px;background:var(--p3);display:grid;place-items:center;font-size:20px}.gate h3{margin:0 0 6px;font-size:16px}.gate p{margin:0 0 4px;color:var(--mu)}
 </style></head>
 <body>
 <div class="top"><div class="logo">fl</div><div class="ttl" title="工作区信息已打码"><canvas id="ttlm" width="33" height="6" aria-label="工作区信息（已打码）"></canvas></div>
-<nav class="tabs" id="tabs"><button data-p="flow" class="on">编排</button><button data-p="eval">模型评测</button><button data-p="review">素材复盘</button><button data-p="dam">DAM 选型</button><button data-p="remix">自动混剪</button><button data-p="perf">素材 × 投放 <span class="lockb">安全起见不让做</span></button></nav>
+<nav class="tabs" id="tabs"><button data-p="flow" class="on">编排</button><button data-p="spec">制作规范</button><button data-p="eval">模型评测</button><button data-p="review">素材复盘</button><button data-p="dam">DAM 选型</button><button data-p="remix">自动混剪</button><button data-p="perf">素材 × 投放 <span class="lockb">安全起见不让做</span></button></nav>
 <span class="sp"></span><div class="who"><span class="muted">已保存 · 2 分钟前</span><span class="av">J</span></div></div>
 <main>
 <section class="pane on" id="p-flow"><div class="canvas" id="cv"><div class="bar"><select id="brief"></select><button class="btn pri" id="run">▶ 运行</button><button class="btn" id="reset">重置</button><span class="sp"></span><span class="ver">Skill：钩子库 v3 · 西语本地化 v2 · 分镜模板 v5</span></div><svg class="edges" id="edges"></svg><div id="nodes"></div><div class="log" id="log"></div></div>
 <aside class="side"><h3 id="sh">节点详情</h3><div class="sb" id="sb"></div></aside></section>
+<section class="pane" id="p-spec"><div class="spec" id="spec"></div></section>
 <section class="pane" id="p-eval"><div class="page" id="eval"></div></section>
 <section class="pane" id="p-review"><div class="page" id="review"></div></section>
 <section class="pane" id="p-dam"><div class="page" id="dam"></div></section>
@@ -146,13 +177,13 @@ function steps(b) {
   const br = ['avatar', 'scene', 'screen'][b.route];
   return [
     ['brief', 'g', `brief 已载入：${b.k} · 主钩子「${b.hook}」 · 合规模板 ${b.mk}-2026Q3`, '0.2s'],
-    ['rag', 'g', `检索竞品库 4,812 条 + 自有高表现 312 条 → 取 Top 8（同市场、同钩子、在投 > 14 天）`, '1.8s · 8 条'],
+    ['rag', 'g', `检索竞品库 4,812 条 + 自有高表现 312 条 → 取 Top 8（同市场、同钩子、在投 > 14 天）；命中跨期候选模板 T6「合规安全 / 费用透明长片」`, '1.8s · 8 条'],
     ['script', 'g', `生成 3 个脚本变体（es-${b.mk}），已替换为本地说法：quincena / lana / chamba 按市场取舍`, '6.4s · 3 版'],
     ['board', 'g', '拆成 4 个镜头模块：Hook 0–3s / Pain 3–8s / Solution 8–20s / CTA 20–25s', '2.1s · 12 镜'],
     ['route', 'g', `路由：Hook/Pain → ${['数字人口播', '场景生成', '录屏合成'][b.route]}；CTA → 录屏合成；其余跳过`, '0.1s'],
     [br, 'g', `${['平台 B 数字人：角色「Mariana v2」，西语口型', '平台 F 图生视频：角色参考图 ×3，保持人物一致', 'FFmpeg 模板：App 演示录屏 + 金额动效'][b.route]} → 3 条初剪`, ['42s · ¥5.4', '1m12s · ¥9.0', '18s · ¥0'][b.route]],
     ['edit', 'g', '合成 3 条 1080×1920，字幕在安全区内，末帧 CTA 按钮统一', '24s · 3 条'],
-    ['qa', 'y', '自动质检：2 条通过；1 条字幕把「días」写成「dias」→ 已自动修正；金额 / 期限 / 免责声明齐全', '9s · 1 处修正']
+    ['qa', 'y', '自动质检（按制作规范）：响度 -13.2 LUFS、第一帧开口、口播占比 93% 通过；1 条字幕把「días」写成「dias」→ 已自动修正；1 条尾板静音 3.4 s → 已补垫音；金额 / 期限 / 免责声明齐全', '9s · 2 处修正']
   ];
 }
 function run(from = 0, why = '') {
@@ -173,7 +204,7 @@ function run(from = 0, why = '') {
 }
 const NODEINFO = {
   brief: b => `<div class="kv"><span>市场</span><b>${b.mk}</b></div><div class="kv"><span>主钩子</span><b>${b.hook}</b></div><div class="kv"><span>时长</span><b>20–25s · 9:16</b></div><div class="kv"><span>合规模板</span><b>${b.mk}-2026Q3（金额 / 期限 / 年化 / 免责）</b></div><div class="code">受众：25–40 岁，月底现金紧\n禁用：保证放款、0 风险、对比银行贬低</div>`,
-  rag: () => `<div class="kv"><span>知识源</span><b>竞品素材库 · 自有高表现素材 · 合规词表</b></div><div class="kv"><span>召回</span><b>向量 + 关键词混合 · Top 8</b></div><div class="kv"><span>过滤</span><b>同市场 · 同钩子 · 在投 &gt; 14 天</b></div><div class="thumbs">${[2, 8, 13, 19, 24].map(a => `<img src="${F(a, 0)}" alt="">`).join('')}</div><p class="muted">参考素材画面已打码。</p>`,
+  rag: () => `<div class="kv"><span>知识源</span><b>竞品素材库 · 自有高表现素材 · 爆款模板库 · 合规词表</b></div><div class="kv"><span>模板</span><b>T6 / T5 / T1 / T11（跨期候选）</b></div><div class="kv"><span>召回</span><b>向量 + 关键词混合 · Top 8</b></div><div class="kv"><span>过滤</span><b>同市场 · 同钩子 · 在投 &gt; 14 天</b></div><div class="thumbs">${[2, 8, 13, 19, 24].map(a => `<img src="${F(a, 0)}" alt="">`).join('')}</div><p class="muted">参考素材画面已打码。</p>`,
   script: b => `<div class="kv"><span>Skill</span><b>钩子库 v3 · 西语本地化 v2</b></div><div class="kv"><span>模型</span><b>文本模型 · 温度 0.8</b></div><div class="code">V1 Hook：¿Otra vez sin lana a fin de mes?\nV2 Hook：Le pedí a mi jefe que me adelantara la quincena…\nV3 Hook：3 pasos y el dinero ya está en tu cuenta</div><p class="muted">本地化只按 ${b.mk} 的说法改，不混用其他市场俚语。</p>`,
   board: () => `<div class="code">01 Hook     0–3s   真人正脸 · 提问\n02 Pain     3–8s   月底账单 · 特写\n03 Solution 8–20s  App 三步申请 · 录屏\n04 CTA      20–25s 按钮 + 金额 / 期限字幕</div>`,
   route: () => `<div class="code">if shot.type == "talking_head": 平台 B\nelif shot.type == "scene": 平台 F\nelse: FFmpeg 模板（录屏 / 动效）</div><p class="muted">路由规则来自「模型评测」的选型结论。</p>`,
@@ -181,7 +212,7 @@ const NODEINFO = {
   scene: () => `<div class="kv"><span>平台</span><b>平台 F（匿名）</b></div><div class="kv"><span>一致性</span><b>角色参考图 ×3 + 种子固定</b></div><div class="kv"><span>单条成本</span><b>≈ ¥3.0</b></div>`,
   screen: () => `<div class="kv"><span>工具</span><b>FFmpeg 模板</b></div><div class="kv"><span>素材</span><b>App 演示录屏 · 金额动效模板</b></div><div class="kv"><span>成本</span><b>¥0</b></div>`,
   edit: () => `<div class="code">ffmpeg -i v1.mp4 -i vo_es.wav -vf "subtitles=v1.ass:force_style='MarginV=320'" ...</div><div class="kv"><span>字幕安全区</span><b>底部 320px 内不放字</b></div>`,
-  qa: () => `<div class="kv"><span>合规</span><b>金额 · 期限 · 年化 · 免责声明</b></div><div class="kv"><span>文字</span><b>字幕 OCR 对照脚本</b></div><div class="kv"><span>口型</span><b>偏移 &gt; 120ms 打回</b></div><p class="muted">自动质检拿不准的，交给下一步人工审核。</p>`,
+  qa: () => `<div class="kv"><span>合规</span><b>金额 · 期限 · 年化 · 免责声明</b></div><div class="kv"><span>文字</span><b>字幕 OCR 对照脚本</b></div><div class="kv"><span>口型</span><b>偏移 &gt; 120ms 打回</b></div><div class="kv"><span>声音</span><b>-13 LUFS ±0.5 · 峰值 ≤ -1.5 dBTP · 起伏 &lt; 3 LU</b></div><div class="kv"><span>开口</span><b>第一帧开口 · 口播占比 ≥ 90%（VO）</b></div><div class="kv"><span>节奏 / 画面</span><b>按包和方向查时长、切镜、静屏、亮度</b></div><p class="muted">阈值全部来自「制作规范」页；拿不准的交给下一步人工审核。<a href="#" class="go-spec" style="color:#a8a3ff">看制作规范 →</a></p>`,
   out: () => `<div class="kv"><span>入库</span><b>DAM · 竞品素材 / 自有 / ${B().mk}</b></div><div class="kv"><span>标签</span><b>市场 · 钩子 · 模块 · 模型 · 批次</b></div><div class="kv"><span>推送</span><b>投放排期表 · 下周一</b></div>`
 };
 function select(k) {
@@ -198,9 +229,121 @@ function select(k) {
   }
   $('#sb').innerHTML = (NODEINFO[k] || (() => ''))(B()) + (k === 'brief' ? '' : `<p class="muted">点画布上其他节点看配置。</p>`);
 }
+$('#sb').addEventListener('click', e => { if (e.target.closest('.go-spec')) { e.preventDefault(); document.querySelector('[data-p=spec]').click(); } });
 nodesEl.onclick = e => { const n = e.target.closest('.node'); if (n) select(n.dataset.k); };
 $('#run').onclick = () => run(); $('#reset').onclick = reset; $('#brief').onchange = reset;
 reset();
+
+// ---------- 制作规范：从竞品和我方素材的技术指标反推，给剪辑 / 拍摄同学照着做 ----------
+// 结构照内部的《MX 视频制作技术规范》；包名换成 A / B 包，示例画面用打了码的关键帧，声音是浏览器现场合成的噪声。
+const SP = { sec: 'ov', flt: '全部', curve: 'A', syl: 1, rule: 'A·AEO', cut: [28, .07, 16], bri: [109, 115, 15.4] };
+const RULES = [
+  ['响度与峰值', '通用底线', ['ok', '-13 LUFS · 限幅 -1.5 dBTP'], ['ok', '-13 LUFS · 限幅 -1.5 dBTP'], ['bd', '峰值冲过 -1 dBTP 会炸音 → 挂真峰值限幅'], ['bd', '现状偏轻 < -16 LUFS → 拉到 -13 ~ -14'], 'lufs'],
+  ['响度起伏', '分包 / 分方向', ['ok', 'AEO：起伏 < 3.0 LU'], ['ok', 'AEO：起伏 < 3.0 LU'], ['wn', 'VO：尾板别静音，垫口播或音效'], ['wn', 'VO：尾板别静音，垫口播或音效'], 'lufs'],
+  ['开口时机', '通用底线', ['ok', '第 0.0 秒出声'], ['ok', '第 0.0 秒出声'], ['bd', '晚于 0.2 s 开口 / 前 3 秒纯音乐'], ['bd', '晚于 0.2 s 开口 / 前 3 秒纯音乐'], 'vo'],
+  ['口播占比', '分包 / 分方向', ['ok', 'AEO：≥ 80%'], ['ok', 'AEO：≥ 80%'], ['ok', 'VO：≥ 90%（80–89% 偏松 ❌）'], ['ok', 'VO：≥ 90%（80–89% 偏松 ❌）'], 'vo'],
+  ['前 3 秒语速', '通用底线', ['ok', '15–20 个西语音节'], ['ok', '15–20 个西语音节'], ['bd', '≥ 26 音节读不完，别硬加速'], ['bd', '≥ 26 音节读不完，别硬加速'], 'vo'],
+  ['时长 · 切镜 · 静屏', '分包 / 分方向', ['ok', '静屏 < 20% · 硬切 < 0.10'], ['ok', '短片 < 25s · 硬切 < 0.10（0.10–0.20 ❌）'], ['ok', '16–25s 短片 · 静屏 20–40%（≥ 35s ❌）'], ['ok', '35–45s 长片 · 切镜 0.10–0.20（< 25s ❌）'], 'cut'],
+  ['亮度与色彩', '分包 / 分方向', ['wn', '整体偏暗（≈109）→ 补光到 125–150'], ['wn', '开头偏暗（−12）→ 提亮前 3 秒'], ['bd', '只把前 3 秒打爆（≥ +8）'], ['ok', '饱和度 15–20，> 21 显假'], 'bri'],
+  ['字幕与画幅', '通用底线', ['ok', '关键词大字 / 真人 + 额度卡'], ['ok', '关键词大字 / 真人 + 额度卡'], ['bd', '空墙干讲 + 底部逐句流水字幕'], ['wn', '横屏固定 20–30%，原生横构图'], 'sub']
+];
+const COLS = ['A 包 · AEO（3 成）', 'B 包 · AEO（3 成）', 'A 包 · VO（7 成）', 'B 包 · VO（7 成）'];
+const SECS = [['ov', '总览'], ['lufs', '响度与起伏'], ['vo', '开口与口播'], ['cut', '剪辑节奏'], ['bri', '亮度与色彩'], ['sub', '字幕与画幅']];
+const ICON = { ok: '✅', bd: '❌', wn: '⚠️', in: 'ℹ️' };
+// 响度曲线：0.5 秒一点，30 秒
+const CURVES = (() => { const r = rng(77), n = 60, mk = f => Array.from({ length: n }, (_, i) => +(f(i / 2) + (r() - .5) * 1.1).toFixed(2));
+  return { S: ['稳态参考 ✅', mk(t => -13.3)], A: ['反例 A · 前瘦中鼓尾塌', mk(t => t < 6 ? -19 + t : t < 22 ? -10.5 : -10.5 - (t - 22) * 1.6)], B: ['反例 B · 静音尾板拉垮起伏', mk(t => t < 26 ? -13 : -42)], C: ['反例 C · 静音坑 + 炸尾', mk(t => t > 8 && t < 11 ? -33 : t > 27 ? -7.5 : -13.6)] }; })();
+const integ = a => 10 * Math.log10(a.reduce((s, x) => s + Math.pow(10, x / 10), 0) / a.length);
+const lra = a => { const g = a.filter(x => x > integ(a) - 20).sort((x, y) => x - y); return g[Math.floor(g.length * .95) - 1] - g[Math.floor(g.length * .1)]; };
+const syllables = t => (t.toLowerCase().match(/[aeiouáéíóúü]+/g) || []).length;
+const SYL = [['偏慢', '¿Te falta dinero? Pídelo hoy mismo.'], ['推荐', '¿Te falta para la renta? Pide diez mil pesos en minutos.'], ['上限', 'Mamá, otra vez se rompió el refri y no me alcanza para la quincena.'], ['过快', 'Hola, soy Mariana y te voy a contar cómo conseguí dinero para pagar la renta sin hacer filas.']];
+let ac, src;
+function noisePlay(arr, onT, onEnd) {
+  try { ac = ac || new AudioContext(); } catch (e) { toast('这台设备放不了声音'); return; }
+  if (src) { try { src.stop(); } catch (e) {} }
+  const dur = 10, sr = ac.sampleRate, buf = ac.createBuffer(1, sr * dur, sr), d = buf.getChannelData(0); let b0 = 0, b1 = 0, b2 = 0;
+  for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; b0 = .99765 * b0 + w * .099046; b1 = .963 * b1 + w * .2965164; b2 = .57 * b2 + w * 1.0526913; d[i] = (b0 + b1 + b2 + w * .1848) * .11; }
+  src = ac.createBufferSource(); src.buffer = buf; const g = ac.createGain(); src.connect(g).connect(ac.destination);
+  const t0 = ac.currentTime + .05; arr.forEach((v, i) => g.gain.setValueAtTime(Math.pow(10, (v + 13) / 20) * .5, t0 + i * dur / arr.length));
+  src.start(t0); const st = performance.now(); const tick = () => { const p = (performance.now() - st) / 1000 / dur; if (p >= 1 || !src) { onEnd(); return; } onT(p); requestAnimationFrame(tick); }; tick();
+  src.onended = () => { src = null; };
+}
+function drawSpec() {
+  const el = $('#spec');
+  el.innerHTML = `<nav class="snav"><h4>MX 制作规范</h4><small>A 包 · B 包 · 给剪辑和拍摄同学</small>${SECS.map(([k, n]) => `<button data-s="${k}" class="${SP.sec === k ? 'on' : ''}">${n}</button>`).join('')}<small style="margin-top:auto">阈值从竞品库和我方素材的技术指标对照里反推；「自动质检」节点按这张表卡。</small></nav><div class="sbody" id="sbody"></div>`;
+  el.querySelector('.snav').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { SP.sec = b.dataset.s; if (src) { try { src.stop(); } catch (x) {} src = null; } drawSpec(); } };
+  const B = $('#sbody'), sec = SP.sec;
+  if (sec === 'ov') {
+    const rows = RULES.filter(r => SP.flt === '全部' || r[1] === SP.flt);
+    B.innerHTML = `<h2>MX 视频制作技术规范</h2><p class="lede">后续按 AEO（3 成）: VO（7 成）配比制作。点任意一行进对应的可视化参考页。</p><div class="ratio">制作配比：<b>AEO 3 成</b> · <b>VO 7 成</b></div>
+    <div class="row2" style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div class="seg" id="flt">${['全部', '通用底线', '分包 / 分方向'].map(x => `<button class="${SP.flt === x ? 'on' : ''}">${x}</button>`).join('')}</div><span class="muted">${rows.length} 项 · <span class="ok1">✅ 推荐照做</span> · <span class="bd1">❌ 避开踩雷</span> · <span class="wn1">⚠️ 需留心</span></span></div>
+    <div class="box"><table class="ov"><thead><tr><th>制作项</th>${COLS.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr style="cursor:pointer" data-go="${r[6]}"><td><b>${r[0]}</b><small>${r[1]}</small></td>${r.slice(2, 6).map(([k, x]) => `<td><span class="chipv ${k}">${ICON[k]} ${x}</span></td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    $('#flt').onclick = e => { const b = e.target.closest('button'); if (b) { SP.flt = b.textContent; drawSpec(); } };
+    B.querySelector('tbody').onclick = e => { const t = e.target.closest('[data-go]'); if (t) { SP.sec = t.dataset.go; drawSpec(); } };
+  } else if (sec === 'lufs') {
+    const [name, arr] = CURVES[SP.curve], ref = CURVES.S[1], W = 860, H = 220, x = i => 40 + i * (W - 60) / 59, y = v => 14 + (-(v) - 5) / 40 * (H - 34);
+    const path = a => a.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+    B.innerHTML = `<h2>声音标准：拉够音量、防破音、全程压稳</h2><p class="lede">核心看三个混音参数：综合响度（LUFS）、真实峰值（dBTP）、响度起伏（LU）。导出统一设为 <b>-13 LUFS · 容差 0.5 LU · 限幅 -1.5 dBTP</b>。</p>
+    <div class="blk lufs"><h3>响度起伏对照（同样往 -13 LUFS 推，稳态 vs 忽大忽小）</h3><p>AEO 方向要求响度起伏 &lt; 3.0 LU。点「试听」用噪声模拟两条片子的音量走势（10 秒压缩回放）。</p>
+    <div class="rw">${Object.entries(CURVES).filter(([k]) => k !== 'S').map(([k, [n]]) => `<button class="btn ${SP.curve === k ? 'pri' : ''}" data-c="${k}">${n}</button>`).join('')}<span class="sp"></span><button class="btn" id="pl1">▶ 试听稳态</button><button class="btn" id="pl2">▶ 试听反例</button></div>
+    <svg viewBox="0 0 ${W} ${H}" id="lsv"><rect x="40" y="${y(-12.5)}" width="${W - 60}" height="${y(-14) - y(-12.5)}" fill="#3ccf7e22"/>${[-10, -20, -30, -40].map(v => `<line x1="40" x2="${W - 20}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff12"/><text x="6" y="${y(v) + 4}" fill="#6b6d74" font-size="10">${v}</text>`).join('')}<text x="${W - 22}" y="${y(-13) - 6}" fill="#3ccf7e" font-size="10" text-anchor="end">目标 -13 ~ -14 LUFS</text>
+    <path d="${path(ref)}" stroke="#3ccf7e" stroke-width="2" fill="none"/><path d="${path(arr)}" stroke="#ff7a7a" stroke-width="2" fill="none"/><line id="ph" x1="40" x2="40" y1="8" y2="${H - 14}" stroke="#fff" stroke-width="1.5" opacity="0"/>${[0, 10, 20, 30].map(t => `<text x="${x(t * 2 - (t ? 1 : 0))}" y="${H - 2}" fill="#6b6d74" font-size="10">${t}s</text>`).join('')}</svg>
+    <div class="stat3"><span><i style="color:#3ccf7e">━</i> 上轨 · 稳态：<b>${integ(ref).toFixed(1)} LUFS</b> · 起伏 <b>${lra(ref).toFixed(1)} LU</b></span><span><i style="color:#ff7a7a">━</i> 下轨 · ${name}：<b>${integ(arr).toFixed(1)} LUFS</b> · 起伏 <b class="${lra(arr) < 3 ? 'ok1' : 'bd1'}">${lra(arr).toFixed(1)} LU</b></span></div></div>
+    <div class="blk"><h3>按包补的重点</h3><div class="vd"><div><i>❌</i><span><b>B 包</b>现状大多偏轻（&lt; -16 LUFS），外放容易听不清 → 拉到 -13 ~ -14 LUFS ✅</span></div><div><i>❌</i><span><b>A 包</b>峰值冲过 -1 dBTP 容易在手机上炸音削波 → 总轨最后挂真峰值限幅器 ✅</span></div><div><i>⚠️</i><span>PR 导出勾「响度标准化」只能整体调大调小，压不平忽大忽小；要先在时间轴里做压缩和增益平衡。</span></div></div></div>`;
+    B.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { SP.curve = b.dataset.c; drawSpec(); });
+    const ph = $('#ph'), go = a => noisePlay(a, p => { ph.setAttribute('opacity', 1); ph.setAttribute('x1', x(p * 59)); ph.setAttribute('x2', x(p * 59)); }, () => ph.setAttribute('opacity', 0));
+    $('#pl1').onclick = () => go(ref); $('#pl2').onclick = () => go(arr);
+  } else if (sec === 'vo') {
+    const tl = (start, gaps, pct) => { const segs = []; let t = start; gaps.forEach(([len, gap]) => { segs.push([t, len]); t += len + gap; }); return `<div class="tl2"><span class="lab" style="top:12px">V1</span><span class="lab" style="top:40px">A1 口播</span><div class="tk v"><span class="sg" style="left:0;width:100%"></span></div><div class="tk a">${segs.map(([a, l]) => `<span class="sg" style="left:${a / 20 * 100}%;width:${l / 20 * 100}%"></span>`).join('')}</div><span class="red" style="left:${3 / 20 * 100}%"></span></div><div class="muted">${start ? `<span class="bd1">❌ 晚开口 ${start}s</span>` : '<span class="ok1">✅ 0.0s 开口</span>'} · 口播占比 <b class="${pct >= 90 ? 'ok1' : 'bd1'}">${pct}%</b> · 红线 = 第 3 秒</div>`; };
+    const [lv, txt] = SYL[SP.syl], n = syllables(txt), sec3 = n / 6.2;
+    B.innerHTML = `<h2>第一帧直接开口，剪净句间停顿</h2><p class="lede">控制三个节奏点：口播首段开始（0 s 直接开口）、口播占比（VO ≥ 90%）、前 3 秒西语音节（15–20）。</p>
+    <div class="blk"><h3>时间轴对照（20 秒片）</h3><p>把第一句前面的气口、纯音乐前奏和无声空镜全部剪掉；句间超过 0.3 秒的换气空白也剪干净，不用把人声加速。</p>${tl(.85, [[3.1, .6], [2.8, .5], [3.4, .7], [2.6, .4], [3.9, 0]], 84)}<div style="height:12px"></div>${tl(0, [[3.6, .15], [3.2, .2], [3.9, .2], [3.1, .15], [5.4, 0]], 94)}</div>
+    <div class="blk"><h3>前 3 秒西语音节</h3><p>按音节算比按词数准。推荐 15–20 个（约 5–6.5 音节 / 秒），听着清楚、不赶不拖；少于 15 冷场，超过 22 三秒读不完。</p>
+    <div class="syl" id="syl">${SYL.map(([l, t], i) => `<button class="${i === SP.syl ? 'on' : ''}" data-i="${i}">${l} · ${syllables(t)} 音节</button>`).join('')}<button id="say" class="btn">▶ 浏览器朗读</button></div>
+    <div class="es1">${esc(txt)}</div><div class="sylbar"><i class="${sec3 > 3 ? 'over' : ''}" style="width:${Math.min(100, sec3 / 4.5 * 100)}%"></i><span class="red" style="left:${3 / 4.5 * 100}%"></span><span>${n} 音节 · 正常语速约 ${sec3.toFixed(2)} s${sec3 > 3 ? ' · 3 秒读不完' : ''}</span></div>
+    <p class="muted" style="margin-top:8px">${n < 15 ? '<span class="wn1">⚠️ 偏慢，开场冷</span>' : n <= 20 ? '<span class="ok1">✅ 推荐区间</span>' : n <= 22 ? '<span class="wn1">⚠️ 压线，读快了听不清</span>' : '<span class="bd1">❌ 过快：别硬挤进 3 秒，删词</span>'}</p></div>`;
+    $('#syl').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { SP.syl = +b.dataset.i; drawSpec(); } };
+    $('#say').onclick = () => { try { const u = new SpeechSynthesisUtterance(txt); u.lang = 'es-MX'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) { toast('这台设备不支持朗读'); } };
+  } else if (sec === 'cut') {
+    const [du, cu, ho] = SP.cut, r = SP.rule;
+    const V = []; const add = (k, x) => V.push([k, x]);
+    if (r === 'A·AEO') { add(ho < 20 ? 'ok' : 'bd', `最长静屏 ${ho}% ${ho < 20 ? '< 20%' : '≥ 20%：靠贴片、额度卡、动效每 3–5 秒给画面一点变化'}`); add(cu < .1 ? 'ok' : 'wn', `硬切 ${cu.toFixed(2)} 次/秒 ${cu < .1 ? '：镜头稳住' : '：A 包 AEO 建议少切'}`); add('in', `时长 ${du}s`); }
+    if (r === 'B·AEO') { add(du < 25 ? 'ok' : 'bd', `时长 ${du}s ${du < 25 ? '< 25s 短片' : '：B 包 AEO 要短片（< 25s）'}`); add(cu < .1 ? 'ok' : 'bd', `硬切 ${cu.toFixed(2)} 次/秒 ${cu < .1 ? '< 0.10' : cu < .2 ? '：0.10–0.20 中频切镜，严禁' : '：碎切'}`); add(ho >= 20 && ho <= 40 ? 'ok' : 'wn', `最长静屏 ${ho}% ${ho < 20 ? '：太碎，留点完整展示的呼吸感' : ho > 40 ? '：太僵' : ''}`); }
+    if (r === 'A·VO') { add(du >= 16 && du <= 25 ? 'ok' : du >= 35 ? 'bd' : 'wn', `时长 ${du}s ${du >= 16 && du <= 25 ? '：16–25s 短片' : du >= 35 ? '：≥ 35s 太长' : '：偏离 16–25s'}`); add(ho >= 20 && ho <= 40 ? 'ok' : 'wn', `最长静屏 ${ho}% ${ho >= 20 && ho <= 40 ? '：20–40% 最自然，真人不用刻意僵住' : ''}`); add('in', `硬切 ${cu.toFixed(2)} 次/秒`); }
+    if (r === 'B·VO') { add(du >= 35 && du <= 45 ? 'ok' : (du <= 25 || du > 45) ? 'bd' : 'wn', `时长 ${du}s ${du >= 35 && du <= 45 ? '：35–45s 长片，能讲清额度、流程和场景' : du > 45 ? '：≥ 45s 拖沓' : du <= 25 ? '：B 包 VO 别剪成短片' : '：往 35s 以上拉'}`); add(cu >= .1 && cu < .2 ? 'ok' : cu < .1 ? 'wn' : 'bd', `硬切 ${cu.toFixed(2)} 次/秒 ${cu >= .1 && cu < .2 ? '：适度切镜保住耐力' : cu < .1 ? '：长片单镜头太闷' : '：碎切'}`); add('in', `最长静屏 ${ho}%`); }
+    const pres = [['A 包 AEO 推荐（少切勤动效）', 'A·AEO', [24, .06, 14]], ['A 包 VO 推荐（稳屏短片）', 'A·VO', [20, .08, 30]], ['B 包 AEO 推荐（少切短片）', 'B·AEO', [21, .05, 26]], ['B 包 VO 推荐（适度切镜长片）', 'B·VO', [39, .15, 24]], ['避坑 · 过长碎切 + 僵屏', 'B·VO', [48, .28, 46]]];
+    B.innerHTML = `<h2>时长、切镜与画面停留：按包和方向对照</h2><p class="lede">拖三个参数核对：时长、硬切频率（次 / 秒）、最长静屏占全片比例。</p>
+    <div class="blk"><div class="syl" id="pres">${pres.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('')}</div>
+    <div class="seg" id="rule" style="margin:6px 0 4px">${['A·AEO', 'B·AEO', 'A·VO', 'B·VO'].map(x => `<button class="${x === r ? 'on' : ''}">${x}</button>`).join('')}</div>
+    <div class="sl"><label>视频时长</label><input type="range" min="10" max="55" value="${du}" data-k="0"><b>${du}s</b></div>
+    <div class="sl"><label>硬切频率</label><input type="range" min="0" max="30" value="${Math.round(cu * 100)}" data-k="1"><b>${cu.toFixed(2)} 次/秒 · 约 ${Math.round(cu * du)} 刀</b></div>
+    <div class="sl"><label>最长静屏占全片</label><input type="range" min="0" max="60" value="${ho}" data-k="2"><b>${ho}% · ${(ho / 100 * du).toFixed(1)}s</b></div>
+    <div class="vd">${V.map(([k, x]) => `<div><i>${ICON[k]}</i><span>${x}</span></div>`).join('')}</div></div>
+    <div class="blk"><h3>尾板（Outro）</h3><div class="vd"><div><i>✅</i><span>保留 1.5–2.0 s 短尾板：按钮 / Logo 轻动效，口播或音效垫满，不静音。</span></div><div><i>❌</i><span>≥ 3 s 纯静止静音尾板：同时撑破静屏红线、拉高响度起伏。</span></div></div></div>`;
+    $('#pres').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const p = pres[+b.dataset.i]; SP.rule = p[1]; SP.cut = [...p[2]]; drawSpec(); };
+    $('#rule').onclick = e => { const b = e.target.closest('button'); if (b) { SP.rule = b.textContent; drawSpec(); } };
+    B.querySelectorAll('input[type=range]').forEach(i => { i.oninput = () => { const k = +i.dataset.k, v = k === 1 ? +i.value / 100 : +i.value; i.nextElementSibling.textContent = k === 0 ? v + 's' : k === 1 ? v.toFixed(2) + ' 次/秒' : v + '%'; }; i.onchange = () => { const k = +i.dataset.k; SP.cut[k] = k === 1 ? +i.value / 100 : +i.value; drawSpec(); }; });
+  } else if (sec === 'bri') {
+    const [y, y3, sat] = SP.bri, dy = y3 - y, img = F(14, 2);
+    const pres = [['A 包常见问题（偏暗 109）', [109, 115, 15.4]], ['B 包常见问题（开头暗 −12）', [134, 122, 16]], ['✅ A 包推荐（整体补亮）', [136, 138, 17]], ['✅ B 包推荐（提亮开头）', [138, 140, 16.5]], ['❌ 避坑（炸开头 + 过浓）', [118, 158, 24]]];
+    const V = [[y >= 125 && y <= 150 ? 'ok' : 'bd', `正文亮度 ${y}：推荐 125–150`], [Math.abs(dy) <= 7 ? 'ok' : dy >= 8 ? 'bd' : 'wn', `开场明暗差 ${dy > 0 ? '+' : ''}${dy}：控制在 ±7 以内${dy >= 8 ? '，别只把前 3 秒打爆' : dy < -7 ? '，开头偏暗要提亮' : ''}`], [sat >= 15 && sat <= 20 ? 'ok' : sat > 21 ? 'bd' : 'wn', `色彩饱和度 ${sat}：真人实拍 15–20${sat > 21 ? '，过浓显假' : sat < 15 ? '，发灰' : ''}`]];
+    B.innerHTML = `<h2>亮度与色彩：A 包整体补光别炸开头，B 包提亮前 3 秒</h2><p class="lede">四个光影参数：画面亮度、开场亮度、开场明暗差、色彩饱和度。示例画面是打了码的关键帧，滤镜按参数实时变化。</p>
+    <div class="blk"><div class="syl" id="pres">${pres.map(([n], i) => `<button data-i="${i}">${n}</button>`).join('')}</div>
+    <div class="bri"><figure><img src="${img}" style="filter:brightness(${y3 / 128}) saturate(${sat / 17})" alt=""><figcaption>前 3 秒 · ${y3}</figcaption></figure><figure><img src="${img}" style="filter:brightness(${y / 128}) saturate(${sat / 17})" alt=""><figcaption>正文 · ${y}</figcaption></figure>
+    <div><div class="sl"><label>正文亮度</label><input type="range" min="90" max="170" value="${y}" data-k="0"><b>${y}</b></div><div class="sl"><label>前 3 秒亮度</label><input type="range" min="90" max="170" value="${y3}" data-k="1"><b>${y3}</b></div><div class="sl"><label>色彩饱和度</label><input type="range" min="80" max="260" value="${Math.round(sat * 10)}" data-k="2"><b>${sat}</b></div>
+    <div class="vd">${V.map(([k, x]) => `<div><i>${ICON[k]}</i><span>${x}</span></div>`).join('')}</div></div></div></div>`;
+    $('#pres').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; SP.bri = [...pres[+b.dataset.i][1]]; drawSpec(); };
+    B.querySelectorAll('input[type=range]').forEach(i => { i.oninput = () => { const k = +i.dataset.k, v = k === 2 ? +i.value / 10 : +i.value; i.nextElementSibling.textContent = v; const im = B.querySelectorAll('.bri img'), t = [...SP.bri]; t[k] = v; im[0].style.filter = `brightness(${t[1] / 128}) saturate(${t[2] / 17})`; im[1].style.filter = `brightness(${t[0] / 128}) saturate(${t[2] / 17})`; }; i.onchange = () => { const k = +i.dataset.k; SP.bri[k] = k === 2 ? +i.value / 10 : +i.value; drawSpec(); }; });
+  } else {
+    B.innerHTML = `<h2>字幕承接与横竖屏配比</h2><p class="lede">照顾静音观众：画面要有醒目文字抓卖点。用关键词特效大字或产品额度卡承接，避开空墙干讲 + 只在底部挂逐句流水字幕。</p>
+    <div class="blk"><div class="phones"><div class="ph"><img src="${F(6, 1)}" alt=""><span class="bdg ok">✅ 推荐 1 · 关键词大字</span><span class="stk">¡SIN AVAL!</span><div class="big">$10,000<br>MXN</div></div>
+    <div class="ph"><img src="${F(19, 1)}" alt=""><span class="bdg ok">✅ 推荐 2 · 真人 + 额度卡</span><div class="card2">Monto disponible<b>$8,500 MXN</b><i></i>Plazo: 4 quincenas<u>Solicitar</u></div></div>
+    <div class="ph"><img src="${F(27, 3)}" alt="" style="filter:brightness(.55) grayscale(.6)"><span class="bdg bd">❌ 避坑 · 空墙 + 底部流水字幕</span><div class="sub">y bueno entonces lo que te quería decir es que</div></div></div>
+    <div class="vd" style="margin-top:14px"><div><i>✅</i><span>特效大字 + 动效贴纸替代底部流水条：静音 0.5 秒抓住核心卖点（如 <b>pedir préstamos</b> / <b>$10,000 MXN</b>）。</span></div><div><i>✅</i><span>保留短字幕时，画面必须有产品承载：叠额度滑块、分期数或申请按钮。</span></div><div><i>❌</i><span>尤其 A 包 VO：别整片只挂底部同步字幕条、缺画面信息点。</span></div></div></div>
+    <div class="blk"><h3>横竖屏搭配：短周期爆发与长尾积累</h3><div class="ar2"><div class="fr" style="width:90px;height:160px">9:16<br><small>原生竖屏 · 日常主力</small></div><div class="fr" style="width:200px;height:112px">16:9<br><small>原生横屏 · 固定 20–30%</small></div><div class="vd" style="flex:1;margin:0"><div><i>✅</i><span>竖屏短期起量快，但 TikTok 这类竖屏流衰减也快，要持续上新补量。</span></div><div><i>✅</i><span>横屏在 Google 等横屏版位活得更久，靠持续跑量慢慢攒；画面也更好摆额度卡。</span></div><div><i>❌</i><span>横屏要原生横构图（人一侧、UI 一侧），别把竖屏加黑边凑数。</span></div></div></div></div>`;
+  }
+}
+drawSpec();
 
 // ---------- 模型评测：16 个平台（已匿名） ----------
 const R2 = rng(16);

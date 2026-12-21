@@ -25,7 +25,7 @@
     if (embedded || thumb) return;
     const a = document.createElement('a'); a.id = 'kit-badge';
     a.href = `../../${lang === 'en' ? 'en/' : ''}work/${slug}.html`;
-    a.innerHTML = `<b>jax.</b>${lang === 'en' ? 'Recreation · demo data · back' : '界面复现 · 演示数据 · 返回'}`;
+    const bt = window.KIT_BADGE || {}; a.innerHTML = `<b>jax.</b>${bt[lang] || (lang === 'en' ? 'Recreation · demo data · back' : '界面复现 · 演示数据 · 返回')}`;
     document.body.append(a);
   });
 })();

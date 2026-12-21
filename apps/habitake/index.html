@@ -1,125 +1,410 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><meta name="robots" content="noindex">
-<title>Habitake · Prototipo v3</title>
+<title>Habitake – Choose your ideal habitat</title>
 <script src="../kit.js"></script>
 <style>
-@font-face{font-family:Inter;src:url(../../assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
-*{box-sizing:border-box}html,body{margin:0;height:100%}
-body{font:12px/1.4 Inter,system-ui,sans-serif;background:#1e1e1e;color:#e6e6e6;display:grid;grid-template-rows:44px 1fr;grid-template-columns:232px 1fr 264px;overflow:hidden}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-.top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 12px;background:#2c2c2c;border-bottom:1px solid #383838}
-.top b{font-weight:600}.top .crumb{color:#a0a0a0}.top .sp{flex:1}.tb{height:28px;border:0;border-radius:6px;background:#383838;padding:0 10px;color:#e6e6e6}.tb:hover{background:#444}.tb.on{background:#0d99ff;color:#fff}
-.top .av span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:700;color:#fff;margin-left:-4px;border:2px solid #2c2c2c}
-.left,.right{background:#2c2c2c;overflow:auto}.left{border-right:1px solid #383838;padding:10px 8px}.right{border-left:1px solid #383838;padding:12px}
-.left h5,.right h5{margin:6px 6px 6px;font-size:11px;color:#a0a0a0;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
-.fl{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer}.fl:hover{background:#383838}.fl.on{background:#0d99ff33;color:#fff}.fl i{font-style:normal;width:18px;height:18px;border-radius:4px;background:#444;display:grid;place-items:center;font-size:10px}
-.pgs{margin:2px 0 10px 18px}.pg{padding:4px 8px;border-radius:4px;color:#b8b8b8;cursor:pointer}.pg:hover{background:#383838}.pg.on{color:#fff;background:#444}
-.stage{position:relative;overflow:hidden;background:#1e1e1e}
-.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#8a8a8a;font-size:11px;background:#2c2c2ccc;padding:4px 10px;border-radius:999px}
-.dev{position:absolute;left:50%;top:calc(50% - 16px);width:375px;height:812px;border-radius:44px;background:#111;padding:10px;box-shadow:0 30px 80px #000a;transform:translate(-50%,-50%) scale(.8)}
-.fr{width:100%;height:100%;border-radius:34px;background:#fff;color:#1d1b19;overflow:hidden;position:relative;font:14px/1.4 Inter,system-ui,sans-serif}
-.scr{position:absolute;inset:0;overflow:auto;padding-bottom:20px;animation:sl .28s ease both}.scr::-webkit-scrollbar{display:none}
-@keyframes sl{from{opacity:0;transform:translateX(24px)}}
-.sb{height:40px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 6px;font-weight:600;font-size:13px}
-[data-go]{cursor:pointer}
-.fr.flash [data-go]{outline:2px solid #0d99ff;outline-offset:-1px;background-color:#0d99ff1f!important;transition:none}
-.fr [data-go]{transition:outline-color .5s,background-color .5s;outline:2px solid transparent;outline-offset:-1px}
-.hd{display:flex;align-items:center;gap:10px;padding:6px 18px 10px}.hd .lg{font-weight:800;font-size:19px;letter-spacing:-.02em;color:#e4572e}.hd .sp{flex:1}.hd .me{width:30px;height:30px;border-radius:50%;background:#f1ece7;display:grid;place-items:center;font-size:12px;font-weight:700}
-.bk{font-size:22px;line-height:1;padding:2px 6px;border-radius:8px}
-.srch{margin:0 18px 10px;border:1px solid #e3ddd7;border-radius:12px;padding:10px 12px;display:flex;gap:8px;color:#6b645e;font-size:13px}
-.chips{display:flex;gap:6px;padding:0 18px 12px;overflow:auto}.chip{flex:none;border:1px solid #e3ddd7;border-radius:999px;padding:5px 10px;font-size:12px}.chip.on{background:#1d1b19;color:#fff;border-color:#1d1b19}
-.ai{margin:0 18px 12px;border-radius:12px;background:#fff4ef;padding:10px 12px;font-size:12px;color:#6b3a28}.ai b{color:#c2410c}
-.card{margin:0 18px 14px;border-radius:14px;overflow:hidden;border:1px solid #eee7e1}.ph{height:150px;position:relative}.ph .bd{position:absolute;left:10px;top:10px;background:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:600}
-.card .in{padding:10px 12px}.card b{font-size:15px}.card .mu{color:#6b645e;font-size:12px}.row{display:flex;justify-content:space-between;align-items:center}
-.st{color:#1d1b19;font-weight:600;font-size:13px}.src{font-size:11px;color:#8b847e;margin-top:4px}
-.sec{padding:12px 18px;border-top:8px solid #f6f2ee}.sec h4{margin:0 0 8px;font-size:15px}
-.ck{display:flex;gap:8px;font-size:13px;margin-bottom:6px}.ck i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none}.ck .y{background:#dcfce7;color:#166534}.ck .n{background:#fee2e2;color:#991b1b}.ck .q{background:#fef3c7;color:#92400e}
-.sum{background:#fff4ef;border-radius:12px;padding:10px 12px;font-size:13px}.sum ul{margin:6px 0 0;padding-left:18px}.sum small{color:#8b847e}
-.nb{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12.5px}.nb div{background:#f6f2ee;border-radius:10px;padding:8px 10px}
-.rv{border:1px solid #eee7e1;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px}.rv .who{display:flex;gap:8px;align-items:center;font-size:12px;color:#6b645e;margin-bottom:4px}.rv .who b{color:#1d1b19}.vf{color:#166534;font-weight:600}
-.cta{position:sticky;bottom:0;padding:10px 18px 14px;background:linear-gradient(#fff0,#fff 30%)}.btn{width:100%;height:46px;border-radius:12px;border:0;background:#e4572e;color:#fff;font-weight:700;font-size:15px}.btn.sec2{background:#f6f2ee;color:#1d1b19}
-.steps{display:flex;gap:4px;padding:0 18px 12px}.steps i{flex:1;height:4px;border-radius:2px;background:#eee7e1}.steps i.on{background:#e4572e}
-.fld{padding:0 18px 14px}.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.up{border:1.5px dashed #d8cfc7;border-radius:12px;padding:16px;text-align:center;color:#6b645e;font-size:13px}.up.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
-.rt{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}.stars span{font-size:20px;color:#e3ddd7;cursor:pointer}.stars span.on{color:#f59e0b}
-.fld textarea{width:100%;height:90px;border:1px solid #e3ddd7;border-radius:12px;padding:10px;font-size:13px;resize:none;outline:0}
-.yn{display:flex;gap:6px}.yn span{flex:1;text-align:center;border:1px solid #e3ddd7;border-radius:10px;padding:7px;font-size:13px;cursor:pointer}.yn span.on{background:#1d1b19;color:#fff}
-.tl{padding:0 26px}.tl div{position:relative;padding:0 0 18px 22px;font-size:13px}.tl div::before{content:"";position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;background:#e3ddd7}.tl div.d::before{background:#16a34a}.tl div.c::before{background:#e4572e;box-shadow:0 0 0 4px #e4572e33}.tl div::after{content:"";position:absolute;left:5px;top:17px;bottom:2px;width:2px;background:#eee7e1}.tl div:last-child::after{display:none}.tl small{display:block;color:#8b847e}
-.q{border:1px solid #eee7e1;border-radius:12px;padding:10px 12px;margin:0 18px 10px;font-size:13px}.q .fg{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;margin-right:4px}.fg.r{background:#fee2e2;color:#991b1b}.fg.a{background:#fef3c7;color:#92400e}.fg.g{background:#dcfce7;color:#166534}
-.q .act{display:flex;gap:6px;margin-top:8px}.q .act span{flex:1;text-align:center;border-radius:8px;padding:6px;font-size:12.5px;font-weight:600}.ok2{background:#dcfce7;color:#166534}.no2{background:#fee2e2;color:#991b1b}
-.cm{background:#383838;border-radius:8px;padding:8px 10px;margin-bottom:8px}.cm .h{display:flex;align-items:center;gap:6px;margin-bottom:3px}.cm .h span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}.cm small{color:#8a8a8a;margin-left:auto}.cm p{margin:0;color:#d8d8d8}.cm .pg2{color:#0d99ff;font-size:11px}
-.kv{display:flex;justify-content:space-between;padding:5px 6px;color:#b8b8b8;border-bottom:1px solid #383838}.kv b{color:#e6e6e6;font-weight:500}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:#555;font:15px/1.65 Roboto,"Segoe UI",Arial,"Microsoft YaHei",sans-serif}
+body.zh{font-family:"Microsoft YaHei","PingFang SC",Roboto,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.wrap{width:1140px;margin:0 auto}
+/* 顶栏（Elementor Header） */
+.hd{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 2px 14px #0000000f}
+.hd .wrap{display:flex;align-items:center;height:78px;gap:26px}
+.hd .lg img{height:30px;display:block}
+.mn{display:flex;gap:2px;flex:1;align-items:center}.mn>a,.mn>.dd>a{display:block;padding:8px 11px;color:#222;font-weight:500;font-size:14.5px;border-radius:4px;white-space:nowrap;cursor:pointer}.mn>a:hover,.mn>.dd:hover>a,.mn a.on{color:#e3262a}
+.dd{position:relative}.dd>a::after{content:" ▾";font-size:10px}.dd .sub{display:none;position:absolute;left:0;top:100%;background:#fff;box-shadow:0 8px 24px #0002;border-top:3px solid #e3262a;min-width:190px;padding:6px 0}.dd:hover .sub{display:block}.dd .sub a{display:block;padding:8px 18px;color:#333;font-size:14px}.dd .sub a:hover{background:#fdf3d0;color:#e3262a}
+.addp{background:#e3262a;color:#fff;font-weight:700;font-size:14px;border-radius:30px;padding:10px 20px;border:0;white-space:nowrap}.addp:hover{background:#c71e22}
+.lang{position:relative}.lang>button{border:1px solid #ddd;background:#fff;border-radius:30px;padding:7px 12px;font-size:13px;color:#333;display:flex;gap:6px;align-items:center;white-space:nowrap}.lang>button svg{width:15px;height:15px}
+.lang .sub{display:none;position:absolute;right:0;top:calc(100% + 6px);background:#fff;box-shadow:0 8px 24px #0002;border-radius:8px;overflow:hidden;min-width:130px}.lang.on .sub{display:block}.lang .sub button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 14px;font-size:14px;color:#333}.lang .sub button:hover,.lang .sub button.on{background:#fdf3d0;color:#e3262a}
+/* 首页 Hero + 搜索 */
+.hero{background:linear-gradient(120deg,#f9d96a 0%,#f7ce46 45%,#eba066 100%);padding:70px 0 90px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:center}
+.hero h1{margin:0;color:#1d1d1d;font-size:52px;line-height:1.08;font-weight:900;letter-spacing:-.5px}.hero h1 em{font-style:normal;color:#e3262a}
+.hero p.k{font-size:18px;color:#3d3420;margin:16px 0 0}
+.hero .badge{display:inline-block;background:#1d1d1d;color:#f9d96a;font-weight:700;font-size:12px;letter-spacing:2px;padding:4px 10px;border-radius:3px;margin-bottom:16px}
+.hero .lgbig{width:300px;justify-self:center;filter:drop-shadow(0 18px 30px #0000002a)}
+.sbox{background:#fff;border-radius:10px;box-shadow:0 18px 40px #0000001f;padding:22px;margin-top:-56px;position:relative;z-index:2}
+.sbox .row{display:grid;grid-template-columns:1.3fr 1fr 1fr auto auto;gap:10px}
+.sbox select{height:46px;border:1px solid #e2e2e2;border-radius:6px;padding:0 12px;background:#fafafa;color:#333}
+.btn{height:46px;border:0;border-radius:6px;padding:0 24px;background:#e3262a;color:#fff;font-weight:700}.btn:hover{background:#c71e22}.btn.gh{background:#f1f1f1;color:#444}.btn.gh:hover{background:#e6e6e6}
+.more{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed #e5e5e5;gap:30px;align-items:center;flex-wrap:wrap}.more.on{display:flex}
+.rng{display:flex;align-items:center;gap:10px;font-size:14px;color:#333}.rng input{accent-color:#e3262a;width:220px}.rng b{color:#e3262a;min-width:64px}
+.chk{display:flex;gap:16px;font-size:14px;color:#333}.chk label{display:flex;gap:6px;align-items:center;cursor:pointer}.chk input{accent-color:#e3262a}
+/* 区块标题 */
+.sec{padding:76px 0}.sec.y{background:linear-gradient(90deg,#f7ce46 0%,#f5c94a 55%,#eba066 100%)}.sec.g{background:#fbf8ef}
+.st{text-align:center;margin-bottom:40px}.st small{display:block;font-weight:700;color:#8a7a55;font-size:13px;letter-spacing:.5px}.st h2{margin:6px 0 0;color:#1d1d1d;font-size:36px;font-weight:900;line-height:1.2}
+.sec.y .st small{color:#7b6a3c}
+/* 房源卡片（WP Directory Kit） */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px #0000000f;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;cursor:pointer}.card:hover{transform:translateY(-4px);box-shadow:0 14px 32px #0000001c}
+.card .ph{position:relative;aspect-ratio:4/3;background:#f3ecd6 center/cover}.card .ph.noimg{background:#f9e7a6;display:grid;place-items:center}.card .ph.noimg img{width:90px;opacity:.75}
+.card .tg{position:absolute;left:12px;top:12px;background:#e3262a;color:#fff;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:3px;text-transform:uppercase}
+.card .pr{position:absolute;right:12px;bottom:12px;background:#1d1d1dcc;color:#fff;font-weight:700;padding:4px 10px;border-radius:4px;font-size:15px}
+.card .bd{padding:16px 18px 6px;flex:1}.loc{font-size:12.5px;color:#a08d5b;display:flex;gap:5px;align-items:center}.card h3{margin:4px 0 6px;color:#1d1d1d;font-size:17px;line-height:1.35}
+.card .ex{font-size:13.5px;color:#777;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.card .ft{display:flex;gap:14px;border-top:1px solid #f0f0f0;padding:10px 18px;font-size:12.5px;color:#666}.card .ft span{display:flex;gap:4px;align-items:center}
+.ico{width:14px;height:14px;display:inline-block;vertical-align:-2px}
+/* 服务卡片（截图里的三张） */
+.srv{display:grid;grid-template-columns:repeat(3,1fr);gap:70px;padding:0 40px}.srv a{text-align:center;display:block}.srv img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:26px;box-shadow:0 10px 26px #0000001f;transition:transform .2s}.srv a:hover img{transform:scale(1.03)}
+.srv h3{margin:22px 0 2px;color:#e3262a;font-size:21px;font-weight:900;text-shadow:0 2px 0 #fff6,0 3px 8px #e3262a40}.srv p{margin:0;color:#6b5d3e}
+.news{text-align:center;color:#6b5d3e;font-size:13px;margin:50px 0 -36px;letter-spacing:1px}
+/* 怎么用 */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.how div{background:#fff;border-radius:10px;padding:28px;box-shadow:0 6px 20px #0000000a}.how b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#f9d96a;color:#1d1d1d;font-size:20px;margin-bottom:14px}.how h4{margin:0 0 8px;color:#1d1d1d;font-size:18px}.how p{margin:0;font-size:14px;color:#888}
+.cta{background:#1d1d1d;color:#fff;text-align:center;padding:56px 0}.cta h2{margin:0 0 18px;font-size:34px;color:#f9d96a}.cta .btn{height:50px;padding:0 34px;font-size:16px}
+/* 评价 / 团队 */
+.tst{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}.tst>div{background:#fff;border-radius:10px;padding:26px 28px;box-shadow:0 6px 20px #0000000a;position:relative}.tst>div::before{content:"“";position:absolute;right:22px;top:-6px;font:900 90px/1 Georgia,serif;color:#f9d96a}
+.tst .who{display:flex;gap:12px;align-items:center;margin-top:16px}.tst .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}.tst .who b{display:block;color:#1d1d1d}.tst .who small{color:#a08d5b}.tst p{margin:0;font-size:14.5px;color:#666}
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}.team div{background:#fff;border-radius:10px;padding:20px 10px;text-align:center;box-shadow:0 6px 20px #0000000a}.team img{width:64px;height:64px;border-radius:50%;background:#f3ecd6}.team b{display:block;color:#e3262a;font-size:14px;margin-top:8px}.team span{color:#bbb;letter-spacing:3px}
+.omit{font-size:12px;color:#a59a7c;text-align:center;margin-top:14px}
+/* 页脚 */
+.ftr{background:#1d1d1d;color:#bbb;padding:56px 0 0;font-size:14px}.ftr>.wrap{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:40px}.ftr h5{color:#fff;font-size:16px;margin:0 0 14px}.ftr a{display:block;padding:3px 0;cursor:pointer}.ftr a:hover{color:#f9d96a}
+.ftr .sb{display:flex;gap:8px}.ftr .sb input{flex:1;height:42px;border-radius:6px;border:0;padding:0 12px}.ftr .sb button{height:42px;border:0;border-radius:6px;background:#f9d96a;color:#1d1d1d;font-weight:700;padding:0 16px}
+.ftr .soc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ftr .soc a{border:1px solid #444;border-radius:30px;padding:3px 12px;font-size:12.5px}
+.ftr .cp{border-top:1px solid #333;margin-top:40px;padding:18px 0;text-align:center;font-size:13px;color:#888}
+.msg{margin-top:10px;font-size:13px;border:2px solid #ffb900;padding:8px 12px;color:#ddd;display:none}.msg.on{display:block}
+.cf .msg,.mdl .msg{color:#444}
+/* 列表 / 地图页 */
+.pgh{background:#f9d96a;padding:34px 0}.pgh h1{margin:0;color:#1d1d1d;font-size:34px;font-weight:900}.pgh .bc{font-size:13px;color:#7b6a3c}
+.lay{display:grid;grid-template-columns:1fr 300px;gap:34px;padding:40px 0 70px}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.bar b{color:#1d1d1d}.bar select{height:40px;border:1px solid #e2e2e2;border-radius:6px;padding:0 10px;background:#fff}
+.side h4{color:#1d1d1d;margin:0 0 12px;font-size:17px;border-left:4px solid #e3262a;padding-left:10px}.side .box{background:#fbf8ef;border-radius:10px;padding:20px;margin-bottom:24px}
+.side .mini{display:flex;gap:10px;cursor:pointer}.side .mini img{width:84px;height:64px;object-fit:cover;border-radius:6px}.side .mini b{display:block;font-size:13.5px;color:#1d1d1d;line-height:1.3}.side .mini span{color:#e3262a;font-weight:700;font-size:13px}
+.side .types a{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e8dfc4;font-size:14px;cursor:pointer}.side .types a:hover,.side .types a.on{color:#e3262a}
+.lrow{display:grid;grid-template-columns:300px 1fr;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px #0000000f;margin-bottom:20px;cursor:pointer}.lrow .ph{background:#f3ecd6 center/cover;min-height:200px}.lrow .ph.noimg{background:#f9e7a6 url(img/logo.webp) center/90px no-repeat}.lrow .bd{padding:18px 22px}.lrow h3{margin:2px 0 6px;color:#1d1d1d;font-size:19px}.lrow .pr{color:#e3262a;font-weight:900;font-size:20px}.lrow p{font-size:14px;color:#777;margin:6px 0 10px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.map{position:relative;height:430px;border-radius:10px;overflow:hidden;background:#efe9da;margin-bottom:26px;box-shadow:0 6px 20px #0000000f}.map svg{width:100%;height:100%;display:block}
+.map .tabs{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2}.map .tabs button{border:0;background:#fff;border-radius:30px;padding:6px 14px;font-weight:600;font-size:13px;box-shadow:0 2px 8px #0002}.map .tabs button.on{background:#e3262a;color:#fff}
+.pin{cursor:pointer}.pin rect{fill:#e3262a}.pin text{fill:#fff;font:700 12px Roboto,Arial,sans-serif}.pin:hover rect{fill:#1d1d1d}
+.pop{position:absolute;z-index:3;width:240px;background:#fff;border-radius:8px;box-shadow:0 10px 30px #0003;overflow:hidden;cursor:pointer;transform:translate(-50%,calc(-100% - 8px))}.pop .ph{height:110px;background:#f3ecd6 center/cover}.pop .ph.noimg{background:#f9e7a6 url(img/logo.webp) center/60px no-repeat}.pop>div:last-child{padding:8px 12px;font-size:13px}.pop b{display:block;color:#1d1d1d}.pop span{color:#e3262a;font-weight:700}
+.mapnote{position:absolute;right:10px;bottom:8px;font-size:11px;color:#8a7f66;background:#fffc;padding:2px 8px;border-radius:4px}
+/* 房源详情 */
+.det{padding:36px 0 0}.det .hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;gap:30px}.det h1{margin:4px 0 0;color:#1d1d1d;font-size:30px;line-height:1.25}.det .big{color:#e3262a;font-size:32px;font-weight:900;white-space:nowrap}.det .big small{font-size:14px;color:#888;font-weight:400}
+.gal{display:grid;grid-template-columns:2fr 1fr;gap:10px;height:440px;margin-bottom:28px}.gal div{background:#f3ecd6 center/cover;border-radius:10px}.gal.one{grid-template-columns:1fr}.gal .noimg{background:#f9e7a6 url(img/logo.webp) center/140px no-repeat}
+.facts{display:flex;gap:12px;margin-bottom:22px}.facts div{background:#fbf8ef;border-radius:8px;padding:12px 18px;font-size:13px;color:#888}.facts b{display:block;color:#1d1d1d;font-size:18px}
+.desc{white-space:pre-line;color:#555;font-size:15px}.det h3{color:#1d1d1d;font-size:20px;margin:34px 0 12px}
+.am{display:flex;gap:10px;flex-wrap:wrap}.am span{border:1px solid #e8dfc4;border-radius:30px;padding:5px 14px;font-size:13.5px}.am span.no{color:#bbb;text-decoration:line-through}
+/* wpDiscuz 评论区 */
+.wpd{border:1px solid #ececec;border-radius:10px;padding:22px;margin-top:10px}.wpd .rt{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}.wpd .rt div{background:#fafafa;border-radius:8px;padding:12px;font-size:13px}.wpd .rt b{display:block;color:#333}.wpd .st5{color:#ddd;font-size:18px;letter-spacing:2px}
+.wpd .off{background:#fff8e1;border-left:4px solid #ffb900;padding:12px 16px;font-size:14px;color:#6b5a1e}.wpd .off a{color:#e3262a;font-weight:700}
+.wpd textarea{width:100%;height:80px;border:1px solid #e2e2e2;border-radius:6px;padding:10px;margin-top:14px;background:#f5f5f5;color:#aaa;resize:none}.wpd .cnt{font-size:13px;color:#999;margin-top:8px}
+.ag{background:#1d1d1d;color:#fff;border-radius:10px;padding:22px}.ag h4{margin:0 0 6px;color:#f9d96a;border:0;padding:0}.ag p{font-size:13.5px;color:#ccc;margin:0 0 14px}.ag .btn{width:100%;margin-bottom:8px}
+/* 文章页（截图里的黄底博客页） */
+.post{background:#f9d96a;padding:60px 0 70px}.post .wrap{display:grid;grid-template-columns:1fr 255px;gap:30px}
+.post .meta{font-size:13.5px;color:#9b8a5f}.post .meta b{color:#1d1d1d;font-weight:500}.post .meta i{font-style:normal;margin:0 10px}
+.post h1{color:#1d1d1d;font-size:30px;margin:8px 0 16px;line-height:1.25}.post .ct p{color:#6b5d3e;margin:0 0 18px}.post .ct img{width:100%;display:block;margin:10px 0 24px}
+.post .nav{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #e3c55e;border-bottom:1px solid #e3c55e;padding:14px 0;margin-top:26px;color:#1d1d1d}.post .nav a:hover{color:#e3262a}
+.post .sd input{width:100%;height:44px;border:1px solid #fff;border-radius:2px;padding:0 10px;background:#fff}.post .sd .sbtn{width:100%;height:44px;border:0;background:#2f76e0;color:#fff;margin:10px 0 34px;border-radius:2px}
+.post .sd h5{color:#1d1d1d;font-size:16px;margin:0 0 14px}.post .sd a{display:block;color:#7a6b47;font-size:14px;margin-bottom:12px;cursor:pointer}.post .sd a:hover{color:#e3262a}.post .sd .cat a::before{content:"›  "}
+.post .cmt{margin-top:30px;background:#fff6;border-radius:6px;padding:18px;font-size:14px;color:#6b5d3e}
+.lorem{opacity:.85}
+/* 联系页 */
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:50px;padding:60px 0}.ab h2{color:#1d1d1d;font-size:32px;margin:4px 0 16px}.ab small{color:#e3262a;font-weight:700;letter-spacing:1px}.ab p{color:#666;margin:0 0 14px}
+.cf{background:#fbf8ef;border-radius:10px;padding:28px}.cf input,.cf textarea{width:100%;border:1px solid #e2e2e2;border-radius:6px;padding:11px 12px;margin-bottom:12px;background:#fff}.cf textarea{height:110px;resize:vertical}
+.ci{display:grid;gap:10px;font-size:14.5px;margin:10px 0 20px}.ci b{color:#1d1d1d}
+/* 浮动 */
+.chat{position:fixed;right:28px;bottom:28px;width:62px;height:62px;border-radius:50%;background:#4cb08f;border:3px solid #fff;box-shadow:0 8px 22px #0003;display:grid;place-items:center;z-index:50}.chat svg{width:28px;fill:#fff}
+.chatp{position:fixed;right:28px;bottom:104px;width:300px;background:#fff;border-radius:12px;box-shadow:0 14px 40px #0003;z-index:50;overflow:hidden;display:none}.chatp.on{display:block}.chatp .h{background:#4cb08f;color:#fff;padding:14px 16px;font-weight:700}.chatp .h small{display:block;font-weight:400;opacity:.85}.chatp .b{padding:16px;font-size:14px;color:#555}.chatp .b div{background:#f1f5f3;border-radius:10px;padding:10px 12px;margin-bottom:10px}.chatp input{width:100%;border:1px solid #e2e2e2;border-radius:30px;padding:9px 14px;background:#f5f5f5}
+.mdl{position:fixed;inset:0;background:#0007;z-index:60;display:none;place-items:center}.mdl.on{display:grid}.mdl>div{width:420px;background:#fff;border-radius:12px;padding:28px;position:relative}.mdl h3{margin:0 0 6px;color:#1d1d1d}.mdl input{width:100%;height:44px;border:1px solid #e2e2e2;border-radius:6px;padding:0 12px;margin:8px 0}.mdl .x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:22px;color:#999}
+.empty{text-align:center;padding:50px;color:#999;background:#fbf8ef;border-radius:10px}
+main{min-height:60vh}
 </style></head>
 <body>
-<div class="top"><b>Habitake</b><span class="crumb">/ Prototipo v3 /</span><span id="fn">Flujo principal</span><span class="sp"></span><button class="tb" id="restart">↺ Reiniciar</button><button class="tb on" id="hot">Mostrar zonas al pulsar</button><span class="av"><span style="background:#e8730c">J</span><span style="background:#7a5af8">A</span><span style="background:#12b76a">B</span><span style="background:#f04438">C</span><span style="background:#2e90fa">D</span></span><button class="tb" style="background:#0d99ff;color:#fff">Compartir</button></div>
-<div class="left"><h5>Flujos</h5><div id="flows"></div></div>
-<div class="stage" id="stage"><div class="dev" id="dev"><div class="fr" id="fr"></div></div><div class="hint">Pulsa una zona vacía para ver qué se puede tocar · ← → para navegar</div></div>
-<div class="right"><h5>Comentarios</h5><div id="cms"></div><h5 style="margin-top:16px">Pantalla</h5><div id="info"></div></div>
+<header class="hd"><div class="wrap">
+  <a class="lg" href="#/"><img src="img/logo-text.webp" alt="Habitake"></a>
+  <nav class="mn" id="mn"></nav>
+  <button class="addp" data-act="add"></button>
+  <div class="lang" id="lang"><button aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="lcur">ES</span> ▾</button><div class="sub"><button data-l="es">Español</button><button data-l="en">English</button><button data-l="zh">中文 (简体)</button></div></div>
+</div></header>
+<main id="app"></main>
+<footer class="ftr" id="ftr"></footer>
+<button class="chat" id="chat" aria-label="chat"><svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg></button>
+<div class="chatp" id="chatp"></div>
+<div class="mdl" id="mdl"><div></div></div>
 <script>
 (() => {
-const { esc, toast } = KIT, $ = s => document.querySelector(s);
-const FLOWS = [
-  { n: 'Flujo principal', s: ['buscar', 'detalle', 'resena', 'enviado'] },
-  { n: 'Verificación del inquilino', s: ['resena', 'enviado'] },
-  { n: 'Moderación', s: ['moder', 'agregado'] },
-  { n: 'Alta de propietario', s: ['alta', 'altaok'] }
+const esc = KIT.esc;
+let LG = 'es';
+// 三语文案：西语是原站文字；英文和中文对应原站切换语言后的版本（中文保留了当时机翻的味道）
+const T = {
+  home: ['Home', 'Home', '首页'], piso: ['Un buena piso', 'A good flat', '一个好公寓'], search: ['Search!', 'Search!', '搜索！'], mapping: ['Mapping!', 'Mapping!', '地图！'], list: ['List!', 'List!', '列表！'],
+  serv: ['Servicios', 'Services', '服务'], agente: ['Agente PRO', 'PRO Agent', 'PRO 代理'], interp: ['Intérprete', 'Interpreter', '口译员'], comu: ['Comunidad', 'Community', '社区'], contact: ['Contacte', 'Contact', '联系'],
+  add: ['Add Property', 'Add Property', '添加房产'],
+  heroBadge: ['PROYECTO · UVa 2024', 'PROJECT · UVa 2024', '项目 · UVa 2024'],
+  heroH: ['Choose your <em>ideal</em> habitat', 'Choose your <em>ideal</em> habitat', '选择您<em>理想</em>的栖息地'],
+  heroP: ['Habitaciones y pisos con opiniones de quien ya vivió allí, visitas a distancia y un intérprete a tu lado.', 'Rooms and flats with reviews from people who lived there, remote viewings and an interpreter by your side.', '房间和公寓附有曾经住过的人的评价、远程看房，还有口译员在您身边。'],
+  cat: ['Category', 'Category', '类别'], more: ['More', 'More', '更多'], reset: ['Reset', 'Reset', '重置'], sbtn: ['Search', 'Search', '搜索'],
+  allLoc: ['Location', 'Location', '地点'], allCat: ['Category', 'Category', '类别'],
+  price: ['Precio de alquiler', 'Rental price', '租金价格'], washer: ['Washer', 'Washer', '洗衣机'], fire: ['Fireplace', 'Fireplace', '壁炉'], fridge: ['Refrigerator', 'Refrigerator', '冰箱'], wifi: ['WiFi', 'WiFi', 'WiFi'],
+  mostS: ['MOST VIEWED', 'MOST VIEWED', '最受关注'], mostH: ['POPULAR!', 'POPULAR!', '受欢迎！'],
+  helpS: ['Do you need our help?', 'Do you need our help?', '您需要我们的帮助吗？'], helpH: ['Necesitas ayutamos?', 'Do you need help?', '你需要帮助吗？'],
+  s1: ['Visita con Agente PRO', 'Visit with a PRO Agent', '拜访 PRO 代理'], s1b: ['Online Viewing', 'Online Viewing', '在线观看'],
+  s2: ['Comunicación SIN Barreras', 'Communication WITHOUT Barriers', '沟通无障碍'], s2b: ['Accompanying Translation', 'Accompanying Translation', '陪同翻译'],
+  s3: ['Comentario en Comunidad', 'Community Comments', '社区评论'], s3b: ["Let's Share!", "Let's Share!", '一起分享吧！'],
+  newS: ['NEWWWWWS!', 'NEWWWWWS!', '新WWWWW！'], newH: ['LA MAS NUEVA!', 'THE NEWEST!', '最新的！'],
+  howS: ['COmo funciona', 'How it works', '如何运作'], howH: ['Como Buscar una Buena Piso', 'How to Find a Good Flat', '如何找到一个好公寓'],
+  h1: ['Choose Location', 'Choose Location', '选择地点'], h2: ['Loading the Best one with reviewer', 'Loading the Best one with reviewer', '加载带有评论者的最佳房源'], h3: ['Live, Fun, Social!', 'Live, Fun, Social!', '生活、乐趣、社交！'],
+  ctaH: ['Find Your Dreaming Room', 'Find Your Dreaming Room', '找到您梦想的房间'], ctaB: ['Search Right Now', 'Search Right Now', '立即搜索'],
+  tS: ['Trusted By thousands', 'Trusted By thousands', '受到数千人信赖'], tH: ['Testimonials', 'Testimonials', '推荐'],
+  teamS: ['Perfect Team', 'Perfect Team', '完美团队'], teamH: ['Nosotros Equipos, Vosotros Amigos', 'We the Team, You the Friends', '我们是团队，你们是朋友'],
+  omit: ['Reconstrucción: los nombres del equipo no se publican.', 'Rebuild: team members’ names are not published.', '复原版：团队成员姓名不公开。'],
+  fC: ['Contacto con nosotros!', 'Contact us!', '与我们联系！'], fL: ['Links', 'Links', '链接'], fLatest: ['Últimos', 'Latest', '最新'], fPop: ['Popular', 'Popular', '流行'], fDont: ['DONT TOUCH HERE', 'DONT TOUCH HERE', '别碰这里'],
+  fS: ['Suscribirse', 'Subscribe', '订阅'], fSp: ['Únete a HABITAKIUM™ y recibe los pisos nuevos antes que nadie.', 'Join HABITAKIUM™ and get new flats before anyone else.', '加入 HABITAKIUM™，比任何人都先收到新公寓。'], fSb: ['Subscribe', 'Subscribe', '订阅'], email: ['Tu email', 'Your email', '您的电子邮件'],
+  mailHidden: ['(correo omitido)', '(email omitted)', '（邮箱已省略）'],
+  copy: ['Copyright © 2024-2025 Habitake · Proyecto de Círculo de Bloomsbury', 'Copyright © 2024-2025 Habitake · A Bloomsbury Circle project', '版权所有 © 2024-2025 Habitake · Bloomsbury 圈子的项目'],
+  cfErr: ['Se ha producido un error al intentar enviar tu mensaje. Por favor, inténtalo de nuevo más tarde.', 'There was an error trying to send your message. Please try again later.', '尝试发送您的消息时出错。请稍后再试。'],
+  egg: ['Aquí había un huevo de pascua con la foto del equipo. No se incluye en esta reconstrucción.', 'There used to be an easter egg with the team photo here. It is not part of this rebuild.', '这里原来有个藏着团队照片的彩蛋，复原版不放。'],
+  listings: ['Listings', 'Listings', '房源'], sortNew: ['Sort by: Newest', 'Sort by: Newest', '排序方式：最新'], sortTA: ['Sort by: Title Asc', 'Sort by: Title Asc', '排序方式：标题升序'], sortTD: ['Sort by: Title Desc', 'Sort by: Title Desc', '排序方式：标题降序'], sortPA: ['Sort by: Price Asc', 'Sort by: Price Asc', '排序方式：价格升序'], sortPD: ['Sort by: Price Desc', 'Sort by: Price Desc', '排序方式：价格降序'],
+  feat: ['Featured Properties', 'Featured Properties', '精选房产'], types: ['Property Types', 'Property Types', '房产类型'], none: ['No hay resultados con estos filtros.', 'No results for these filters.', '没有符合这些筛选条件的结果。'],
+  beds: ['Bedrooms', 'Bedrooms', '卧室'], baths: ['Bathrooms', 'Bathrooms', '浴室'], size: ['Habitación en piso de', 'Room in a flat of', '公寓内的房间'], month: ['/ mes', '/ month', '/ 月'],
+  descT: ['Descripción', 'Description', '描述'], amT: ['Características', 'Features', '特征'], mapT: ['Ubicación', 'Location', '位置'],
+  rev: ['Opiniones de la comunidad', 'Community reviews', '社区评论'], r1: ['Experiencia de residentes', 'Resident experience', '居民体验'], r2: ['Contrato y fianza', 'Contract & deposit', '合同和押金'], r3: ['Vida en el barrio', 'Neighbourhood life', '邻里生活'],
+  revOff: ['Las valoraciones y comentarios de la comunidad están desactivados temporalmente.', 'Community ratings and comments are temporarily switched off.', '社区评分和评论暂时关闭。'], revWhy: ['Leer el aviso', 'Read the notice', '阅读公告'],
+  revPh: ['Únete a la discusión...', 'Join the discussion...', '加入讨论……'], revCnt: ['0 comentarios', '0 comments', '0 条评论'],
+  agT: ['¿No puedes venir a verlo?', 'Can’t come to see it?', '不能亲自来看吗？'], agP: ['Un Agente PRO lo visita por ti en directo y le hace tus preguntas al propietario.', 'A PRO Agent visits it for you live and asks the landlord your questions.', 'PRO 代理会为您现场直播看房，并替您向房东提问。'], agB: ['Pedir visita online', 'Book an online viewing', '预约在线看房'], agI: ['Pedir intérprete', 'Book an interpreter', '预约口译员'],
+  agToast: ['Solo para abonados a HABITAKIUM™. Inicia sesión para continuar.', 'For HABITAKIUM™ subscribers only. Log in to continue.', '仅限 HABITAKIUM™ 订户。请登录后继续。'],
+  login: ['Iniciar sesión', 'Log in', '登录'], loginP: ['Para publicar un anuncio necesitas una cuenta.', 'You need an account to post a listing.', '发布房源需要一个帐户。'], user: ['Usuario o correo', 'Username or email', '用户名或电子邮件'], pass: ['Contraseña', 'Password', '密码'],
+  loginErr: ['El registro y el acceso están cerrados temporalmente mientras arreglamos el servidor.', 'Sign-up and log-in are closed while we fix the server.', '我们修复服务器期间，注册和登录暂时关闭。'],
+  by: ['por', 'by', '经过'], nocm: ['Sin comentarios', 'No comments', '暂无评论'], uncat: ['Sin categoría', 'Uncategorized', '未分类'], recent: ['Entradas recientes', 'Recent posts', '最近登录'], cats: ['Categorías', 'Categories', '类别'],
+  island: ['Isla', 'Island', '岛'], travel: ['Viajes', 'Travel', '旅行'], sPh: ['Buscar...', 'Search...', '搜索...'],
+  cmtOff: ['Los comentarios están cerrados.', 'Comments are closed.', '评论已关闭。'],
+  aboutS: ['Sobre nosotros', 'About us', '关于我们'], aboutH: ['Quiénes somos', 'Who we are', '我们是谁'], where: ['Dónde estamos', 'Where we are', '我们在哪里'], sendT: ['Send Us a Message', 'Send Us a Message', '给我们留言'], send: ['Send', 'Send', '发送'],
+  nm: ['Nombre', 'Name', '名字'], msgT: ['Mensaje', 'Message', '信息'], contT: ['Contáctenos', 'Contact us', '联系我们'], addr: ['Dirección', 'Address', '地址'], hours: ['Horario', 'Working Hours', '工作时间'], hoursV: ['Lunes - Viernes : 9:00 - 21:00', 'Monday - Friday : 9:00 - 21:00', '周一至周五：9:00 - 21:00'], phone: ['Teléfono', 'Phone', '电话'],
+  chatS: ['Normalmente responde en unas horas', 'Usually replies within hours', '通常在几小时内回复'], chat1: ['¡Hola! 👋 ¿Buscas habitación en Valladolid o Madrid?', 'Hi! 👋 Looking for a room in Valladolid or Madrid?', '你好！👋 在找巴利亚多利德或马德里的房间吗？'], chat2: ['Ahora no hay nadie conectado. Vuelve en horario de oficina.', 'Nobody is online right now. Come back during office hours.', '现在没有人在线。请在办公时间再来。'], chatIn: ['Escribe un mensaje…', 'Type a message…', '输入消息……'],
+  schem: ['Mapa esquemático', 'Schematic map', '示意地图'], dead: ['Enlace no disponible', 'Link no longer available', '链接已失效'], rent: ['Rent', 'Rent', '出租']
+};
+const LI = { es: 0, en: 1, zh: 2 };
+const t = k => (T[k] || [k, k, k])[LI[LG]];
+const P3 = o => o[LG] ?? o.es;
+const LOREM = 'Duis sed odio sit amet nibh vulputate cursus amet mauris. Morbi accumsan ipsum velit. Nam nec tellusa odio tincidunt auctorare odioon mauris vitae elit.';
+// 房源：原站导出里的 5 条（WP Directory Kit），描述原文为西语；面积「3m²」是原站录错的，照原样保留
+const L = [
+  { id: 'very-good-house', city: 'Valladolid', loc: 'Valladolid, Valladolid', type: 'hab', price: 230, m2: 15, beds: null, baths: 1, img: ['vgh-1', 'vgh-2'], am: ['wifi'], date: 1, map: [520, 360],
+    title: { es: 'Very Good house', en: 'Very Good house', zh: '非常好的房子' },
+    ex: { es: 'Una buena habitacion con una bano privado.', en: 'A good room with a private bathroom.', zh: '一间带私人浴室的好房间。' },
+    d: { es: 'Una buena habitacion con una bano privado.\nCocina publica con otros 3 habitaciones.\nAgua, luz, gas no incluye en la precio.\nInternet incluye', en: 'A good room with a private bathroom.\nKitchen shared with 3 other rooms.\nWater, electricity and gas are not included in the price.\nInternet included', zh: '一间带私人浴室的好房间。\n厨房与其他 3 个房间共用。\n水、电、燃气不包含在价格中。\n包含互联网' } },
+  { id: 'amor-de-dios-1', city: 'Valladolid', loc: 'Valladolid, Valladolid', type: 'hab', price: 325, m2: 25, beds: 3, baths: 1, img: ['amor-1'], am: ['washer', 'fridge', 'wifi'], date: 2, feat: 1, pop: 1, map: [610, 200],
+    title: { es: 'Habitación en calle del Amor de Dios, 1', en: 'Room on calle del Amor de Dios, 1', zh: '阿莫尔德迪奥斯街 1 号的房间' },
+    ex: { es: 'HABITACIONES EN ALQUILER [A partir de Junio de 2024] Ubicación: Calle Amor De Dios (Valladolid)', en: 'ROOMS FOR RENT [From June 2024] Location: Calle Amor De Dios (Valladolid)', zh: '房间出租【2024 年 6 月起】位置：阿莫尔德迪奥斯街（巴利亚多利德）' },
+    d: { es: 'HABITACIONES EN ALQUILER [A partir de Junio de 2024]\nUbicación: Calle Amor De Dios (Valladolid)\n- 3 habitaciones con escritorio\n- Cerradura individual en cada puerta\n- WIFI incluido\n- Menaje de cocina (sartenes, platos, vasos…)\n- Horno y vitrocerámica\n- Lavadora\n- TV\n- Luz + gas + agua (NO INCLUIDO)\nDistancias andando\n- Supermercado: 3 min (Mercadona)\n- Campus Universitario: 5 min\n- Zona centro: 15 min\n- Hospital Clínico Universitario: 9 min\n- Parada autobus: 2 min.',
+         en: 'ROOMS FOR RENT [From June 2024]\nLocation: Calle Amor De Dios (Valladolid)\n- 3 rooms with a desk\n- Individual lock on every door\n- WIFI included\n- Kitchenware (pans, plates, glasses…)\n- Oven and ceramic hob\n- Washing machine\n- TV\n- Electricity + gas + water (NOT INCLUDED)\nWalking distances\n- Supermarket: 3 min (Mercadona)\n- University campus: 5 min\n- City centre: 15 min\n- University Clinical Hospital: 9 min\n- Bus stop: 2 min.',
+         zh: '房间出租【2024 年 6 月起】\n位置：阿莫尔德迪奥斯街（巴利亚多利德）\n- 3 个带书桌的房间\n- 每扇门都有独立门锁\n- 包含 WIFI\n- 厨具（平底锅、盘子、杯子……）\n- 烤箱和电陶炉\n- 洗衣机\n- 电视\n- 电 + 燃气 + 水（不包含）\n步行距离\n- 超市：3 分钟（Mercadona）\n- 大学校园：5 分钟\n- 市中心：15 分钟\n- 大学临床医院：9 分钟\n- 公交车站：2 分钟。' } },
+  { id: 'glorieta-san-vicente-2', city: 'Madrid', loc: 'Madrid, Madrid, Spain', type: 'piso', price: 600, m2: 3, beds: 2, baths: 2, img: ['sanvicente'], am: ['washer', 'fridge', 'wifi'], date: 4, pop: 1, map: [470, 200],
+    title: { es: 'Habitación en glorieta San Vicente, 2', en: 'Room on glorieta San Vicente, 2', zh: '圣维森特环岛 2 号的房间' },
+    ex: { es: 'Precioso y luminoso piso con espectaculares vistas a Madrid Río.', en: 'Beautiful, bright flat with spectacular views over Madrid Río.', zh: '美丽明亮的公寓，可欣赏马德里河的壮观景色。' },
+    d: { es: 'Precioso y luminoso piso con espectaculares vistas a Madrid Río. Disponibles dos habitaciones de 600€ y 630€ respectivamente más gastos. Se pide mes de fianza.\nA compartir con personas orientadas al mundo emprendedor, empresarial y de crecimiento, ¡ven a verlo! Entorno pensado para el teletrabajo y la concentración. Personas NO fumadoras.\nElectricidad, gas y calefacción central (contadores individuales) a compartir. Gastos de limpieza y wifi incluidos.\nEl piso consta de un confortable salón-comedor. Cocina equipada con todo lo necesario. Dos baños. Terraza a Madrid Río con mesa y sillas. Espacios de almacenaje y armarios empotrados.\nBuena comunicación: Príncipe Pío línea 10 (metro y Renfe) y Puerta del Ángel línea 6 (metro). Autobús 25, 500, etc.',
+         en: 'Beautiful, bright flat with spectacular views over Madrid Río. Two rooms available at €600 and €630 respectively, plus bills. One month’s deposit.\nTo share with people into entrepreneurship, business and growth — come and see it! Set up for remote work and focus. NON-smokers.\nElectricity, gas and central heating (individual meters) shared. Cleaning and wifi included.\nComfortable living-dining room, fully equipped kitchen, two bathrooms, terrace over Madrid Río with table and chairs, storage and built-in wardrobes.\nGood transport: Príncipe Pío line 10 (metro and Renfe) and Puerta del Ángel line 6 (metro). Buses 25, 500, etc.',
+         zh: '美丽明亮的公寓，可欣赏马德里河的壮观景色。两个房间可供出租，分别为 600 欧元和 630 欧元，另加费用。需要一个月押金。\n与面向创业、商业和成长世界的人合租，来看看吧！环境专为远程办公和专注而设计。不吸烟者。\n电、燃气和集中供暖（独立电表）分摊。包含清洁和 wifi 费用。\n公寓有舒适的客厅兼餐厅。厨房配备一切必需品。两个浴室。面向马德里河的露台，带桌椅。储物空间和嵌入式衣柜。\n交通便利：皇子山站 10 号线（地铁和 Renfe）和天使门站 6 号线（地铁）。公交车 25、500 路等。' } },
+  { id: 'ribera-del-manzanares-103', city: 'Madrid', loc: 'Madrid, Madrid', type: 'hab', price: 430, m2: 3, beds: 3, baths: 1, img: ['ribera'], am: ['washer', 'fridge', 'wifi'], date: 5, map: [330, 120],
+    title: { es: 'Habitación en calle de la Ribera del Manzanares, 103', en: 'Room on calle de la Ribera del Manzanares, 103', zh: '曼萨纳雷斯河岸街 103 号的房间' },
+    ex: { es: 'NO PASES EL TÓRRIDO CALOR DE MADRID EN VERANO.', en: 'DON’T SWELTER THROUGH MADRID’S SCORCHING SUMMER.', zh: '不要在马德里炎热的夏天受热。' },
+    d: { es: 'NO PASES EL TÓRRIDO CALOR DE MADRID EN VERANO.\nCómoda habitación con aire acondicionado en piso para compartir en Ribera del Manzanares 103. Madrid. Colonia del Manzanares, frente al río, entre parque del Oeste y Casa de Campo.\n3 habitaciones, salón, cocina, trastero y aseo, aire acondicionado en salón y en cada habitación, imprescindible en Madrid en verano. Calefacción central de gas, cómodo, reformado y totalmente amueblado.\nEntre el parque del Oeste y la Casa de Campo, a 10 minutos del intercambiador y metro Príncipe Pío. Bien comunicado para Politécnica, Complutense y Somosaguas por tres líneas de metro (6, 10 y ramal a Ópera) y tren de cercanías. Además, autobuses 75, 41 y 46.\nTres habitaciones, de distinto tamaño y precio: 450€ a 480€. Los gastos de luz, agua, internet y limpieza semanal de partes comunes ascienden a 80 € adicionales que se incluyen en el contrato.',
+         en: 'DON’T SWELTER THROUGH MADRID’S SCORCHING SUMMER.\nComfortable air-conditioned room in a shared flat at Ribera del Manzanares 103, Madrid. Colonia del Manzanares, facing the river, between Parque del Oeste and Casa de Campo.\n3 bedrooms, living room, kitchen, storage room and toilet; air conditioning in the living room and every bedroom — essential in a Madrid summer. Gas central heating, comfortable, renovated and fully furnished.\n10 minutes from the Príncipe Pío interchange. Well connected to the Politécnica, Complutense and Somosaguas by three metro lines (6, 10 and the Ópera branch) and commuter rail, plus buses 75, 41 and 46.\nThree rooms of different sizes and prices: €450 to €480. Electricity, water, internet and weekly cleaning of shared areas add €80, included in the contract.',
+         zh: '不要在马德里炎热的夏天受热。\n位于马德里曼萨纳雷斯河岸街 103 号合租公寓中的舒适空调房。曼萨纳雷斯社区，面朝河流，位于西部公园和田园之家之间。\n3 间卧室、客厅、厨房、储藏室和卫生间，客厅和每个房间都有空调，这在马德里的夏天是必不可少的。燃气集中供暖，舒适，翻新，家具齐全。\n距离皇子山换乘站和地铁 10 分钟。通过三条地铁线路（6 号线、10 号线和歌剧院支线）和通勤火车可方便前往理工大学、康普顿斯大学和索莫萨瓜斯。此外还有 75、41 和 46 路公交车。\n三个房间，大小和价格不同：450 欧元至 480 欧元。电、水、网络和公共区域每周清洁费用另加 80 欧元，包含在合同中。' } },
+  { id: 'madre-de-dios-25', city: 'Valladolid', loc: 'Valladolid, Valladolid', type: 'casa', price: 750, m2: 85, beds: 3, baths: 1, img: [], am: ['fridge', 'wifi'], date: 3, map: [650, 262],
+    title: { es: 'Casa en calle Madre de Dios, 25', en: 'House on calle Madre de Dios, 25', zh: '马德雷德迪奥斯街 25 号的房子' },
+    ex: { es: 'CASA LIBRE para sanitarios, docentes, opositores, interinos, MIR, trabajadores', en: 'HOUSE AVAILABLE for healthcare staff, teachers, exam candidates, MIR doctors, workers', zh: '免费房屋，供医护人员、教师、考生、临时工、MIR、工人使用' },
+    d: { es: 'CASA LIBRE para sanitarios, docentes, opositores, interinos, MIR, trabajadores.\nTres habitaciones con llave, amplias y exteriores, salón, cocina y baño. En la C/ Madre de Dios, junto al hospital y el campus Universitario, a 10 minutos de la Plaza Mayor.\nBuscamos personas serias, responsables, respetuosas. Te facilitamos utensilios de cocina para que no tengas que comprar nada: vajilla (para cada una de las habitaciones), cazuelas, sartenes, cubiertos.\nNo se admiten fumadores. No se admiten animales. No se permiten fiestas. Máxima limpieza.\nLa propiedad solicita contrato de trabajo indefinido para entrar en la vivienda, estancia mínima de 6 meses.\nPrecio por habitación: 350€ incluido internet y comunidad. Agua, luz y calefacción aparte.',
+         en: 'HOUSE AVAILABLE for healthcare staff, teachers, exam candidates, temporary staff, MIR doctors and workers.\nThree lockable rooms, spacious and exterior, living room, kitchen and bathroom. On C/ Madre de Dios, next to the hospital and the university campus, 10 minutes from the Plaza Mayor.\nWe are looking for serious, responsible, respectful people. Kitchenware is provided so you don’t need to buy anything: tableware for each room, pots, pans, cutlery.\nNo smokers. No pets. No parties. Spotless.\nThe owner asks for a permanent employment contract and a minimum stay of 6 months.\nPrice per room: €350 including internet and building fees. Water, electricity and heating extra.',
+         zh: '免费房屋，供医护人员、教师、考生、临时工、MIR、工人使用。\n三间带钥匙的房间，宽敞朝外，客厅、厨房和浴室。位于马德雷德迪奥斯街，靠近医院和大学校园，距离主广场 10 分钟。\n我们寻找认真、负责、尊重他人的人。我们为您提供厨房用具，让您无需购买任何东西：餐具（每个房间一套）、锅、平底锅、餐具。\n不允许吸烟者。不允许动物。不允许聚会。最大程度的清洁。\n业主要求无固定期限的工作合同才能入住，最短居住 6 个月。\n每个房间价格：350 欧元，包括互联网和社区费用。水、电和暖气另付。' } }
 ];
-const NAMES = { buscar: 'Buscar · Valladolid', detalle: 'Detalle del piso', resena: 'Escribir reseña', enviado: 'Reseña enviada', moder: 'Cola de moderación', agregado: 'Puntuación agregada', alta: 'Alta de piso', altaok: 'Piso publicado' };
-const CM = { buscar: [['J', '#e8730c', '¿Ponemos de cuántas reseñas sale el resumen IA? Si no, nadie se lo cree.', '12 abr'], ['B', '#12b76a', 'El filtro «+6 meses» debería ir activado por defecto.', '12 abr']], detalle: [['C', '#f04438', 'La fianza tiene que verse antes que las fotos. Es lo que más preguntaron en las entrevistas.', '15 abr'], ['J', '#e8730c', 'Ok, la subo encima de «Barrio».', '15 abr']], resena: [['A', '#7a5af8', 'Pedir el contrato asusta. Explicar que solo miramos fechas y dirección.', '18 abr']], moder: [['D', '#2e90fa', 'Marcar en rojo si hay teléfonos o nombres completos.', '20 abr']], enviado: [], agregado: [['J', '#e8730c', 'Peso por duración: 12 meses cuenta más que 2.', '22 abr']], alta: [['B', '#12b76a', 'Arranque en frío: empezamos con pisos de estudiantes que ya conocemos.', '24 abr']], altaok: [] };
-let flow = 0, cur = 'buscar', hist = [], rate = { c: 4, e: 3, b: 5 }, fian = 1, up = 0, q = [1, 1, 1];
-const S = {
-  buscar: () => `<div class="hd"><span class="lg">habitake</span><span class="sp"></span><span class="me">JX</span></div><div class="srch">⌕ Valladolid · Centro y Universidad</div><div class="chips"><span class="chip on">Reseñas +6 meses</span><span class="chip">Contrato verificado</span><span class="chip">≤ 600 €</span><span class="chip">Mascotas</span></div><div class="ai"><b>✦ Resumen IA</b> · En esta zona, quien se quedó más de un año habla bien del transporte y mal del ruido los jueves. <u>Basado en 46 reseñas</u></div>
-  ${[['Piso 3 hab. · Calle Santiago', '540 €', '4,4', 14, 'linear-gradient(135deg,#d6c3a8,#8c7a62)', 'Contrato verificado'], ['Estudio · Plaza Circular', '450 €', '3,7', 6, 'linear-gradient(135deg,#9fb3c8,#56708a)', 'Fianza: 2 meses'], ['Piso 2 hab. · Paseo Zorrilla', '610 €', '4,1', 9, 'linear-gradient(135deg,#b8c9a8,#6a7f58)', 'Contrato verificado']].map((c, i) => `<div class="card" ${i === 0 ? 'data-go="detalle"' : ''}><div class="ph" style="background:${c[4]}"><span class="bd">${c[5]}</span></div><div class="in"><div class="row"><b>${c[0]}</b><span class="st">${c[1]}<span class="mu">/mes</span></span></div><div class="mu">★ ${c[2]} · ${c[3]} reseñas de inquilinos de +6 meses</div><div class="src">Agregado de 3 portales · actualizado hace 2 días</div></div></div>`).join('')}`,
-  detalle: () => `<div class="hd"><span class="bk" data-go="back">‹</span><b>Calle Santiago</b><span class="sp"></span>♡</div><div class="ph" style="height:190px;background:linear-gradient(135deg,#d6c3a8,#8c7a62)"></div><div style="padding:12px 18px"><div class="row"><b style="font-size:18px">540 €/mes</b><span class="mu">3 hab. · 85 m²</span></div><div class="mu">★ 4,4 · 14 reseñas largas · <span class="vf">Contrato verificado</span></div></div>
-  <div class="sec"><h4>Contrato y fianza</h4><div class="ck"><i class="y">✓</i>Fianza: 1 mes (legal) + sin garantía extra</div><div class="ck"><i class="y">✓</i>Duración mínima 1 año, salida con 30 días de aviso</div><div class="ck"><i class="q">?</i>Gastos de comunidad: «según consumo» — 3 inquilinos dicen que suben en invierno</div><div class="ck"><i class="n">✕</i>Fianza devuelta a tiempo: 2 de 5 dicen que tardó más de 2 meses</div></div>
-  <div class="sec"><h4>Qué dicen quienes vivieron +6 meses</h4><div class="sum"><b>✦ Resumen IA</b> <small>de 14 reseñas verificadas</small><ul><li>Casero responde rápido a averías.</li><li>Calefacción vieja: factura alta en enero.</li><li>Ruido de bares los jueves.</li></ul></div></div>
-  <div class="sec"><h4>Barrio</h4><div class="nb"><div>🛒 Supermercado · 4 min</div><div>🚌 Bus a campus · 2 min</div><div>🏥 Centro de salud · 9 min</div><div>🌙 Ruido nocturno · medio</div></div></div>
-  <div class="sec"><h4>Reseñas</h4>${[['M.', 'Vivió 14 meses', 'Buen casero. La calefacción es lo peor, pero lo avisó antes de firmar.'], ['R.', 'Vivió 9 meses', 'Bien comunicado. Me devolvieron la fianza a los 70 días, tuve que insistir.']].map(r => `<div class="rv"><div class="who"><b>${r[0]}</b><span class="vf">✓ ${r[1]}</span></div>${r[2]}</div>`).join('')}</div>
-  <div class="cta"><button class="btn" data-go="resena">Viví aquí · Escribir reseña</button></div>`,
-  resena: () => `<div class="hd"><span class="bk" data-go="back">‹</span><b>Tu reseña</b></div><div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
-  <div class="fld"><label>1. Demuestra que viviste aquí</label><div class="up ${up ? 'ok' : ''}" data-go="up">${up ? '✓ contrato_2023.pdf · fechas y dirección coinciden<br><small>Solo miramos fechas y dirección. El archivo se borra tras verificar.</small>' : '⇪ Sube contrato o recibo de alquiler<br><small>Solo miramos fechas y dirección</small>'}</div></div>
-  <div class="fld"><label>2. Puntúa</label>${[['c', 'Casero'], ['e', 'Estado del piso'], ['b', 'Barrio']].map(([k, n]) => `<div class="rt">${n}<span class="stars" data-k="${k}">${[1, 2, 3, 4, 5].map(i => `<span data-go="star" data-v="${i}" class="${i <= rate[k] ? 'on' : ''}">★</span>`).join('')}</span></div>`).join('')}<div class="rt" style="margin-top:10px">¿Te devolvieron la fianza a tiempo?</div><div class="yn">${['Sí', 'Tarde', 'No'].map((x, i) => `<span data-go="fian" data-v="${i}" class="${i === fian ? 'on' : ''}">${x}</span>`).join('')}</div></div>
-  <div class="fld"><label>3. Cuéntalo</label><textarea placeholder="Lo que te habría gustado saber antes de firmar…">La calefacción gasta mucho en invierno; el casero arregla rápido.</textarea></div>
-  <div class="cta"><button class="btn" data-go="${up ? 'enviado' : 'needup'}">Enviar a revisión</button></div>`,
-  enviado: () => `<div class="hd"><span class="bk" data-go="back">‹</span><b>Reseña enviada</b></div><div style="text-align:center;padding:24px 18px 10px"><div style="width:64px;height:64px;border-radius:50%;background:#fff4ef;color:#e4572e;display:grid;place-items:center;font-size:30px;margin:0 auto 12px">✓</div><b style="font-size:18px">Gracias. La revisamos antes de publicarla.</b><p class="mu" style="font-size:13px">Normalmente en menos de 48 h.</p></div>
-  <div class="tl"><div class="d">Contrato verificado<small>fechas: sep 2022 – nov 2023</small></div><div class="c">En moderación<small>comprobamos datos personales y lenguaje</small></div><div>Publicada<small>entra en la puntuación del piso</small></div><div>Recomendación actualizada<small>pesa más por haber vivido 14 meses</small></div></div>
-  <div class="cta"><button class="btn sec2" data-go="moder">Ver como moderador →</button></div>`,
-  moder: () => `<div class="hd"><b>Moderación</b><span class="sp"></span><span class="mu">${q.filter(Boolean).length} pendientes</span></div>
-  ${[['Calle Santiago', '★ 4 · Vivió 14 meses', 'La calefacción gasta mucho en invierno; el casero arregla rápido.', '<span class="fg g">contrato ✓</span>'], ['Plaza Circular', '★ 1 · Vivió 2 meses', 'El casero es un desastre, llamadle al 6** *** ***…', '<span class="fg r">teléfono</span><span class="fg a">tono</span>'], ['Paseo Zorrilla', '★ 5 · Vivió 3 semanas', '¡Perfecto! ¡El mejor piso! Contactad con la agencia…', '<span class="fg a">posible promo</span><span class="fg r">estancia corta</span>']].map((r, i) => q[i] ? `<div class="q"><div class="row"><b>${r[0]}</b><span class="mu">${r[1]}</span></div><div style="margin:4px 0">${esc(r[2])}</div>${r[3]}<div class="act"><span class="ok2" data-go="ok" data-i="${i}">Publicar</span><span class="no2" data-go="no" data-i="${i}">Rechazar</span></div></div>` : '').join('') || '<p style="text-align:center" class="mu">Cola vacía ✓</p>'}
-  <div class="cta"><button class="btn sec2" data-go="agregado">Ver puntuación agregada →</button></div>`,
-  agregado: () => `<div class="hd"><span class="bk" data-go="back">‹</span><b>Calle Santiago · puntuación</b></div><div style="padding:6px 18px"><b style="font-size:34px">4,4</b> <span class="mu">→ ${q[0] ? '4,4' : '4,3'} tras la nueva reseña</span></div>
-  <div class="sec"><h4>Cómo se calcula</h4>${[['Casero', 4.6], ['Estado', 3.8], ['Barrio', 4.7], ['Fianza a tiempo', 3.1]].map(([n, v]) => `<div class="rt">${n}<span style="display:flex;align-items:center;gap:8px"><i style="display:block;width:120px;height:6px;border-radius:3px;background:linear-gradient(90deg,#e4572e ${v / 5 * 100}%,#eee7e1 0)"></i>${v}</span></div>`).join('')}<p class="mu" style="font-size:12px">Cada reseña pesa según los meses vividos (máx. 12). Las de menos de 3 meses no cuentan para la nota.</p></div>
-  <div class="sec"><h4>Recomendado para</h4><div class="nb"><div>🎓 Estudiantes de la UVa</div><div>🚌 Sin coche</div></div></div><div class="cta"><button class="btn sec2" data-go="buscar">Volver al inicio</button></div>`,
-  alta: () => `<div class="hd"><b>Publicar un piso</b></div><div class="steps"><i class="on"></i><i></i><i></i></div><div class="fld"><label>Dirección</label><div class="up" style="text-align:left">Calle ________, Valladolid</div></div><div class="fld"><label>Condiciones (se muestran tal cual)</label><div class="ck"><i class="y">✓</i>Fianza: 1 mes</div><div class="ck"><i class="y">✓</i>Gastos incluidos: agua</div><div class="ck"><i class="q">?</i>Garantía adicional: no indicada</div></div><div class="fld"><label>¿Ya está en otro portal?</label><div class="up" style="text-align:left">Pega el enlace y lo importamos ✦</div></div><div class="cta"><button class="btn" data-go="altaok">Publicar</button></div>`,
-  altaok: () => `<div class="hd"><b>Piso publicado</b></div><div style="padding:20px 18px"><b style="font-size:18px">Tu piso ya aparece en Habitake</b><p class="mu">Aún no tiene reseñas. Invita a antiguos inquilinos: sus reseñas verificadas suben tu posición.</p></div><div class="cta"><button class="btn sec2" data-go="buscar">Ver como inquilino</button></div>`
+const TYPE = { hab: ['Habitación', 'Room', '房间'], piso: ['Piso', 'Flat', '公寓'], casa: ['Casa', 'House', '房子'] };
+const tt = k => TYPE[k][LI[LG]];
+// 文章：服务三篇来自原站；另外两篇是 WordPress 模板自带、团队没来得及删的示例文章
+const POSTS = [
+  { id: 'comunidad', title: { es: 'Comentario en Comunidad no disponible temporalmente......', en: 'Community comments temporarily unavailable......', zh: '社区暂时无法评论……' },
+    body: { es: ['Estimado usuarios,', 'Con el corazón en la mano, les pedimos disculpas por los inconvenientes causados debido a la sobrecarga de nuestro servidor web, lo que ha provocado problemas de conexión con la base de datos y la necesidad de desactivar temporalmente el sistema de calificaciones y comentarios de la comunidad. Lamentamos profundamente los problemas que esto ha podido ocasionar.', 'Nuestro equipo técnico está trabajando incansablemente y tiene previsto solucionar estos problemas en las próximas dos semanas. Les aseguramos que el sistema social de nuestra aplicación sigue funcionando normalmente, y pueden seguir utilizándolo para interactuar con otros usuarios.', 'Agradecemos enormemente su comprensión y apoyo. Nos esforzaremos al máximo para garantizar que puedan disfrutar de un servicio mejorado.', 'Con sinceridad,<br>El equipo de HABITAKE', '<i>*Terminamos todos exámenes y trabajos en 2 semanas. Son inhumano!</i>'],
+            en: ['Dear users,', 'With our hand on our heart, we apologise for the inconvenience caused by the overload of our web server, which led to database connection problems and forced us to temporarily switch off the community rating and comment system. We are truly sorry for the trouble this may have caused.', 'Our technical team is working tirelessly and plans to fix these problems within the next two weeks. The social features of our app are still working normally, and you can keep using them to talk to other users.', 'Thank you so much for your understanding and support. We will do our best to make sure you can enjoy an improved service.', 'Sincerely,<br>The HABITAKE team', '<i>*We finish all our exams and assignments in 2 weeks. They are inhuman!</i>'],
+            zh: ['亲爱的用户，', '我们真诚地为由于网络服务器过载而造成的不便深表歉意，这导致了与数据库的连接问题，并需要暂时停用社区的评分和评论系统。我们对此可能造成的问题深表遗憾。', '我们的技术团队正在不懈努力，计划在接下来的两周内解决这些问题。我们向您保证，我们应用程序的社交系统仍然正常运行，您可以继续使用它与其他用户互动。', '非常感谢您的理解和支持。我们将尽最大努力确保您能享受到改进后的服务。', '真诚地，<br>HABITAKE 团队', '<i>*我们 2 周后考完所有试、交完所有作业。它们是不人道的！</i>'] } },
+  { id: 'interprete', img: 'srv-interprete', title: { es: 'Comunicación SIN Barreras', en: 'Communication WITHOUT Barriers', zh: '沟通无障碍' },
+    body: { es: ['Inglés, chino, español, alemán, francés, árabe, marciano, cantonés, gallego, catalán… Con miles de idiomas en el mundo, no necesitas saberlos todos, ¡no importa lo que diga el propietario, podemos decírtelo en tu idioma!', '¡Únete ahora a HABITAKIUM™ y podremos estar a tu lado de inmediato! ¡Ayudándote a hacer preguntas al propietario personalmente!', '@IMG', '*El servicio está limitado solo para usuarios de HABITAKIUM™.', '*La última interpretación queda en manos de Grupo de Círculo de bloomsbury©.'],
+            en: ['English, Chinese, Spanish, German, French, Arabic, Martian, Cantonese, Galician, Catalan… With thousands of languages in the world you don’t need to know them all — whatever the landlord says, we can tell you in your language!', 'Join HABITAKIUM™ now and we can be at your side right away, helping you ask the landlord your questions in person!', '@IMG', '*This service is limited to HABITAKIUM™ users.', '*Final interpretation rests with the Bloomsbury Circle Group©.'],
+            zh: ['英语、汉语、西班牙语、德语、法语、阿拉伯语、火星语、粤语、加利西亚语、加泰罗尼亚语……世界上有数千种语言，您不需要全部都懂，无论房东说什么，我们都可以用您的语言告诉您！', '立即加入 HABITAKIUM™，我们可以立即陪在您身边！帮助您亲自向房东提问！', '@IMG', '*此服务仅限 HABITAKIUM™ 用户。', '*最终解释权归 Bloomsbury Circle Group© 所有。'] } },
+  { id: 'agente', img: 'srv-agente', title: { es: 'Visita con Agente PRO ahora！', en: 'Visit with a PRO Agent now！', zh: '立即与 PRO Agent 来访！' },
+    body: { es: ['Si no quiere ver la propiedad en persona, ¡tenemos AGENTE PRO para representarle!', 'Descargar la APP ahora！', '@IMG', '*Este servicio sólo está disponible para los abonados a HABITAKIUM™ de forma gratuita cinco veces al mes, y a partir de entonces por 20 euros cada vez.', '*La última interpretación queda en manos de Grupo de Círculo de bloomsbury©.'],
+            en: ['If you don’t want to see the property in person, we have a PRO AGENT to represent you!', 'Download the APP now！', '@IMG', '*This service is free for HABITAKIUM™ subscribers five times a month, and €20 per visit after that.', '*Final interpretation rests with the Bloomsbury Circle Group©.'],
+            zh: ['如果您不想亲自看房，我们有专业代理人代表您！', '立即下载APP！', '@IMG', '*此服务仅向 HABITAKIUM™ 订户免费提供，每月五次，此后每次收费 20 欧元。', '*最终解释权归 Bloomsbury Circle Group© 所有。'] } },
+  { id: 'glasses', lorem: 1, title: { es: 'Your Glasses Seasonal Update', en: 'Your Glasses Seasonal Update', zh: '您的眼镜季节性更新' } },
+  { id: 'works', lorem: 1, title: { es: 'When it all Just Works', en: 'When it all Just Works', zh: '当一切顺利时' } }
+];
+// 地图：示意图，不是真实底图，也不连外部地图服务
+const MAPS = {
+  Valladolid: `<rect width="1000" height="430" fill="#efe9da"/><path d="M180 -10 C 250 90, 150 170, 230 250 S 260 380, 200 440" stroke="#9cc7e4" stroke-width="26" fill="none"/><path d="M700 -10 C 640 90, 720 160, 600 230 S 520 320, 470 300" stroke="#b9d8ec" stroke-width="10" fill="none"/>
+    <g stroke="#fff" stroke-width="9" fill="none"><path d="M0 120 H1000"/><path d="M0 300 H1000"/><path d="M420 0 V430"/><path d="M800 0 V430"/><path d="M260 40 L900 400"/><path d="M300 420 L760 20"/></g>
+    <g stroke="#fffdf6" stroke-width="4" fill="none"><path d="M0 60 H1000"/><path d="M0 190 H1000"/><path d="M0 360 H1000"/><path d="M330 0 V430"/><path d="M520 0 V430"/><path d="M700 0 V430"/><path d="M900 0 V430"/></g>
+    <rect x="455" y="225" width="40" height="30" fill="#e6dcc2"/><text x="440" y="275" font-size="13" fill="#8a7f66">Plaza Mayor</text>
+    <rect x="600" y="140" width="110" height="60" rx="6" fill="#d7e8c9"/><text x="605" y="135" font-size="13" fill="#6a7e5a">Campus Universitario</text>
+    <rect x="720" y="215" width="60" height="40" rx="4" fill="#f2d3d3"/><text x="718" y="270" font-size="12" fill="#a06b6b">H. Clínico</text>
+    <text x="120" y="400" font-size="14" fill="#5f8fb0" font-style="italic">Río Pisuerga</text><text x="60" y="34" font-size="20" font-weight="700" fill="#b4a98c">VALLADOLID</text>`,
+  Madrid: `<rect width="1000" height="430" fill="#efe9da"/><rect x="0" y="0" width="260" height="430" fill="#dcebcf"/><text x="40" y="380" font-size="14" fill="#6a7e5a">Casa de Campo</text><rect x="300" y="0" width="150" height="90" fill="#dcebcf"/><text x="312" y="70" font-size="13" fill="#6a7e5a">Parque del Oeste</text>
+    <path d="M250 -10 C 330 120, 300 220, 420 300 S 600 360, 700 440" stroke="#9cc7e4" stroke-width="24" fill="none"/>
+    <g stroke="#fff" stroke-width="9" fill="none"><path d="M0 230 H1000"/><path d="M560 0 V430"/><path d="M420 0 L820 430"/><path d="M300 430 L1000 60"/></g>
+    <g stroke="#fffdf6" stroke-width="4" fill="none"><path d="M0 120 H1000"/><path d="M0 320 H1000"/><path d="M660 0 V430"/><path d="M780 0 V430"/><path d="M900 0 V430"/></g>
+    <circle cx="500" cy="232" r="9" fill="#fff" stroke="#c9302c" stroke-width="3"/><text x="512" y="256" font-size="12" fill="#8a7f66">Príncipe Pío</text>
+    <rect x="740" y="160" width="60" height="45" fill="#e6dcc2"/><text x="725" y="222" font-size="12" fill="#8a7f66">Palacio Real</text>
+    <text x="350" y="350" font-size="14" fill="#5f8fb0" font-style="italic">Madrid Río</text><text x="820" y="34" font-size="20" font-weight="700" fill="#b4a98c">MADRID</text>`
 };
-function flows() { $('#flows').innerHTML = FLOWS.map((f, i) => `<div class="fl ${i === flow ? 'on' : ''}" data-f="${i}"><i>${i + 1}</i>${f.n}</div><div class="pgs">${f.s.map(s => `<div class="pg ${s === cur && i === flow ? 'on' : ''}" data-s="${s}" data-f="${i}">${NAMES[s]}</div>`).join('')}</div>`).join(''); }
-function show(s, push = true) {
-  if (push && s !== cur) hist.push(cur); cur = s;
-  $('#fr').innerHTML = `<div class="scr"><div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div>${S[s]()}</div>`;
-  $('#fn').textContent = FLOWS[flow].n; flows();
-  $('#cms').innerHTML = (CM[s] || []).map(c => `<div class="cm"><div class="h"><span style="background:${c[1]}">${c[0]}</span><small>${c[3]}</small></div><p>${esc(c[2])}</p></div>`).join('') || '<p style="color:#8a8a8a;padding:0 6px">Sin comentarios en esta pantalla.</p>';
-  $('#info').innerHTML = [['Marco', NAMES[s]], ['Tamaño', '375 × 812'], ['Zonas activas', $('#fr').querySelectorAll('[data-go]').length], ['Versión', 'v3 · abr 2024']].map(([k, v]) => `<div class="kv">${k}<b>${v}</b></div>`).join('');
+const img = n => `img/${n}.webp`;
+const IC = {
+  pin: '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+  bed: '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7v11h2v-2h14v2h2v-6a3 3 0 0 0-3-3h-7v5H5V7H3zm5 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>',
+  bath: '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M7 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm13 6H4v2a5 5 0 0 0 3 4.6V21h2v-1h6v1h2v-1.4a5 5 0 0 0 3-4.6v-2z"/></svg>',
+  area: '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v2H5v6H3V3zm18 18h-8v-2h6v-6h2v8z"/></svg>'
+};
+const photo = (l, cls = 'ph') => l.img.length ? `<div class="${cls}" style="background-image:url(${img(l.img[0])})">` : `<div class="${cls} noimg">`;
+const card = l => `<article class="card" data-go="#/l/${l.id}">${photo(l)}${l.img.length ? '' : `<img src="${img('logo')}" alt="">`}<span class="tg">${t('rent')}</span><span class="pr">€ ${l.price}</span></div>
+  <div class="bd"><div class="loc">${IC.pin}${esc(l.loc)} · ${tt(l.type)}</div><h3>${esc(P3(l.title))}</h3><p class="ex">${esc(P3(l.ex))}</p></div>
+  <div class="ft">${l.beds ? `<span>${IC.bed}${t('beds')}: ${l.beds}</span>` : ''}<span>${IC.bath}${t('baths')}: ${l.baths}</span><span>${IC.area}${l.m2}m²</span></div></article>`;
+const searchBox = () => `<div class="sbox" id="sbox"><div class="row">
+  <select id="fLoc"><option value="">${t('allLoc')}</option><option>Valladolid</option><option>Madrid</option></select>
+  <select id="fCat"><option value="">${t('allCat')}</option><option value="casa">${tt('casa')}</option><option value="piso">${tt('piso')}</option><option value="hab">${tt('hab')}</option></select>
+  <button class="btn gh" id="fMore" type="button">${t('more')} ▾</button><button class="btn gh" id="fReset" type="button">${t('reset')}</button><button class="btn" id="fGo" type="button">${t('sbtn')}</button></div>
+  <div class="more" id="moreBox"><div class="rng">${t('price')} <input type="range" id="fMax" min="200" max="800" step="10" value="800"><b id="fMaxV">≤ € 800</b></div>
+  <div class="chk">${['washer', 'fire', 'fridge', 'wifi'].map(k => `<label><input type="checkbox" value="${k}">${t(k)}</label>`).join('')}</div></div></div>`;
+let F = { loc: '', cat: '', max: 800, am: [], sort: 'new' };
+function bindSearch() {
+  const $ = id => document.getElementById(id); if (!$('sbox')) return;
+  $('fLoc').value = F.loc; $('fCat').value = F.cat; $('fMax').value = F.max; $('fMaxV').textContent = '≤ € ' + F.max;
+  document.querySelectorAll('#moreBox input[type=checkbox]').forEach(c => c.checked = F.am.includes(c.value));
+  if (F.am.length || F.max < 800) $('moreBox').classList.add('on');
+  $('fMore').onclick = () => $('moreBox').classList.toggle('on');
+  $('fMax').oninput = e => $('fMaxV').textContent = '≤ € ' + e.target.value;
+  const read = () => { F.loc = $('fLoc').value; F.cat = $('fCat').value; F.max = +$('fMax').value; F.am = [...document.querySelectorAll('#moreBox input:checked')].map(c => c.value); };
+  $('fGo').onclick = () => { read(); if (location.hash === '#/list') route(); else location.hash = '#/list'; };
+  $('fReset').onclick = () => { F = { loc: '', cat: '', max: 800, am: [], sort: F.sort }; if (/list|map|search/.test(location.hash)) route(); else bindSearch(); };
 }
-$('#fr').onclick = e => {
-  const h = e.target.closest('[data-go]');
-  if (!h) { if (!$('#hot').classList.contains('on')) return; const f = $('#fr'); f.classList.add('flash'); setTimeout(() => f.classList.remove('flash'), 450); return; }
-  const g = h.dataset.go;
-  if (g === 'back') { if (hist.length) show(hist.pop(), false); return; }
-  if (g === 'up') { up = 1; return show('resena', false); }
-  if (g === 'needup') return toast('Primero verifica que viviste aquí');
-  if (g === 'star') { rate[h.parentElement.dataset.k] = +h.dataset.v; return show('resena', false); }
-  if (g === 'fian') { fian = +h.dataset.v; return show('resena', false); }
-  if (g === 'ok' || g === 'no') { q[+h.dataset.i] = 0; toast(g === 'ok' ? 'Publicada · la nota del piso se recalcula' : 'Rechazada · se avisa al autor con el motivo'); return show('moder', false); }
-  const fi = FLOWS.findIndex(f => f.s.includes(g)); if (fi >= 0 && !FLOWS[flow].s.includes(g)) flow = fi;
-  show(g);
+const filtered = () => {
+  const a = L.filter(l => (!F.loc || l.city === F.loc) && (!F.cat || l.type === F.cat) && l.price <= F.max && F.am.every(k => l.am.includes(k)));
+  const s = { new: (x, y) => y.date - x.date, ta: (x, y) => P3(x.title).localeCompare(P3(y.title)), td: (x, y) => P3(y.title).localeCompare(P3(x.title)), pa: (x, y) => x.price - y.price, pd: (x, y) => y.price - x.price }[F.sort];
+  return a.sort(s);
 };
-$('#flows').onclick = e => { const p = e.target.closest('[data-s]'), f = e.target.closest('[data-f]'); if (!f) return; flow = +f.dataset.f; hist = []; show(p ? p.dataset.s : FLOWS[flow].s[0], false); };
-$('#restart').onclick = () => { flow = 0; hist = []; up = 0; q = [1, 1, 1]; show('buscar', false); };
-$('#hot').onclick = e => e.target.classList.toggle('on');
-addEventListener('keydown', e => { const L = FLOWS[flow].s, i = L.indexOf(cur); if (e.key === 'ArrowRight' && i < L.length - 1) show(L[i + 1]); if (e.key === 'ArrowLeft' && i > 0) show(L[i - 1]); });
-const fit = () => { const st = $('#stage'), k = Math.min(1, (st.clientHeight - 64) / 812, (st.clientWidth - 40) / 375); $('#dev').style.transform = `translate(-50%,-50%) scale(${k})`; };
-addEventListener('resize', fit); fit();
-show('buscar', false);
+const sec = (cls, s, h, inner) => `<section class="sec ${cls}"><div class="wrap"><div class="st"><small>${s}</small><h2>${h}</h2></div>${inner}</div></section>`;
+function home() {
+  const pop = L.filter(l => l.pop), nw = [L[0], L[1], L[2]];
+  return `<section class="hero"><div class="wrap"><div><span class="badge">${t('heroBadge')}</span><h1>${t('heroH')}</h1><p class="k">${esc(t('heroP'))}</p></div><img class="lgbig" src="${img('logo')}" alt=""></div></section>
+  <div class="wrap">${searchBox()}</div>
+  ${sec('', t('mostS'), t('mostH'), `<div class="grid2">${pop.map(card).join('')}</div>`)}
+  <section class="sec y"><div class="wrap"><div class="st"><small>${t('helpS')}</small><h2>${t('helpH')}</h2></div><div class="srv">
+   <a href="#/p/agente"><img src="${img('srv-agente')}" alt=""><h3>${t('s1')}</h3><p>${t('s1b')}</p></a>
+   <a href="#/p/interprete"><img src="${img('srv-interprete')}" alt=""><h3>${t('s2')}</h3><p>${t('s2b')}</p></a>
+   <a href="#/p/comunidad"><img src="${img('srv-comunidad')}" alt=""><h3>${t('s3')}</h3><p>${t('s3b')}</p></a></div><p class="news">${t('newS')}</p></div></section>
+  ${sec('', t('newS'), t('newH'), `<div class="grid3">${nw.map(card).join('')}</div>`)}
+  ${sec('g', t('howS'), t('howH'), `<div class="how">${['h1', 'h2', 'h3'].map((k, i) => `<div><b>${i + 1}</b><h4>${t(k)}</h4><p class="lorem">${LOREM}</p></div>`).join('')}</div>`)}
+  <section class="cta"><div class="wrap"><h2>${t('ctaH')}</h2><button class="btn" data-go="#/list">${t('ctaB')}</button></div></section>
+  ${sec('', t('tS'), t('tH'), `<div class="tst">
+    <div><p>When I first came to Barcelona from Japan I had a hard time adjusting, but thanks to the friends I met on Habitake I was able to find a very friendly place to live. Now I'm almost finished with my studies and I've registered as a helper on the Habitake community!</p><div class="who"><span class="av" style="background:#e3a43a">HS</span><div><b>Hana Sakura</b><small>Grado en UPF</small></div></div></div>
+    <div><p>Tuve que quedarme aquí temporalmente durante 6 meses para completar mis prácticas, después de los altos honorarios de la agencia y las malas experiencias fuera de Internet. Un amigo me recomendó Habitake, el sitio era fantástico, todo lo que me interesaba lo tenía alguien que se preocupaba. Los comentarios y las reseñas son impecables.</p><div class="who"><span class="av" style="background:#e3262a">CP</span><div><b>Cristina Pilar de Gonzalez</b><small>Master en UDC</small></div></div></div></div>`)}
+  ${sec('g', t('teamS'), t('teamH'), `<div class="team">${['CEO', 'CTO', 'COO', 'CMO', 'CFO'].map((r, i) => `<div><img src="${img('team-' + (i + 1))}" alt=""><b>${r}</b><span>· · ·</span></div>`).join('')}</div><p class="omit">${t('omit')}</p>`)}`;
+}
+function listPage(kind) {
+  const a = filtered(), feat = L.find(l => l.feat), cnt = k => L.filter(l => l.type === k).length;
+  const name = kind === 'map' ? t('mapping') : kind === 'search' ? t('search') : t('list');
+  const sortSel = `<select id="sort">${[['new', 'sortNew'], ['ta', 'sortTA'], ['td', 'sortTD'], ['pa', 'sortPA'], ['pd', 'sortPD']].map(([v, k]) => `<option value="${v}" ${F.sort === v ? 'selected' : ''}>${t(k)}</option>`).join('')}</select>`;
+  const mapBox = kind === 'map' ? `<div class="map" id="map"><div class="tabs">${Object.keys(MAPS).map(c => `<button data-city="${c}">${c}</button>`).join('')}</div><svg viewBox="0 0 1000 430" id="msvg"></svg><span class="mapnote">${t('schem')}</span></div>` : '';
+  const items = !a.length ? `<div class="empty">${t('none')}</div>` : kind === 'list'
+    ? a.map(l => `<article class="lrow" data-go="#/l/${l.id}">${photo(l)}</div><div class="bd"><div class="loc">${IC.pin} ${esc(l.loc)} · ${tt(l.type)}</div><h3>${esc(P3(l.title))}</h3><div class="pr">€ ${l.price} <small style="font-size:13px;color:#999;font-weight:400">${t('month')}</small></div><p>${esc(P3(l.d))}</p><div class="am">${l.beds ? `<span>${t('beds')}: ${l.beds}</span>` : ''}<span>${t('baths')}: ${l.baths}</span><span>${t('size')}: ${l.m2}m²</span></div></div></article>`).join('')
+    : `<div class="grid2">${a.map(card).join('')}</div>`;
+  return `<div class="pgh"><div class="wrap"><div class="bc">${t('home')} / ${name}</div><h1>${name}</h1></div></div>
+  <div class="wrap">${kind === 'search' ? `<div style="height:76px"></div>${searchBox()}` : ''}<div class="lay"><div>${mapBox}<div class="bar"><b>${a.length} ${t('listings')}</b>${sortSel}</div>${items}</div>
+  <aside class="side"><div class="box"><h4>${t('feat')}</h4><div class="mini" data-go="#/l/${feat.id}"><img src="${img(feat.img[0])}" alt=""><div><b>${esc(P3(feat.title))}</b><span>€ ${feat.price}</span></div></div></div>
+  <div class="box types"><h4>${t('types')}</h4>${['casa', 'piso', 'hab'].map(k => `<a data-type="${k}" class="${F.cat === k ? 'on' : ''}"><span>${tt(k)}</span><span>(${cnt(k)})</span></a>`).join('')}</div></aside></div></div>`;
+}
+function drawMap(city) {
+  const svg = document.getElementById('msvg'); if (!svg) return;
+  document.querySelectorAll('#map .tabs button').forEach(b => b.classList.toggle('on', b.dataset.city === city));
+  const ls = filtered().filter(l => l.city === city);
+  svg.innerHTML = MAPS[city] + ls.map(l => `<g class="pin" data-id="${l.id}" transform="translate(${l.map[0]},${l.map[1]})"><rect x="-30" y="-34" width="60" height="24" rx="12"/><path d="M-6 -11 L0 -2 L6 -11z" fill="#e3262a"/><text x="0" y="-17" text-anchor="middle">€${l.price}</text></g>`).join('');
+  document.querySelector('#map .pop')?.remove();
+  svg.querySelectorAll('.pin').forEach(g => g.onclick = e => {
+    e.stopPropagation(); const l = L.find(x => x.id === g.dataset.id), box = document.getElementById('map'), r = box.getBoundingClientRect();
+    document.querySelector('#map .pop')?.remove();
+    const p = document.createElement('div'); p.className = 'pop'; p.style.left = l.map[0] / 1000 * r.width + 'px'; p.style.top = (l.map[1] - 34) / 430 * r.height + 'px';
+    p.innerHTML = `${photo(l)}</div><div><b>${esc(P3(l.title))}</b><span>€ ${l.price}</span></div>`; p.onclick = () => location.hash = '#/l/' + l.id; box.append(p);
+  });
+}
+function detail(id) {
+  const l = L.find(x => x.id === id); if (!l) return home();
+  const g = l.img.length ? `<div class="gal ${l.img.length < 2 ? 'one' : ''}">${l.img.map(n => `<div style="background-image:url(${img(n)})"></div>`).join('')}</div>` : `<div class="gal one"><div class="noimg"></div></div>`;
+  const star = '<span class="st5">★★★★★</span>';
+  return `<div class="wrap det"><div class="hdr"><div><div class="loc" style="font-size:13.5px">${IC.pin} ${esc(l.loc)} · ${tt(l.type)}</div><h1>${esc(P3(l.title))}</h1></div><div class="big">€ ${l.price} <small>${t('month')}</small></div></div>${g}
+  <div class="lay" style="padding-top:0"><div><div class="facts">${l.beds ? `<div><b>${l.beds}</b>${t('beds')}</div>` : ''}<div><b>${l.baths}</b>${t('baths')}</div><div><b>${l.m2}m²</b>${t('size')}</div><div><b>${tt(l.type)}</b>${t('cat')}</div></div>
+  <h3>${t('descT')}</h3><div class="desc">${esc(P3(l.d))}</div>
+  <h3>${t('amT')}</h3><div class="am">${['washer', 'fire', 'fridge', 'wifi'].map(k => `<span class="${l.am.includes(k) ? '' : 'no'}">${t(k)}</span>`).join('')}</div>
+  <h3>${t('rev')}</h3><div class="wpd"><div class="rt">${['r1', 'r2', 'r3'].map(k => `<div><b>${t(k)}</b>${star}</div>`).join('')}</div><div class="off">${t('revOff')} <a href="#/p/comunidad">${t('revWhy')} →</a></div><textarea disabled placeholder="${t('revPh')}"></textarea><div class="cnt">${t('revCnt')}</div></div></div>
+  <aside class="side"><div class="ag"><h4>${t('agT')}</h4><p>${t('agP')}</p><button class="btn" data-act="pro">${t('agB')}</button><button class="btn gh" data-act="pro">${t('agI')}</button></div>
+  <div class="box" style="margin-top:24px"><h4>${t('mapT')}</h4><div style="font-size:14px">${esc(l.loc)}</div><button class="btn gh" style="margin-top:12px;width:100%" data-go="#/map?${l.city}">${t('mapping')}</button></div></aside></div></div>`;
+}
+function post(id) {
+  const i = POSTS.findIndex(p => p.id === id), p = POSTS[i]; if (!p) return home();
+  const body = p.lorem ? [1, 2, 3].map(() => `<p class="lorem">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec volutpat nec purus eget porta. Aliquam ebendum erat. Donec dui eros, tincidunt at felis non, tristique aliquet ex. Aenean luctus, orci condimentum cursus, quam lorem vulputate ligula, ac pretium risus metus non est.</p>`).join('')
+    : P3(p.body).map(x => x === '@IMG' ? `<img src="${img(p.img)}" alt="">` : `<p>${x}</p>`).join('');
+  const prev = POSTS[i + 1], next = POSTS[i - 1];
+  return `<section class="post"><div class="wrap"><article><div class="meta">2024-05-${p.lorem ? '17' : '22'}<i>-</i>${t('by')} <b>Jax</b><i>-</i>${t('nocm')}<i>-</i>${t('uncat')}</div><h1>${esc(P3(p.title))}</h1><div class="ct">${body}</div>
+  <div class="nav">${prev ? `<a href="#/p/${prev.id}">← ${esc(P3(prev.title))}</a>` : '<span></span>'}${next ? `<a href="#/p/${next.id}">${esc(P3(next.title))} →</a>` : '<span></span>'}</div><div class="cmt">${t('cmtOff')}</div></article>
+  <aside class="sd"><input placeholder="${t('sPh')}"><button class="sbtn" data-go="#/search">${t('sbtn')}</button><h5>${t('recent')}</h5>${POSTS.map(q => `<a href="#/p/${q.id}">${esc(P3(q.title))}</a>`).join('')}<h5 style="margin-top:26px">${t('cats')}</h5><div class="cat"><a>${t('island')}</a><a>${t('travel')}</a><a>${t('uncat')}</a></div></aside></div></section>`;
+}
+function contact() {
+  const ab = { es: ['Somos el mejor equipo de trabajo en grupo en la historia de la Universidad de Valladolid.', 'Tenemos una creatividad infinita y esperamos convertir cada una de nuestras ideas en realidad. Nuestra misión es cambiar el modelo tradicional de alquiler mediante la innovación tecnológica y servicios de alta calidad, haciendo que el alquiler sea más simple, eficiente y agradable.', 'Nuestra visión es convertirnos en la plataforma de alquiler líder a nivel mundial, ofreciendo soluciones completas de alquiler. No solo nos enfocamos en las necesidades actuales de los usuarios, sino que también nos dedicamos a la optimización y la innovación continua de nuestros servicios mediante el análisis de datos y la investigación de mercado.', 'Damos la bienvenida a cualquier persona con la pasión de cambiar el mercado de alquiler a unirse a nuestro equipo. Trabajemos juntos para realizar el sueño de más personas de encontrar un hogar adecuado.'],
+    en: ['We are the best group-work team in the history of the University of Valladolid.', 'Our creativity is endless and we hope to turn every idea into reality. Our mission is to change the traditional rental model through technology and high-quality services, making renting simpler, more efficient and more pleasant.', 'Our vision is to become the world’s leading rental platform with complete rental solutions. We don’t just focus on what users need today: we keep optimising and innovating through data analysis and market research.', 'Anyone passionate about changing the rental market is welcome to join us. Let’s work together so more people find the right home.'],
+    zh: ['我们是巴利亚多利德大学历史上最好的小组作业团队。', '我们拥有无限的创造力，希望将我们的每一个想法变成现实。我们的使命是通过技术创新和高质量的服务改变传统的租赁模式，使租赁更加简单、高效和愉快。', '我们的愿景是成为全球领先的租赁平台，提供完整的租赁解决方案。我们不仅关注用户当前的需求，还致力于通过数据分析和市场研究不断优化和创新我们的服务。', '我们欢迎任何有热情改变租赁市场的人加入我们的团队。让我们一起努力，实现更多人找到合适家园的梦想。'] };
+  return `<div class="pgh"><div class="wrap"><div class="bc">${t('home')} / ${t('contact')}</div><h1>${t('contact')}</h1></div></div>
+  <div class="wrap ab"><div><small>${t('aboutS').toUpperCase()}</small><h2>${t('aboutH')}</h2>${P3(ab).map(x => `<p>${esc(x)}</p>`).join('')}</div>
+  <div><div class="cf"><h3 style="margin:0 0 14px;color:#1d1d1d">${t('sendT')}</h3><input placeholder="${t('nm')}"><input placeholder="Email"><textarea placeholder="${t('msgT')}"></textarea><button class="btn" data-act="cf">${t('send')}</button><div class="msg" id="cfmsg"></div></div>
+  <h3 style="margin:24px 0 0;color:#1d1d1d">${t('contT')}</h3><div class="ci"><div><b>${t('addr')} :</b> Pl. Campus Universitario, 1, 47011 Valladolid</div><div><b>${t('hours')} :</b> ${t('hoursV')}</div><div><b>${t('phone')} :</b> +34 123465789</div><div><b>Email :</b> ${t('mailHidden')}</div></div>
+  <h3 style="color:#1d1d1d;margin:0 0 10px">${t('where')}</h3><div class="map" style="height:220px"><svg viewBox="0 0 1000 430">${MAPS.Valladolid}<g class="pin" transform="translate(655,170)"><rect x="-30" y="-34" width="60" height="24" rx="12"/><text x="0" y="-17" text-anchor="middle">UVa</text></g></svg></div></div></div>`;
+}
+function footer() {
+  return `<div class="wrap"><div><img src="${img('logo-text')}" alt="" style="height:30px;filter:brightness(0) invert(1);margin-bottom:12px"><h5>${t('fC')}</h5><div>+34 123465789</div><div>${t('mailHidden')}</div><div class="soc">${['Facebook', 'Twitter', 'Youtube', 'Github', 'Weibo', 'Steam'].map(s => `<a data-act="soc">${s}</a>`).join('')}</div></div>
+  <div><h5>${t('fL')}</h5><a href="#/l/amor-de-dios-1">${t('piso')}</a><a href="#/list">${t('fLatest')}</a><a href="#/">${t('fPop')}</a><a data-act="egg">${t('fDont')}</a></div>
+  <div><h5>${t('fS')}</h5><p style="margin:0 0 12px">${t('fSp')}</p><div class="sb"><input placeholder="${t('email')}"><button data-act="sub">${t('fSb')}</button></div><div class="msg" id="submsg"></div></div></div><div class="cp">${t('copy')}</div>`;
+}
+function nav() {
+  const h = location.hash, on = r => h.startsWith(r) ? 'on' : '';
+  document.getElementById('mn').innerHTML = `<a href="#/" class="${h === '' || h === '#/' ? 'on' : ''}">${t('home')}</a><a href="#/l/amor-de-dios-1">${t('piso')}</a><a href="#/search" class="${on('#/search')}">${t('search')}</a><a href="#/map" class="${on('#/map')}">${t('mapping')}</a><a href="#/list" class="${on('#/list')}">${t('list')}</a>
+  <div class="dd"><a class="${on('#/p/')}">${t('serv')}</a><div class="sub"><a href="#/p/agente">${t('agente')}</a><a href="#/p/interprete">${t('interp')}</a><a href="#/p/comunidad">${t('comu')}</a></div></div><a href="#/contacte" class="${on('#/contacte')}">${t('contact')}</a>`;
+  document.querySelector('[data-act=add]').textContent = t('add');
+  document.getElementById('lcur').textContent = LG === 'zh' ? '中文' : LG.toUpperCase();
+  document.querySelectorAll('#lang .sub button').forEach(b => b.classList.toggle('on', b.dataset.l === LG));
+}
+function route() {
+  const h = location.hash || '#/', app = document.getElementById('app');
+  const [path, q] = h.slice(1).split('?');
+  let html;
+  if (path.startsWith('/l/')) html = detail(path.slice(3));
+  else if (path.startsWith('/p/')) html = post(path.slice(3));
+  else if (path === '/map') html = listPage('map');
+  else if (path === '/list') html = listPage('list');
+  else if (path === '/search') html = listPage('search');
+  else if (path === '/contacte') html = contact();
+  else html = home();
+  app.innerHTML = html; nav(); document.getElementById('ftr').innerHTML = footer(); bindSearch();
+  document.getElementById('chatp').classList.remove('on');
+  const so = document.getElementById('sort'); if (so) so.onchange = e => { F.sort = e.target.value; route(); };
+  document.querySelectorAll('.types a').forEach(a => a.onclick = () => { F.cat = F.cat === a.dataset.type ? '' : a.dataset.type; route(); });
+  if (path === '/map') { const city = q && MAPS[q] ? q : 'Valladolid'; document.querySelectorAll('#map .tabs button').forEach(b => b.onclick = () => drawMap(b.dataset.city)); drawMap(city); }
+  if (!KIT.thumb) scrollTo({ top: 0, behavior: 'instant' });
+}
+function setLang(l) { LG = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : l; document.body.classList.toggle('zh', l === 'zh'); document.title = l === 'zh' ? 'Habitake – 选择您理想的栖息地' : 'Habitake – Choose your ideal habitat'; }
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
+  const lg = document.getElementById('lang');
+  if (e.target.closest('#lang>button')) { lg.classList.toggle('on'); return; }
+  const lb = e.target.closest('#lang .sub button'); if (lb) { setLang(lb.dataset.l); lg.classList.remove('on'); const y = scrollY; route(); scrollTo({ top: y, behavior: 'instant' }); return; }
+  lg.classList.remove('on');
+  if (e.target.closest('#map') && !e.target.closest('.pin') && !e.target.closest('.pop')) document.querySelector('#map .pop')?.remove();
+  const a = e.target.closest('[data-act]'); if (!a) return; const k = a.dataset.act;
+  if (k === 'add') { const m = document.getElementById('mdl'); m.firstElementChild.innerHTML = `<button class="x" data-act="close">×</button><h3>${t('login')}</h3><p style="margin:0 0 8px;font-size:14px">${t('loginP')}</p><input placeholder="${t('user')}" autocomplete="off"><input type="password" placeholder="${t('pass')}" autocomplete="off"><button class="btn" style="width:100%;margin-top:6px" data-act="login">${t('login')}</button><div class="msg" id="lmsg"></div>`; m.classList.add('on'); }
+  if (k === 'close') document.getElementById('mdl').classList.remove('on');
+  if (k === 'login') { const m = document.getElementById('lmsg'); m.textContent = t('loginErr'); m.classList.add('on'); }
+  if (k === 'cf') { const m = document.getElementById('cfmsg'); m.textContent = t('cfErr'); m.classList.add('on'); }
+  if (k === 'sub') { const m = document.getElementById('submsg'); m.textContent = t('cfErr'); m.classList.add('on'); }
+  if (k === 'egg') KIT.toast(t('egg'));
+  if (k === 'pro') KIT.toast(t('agToast'));
+  if (k === 'soc') KIT.toast(t('dead'));
+});
+document.getElementById('mdl').onclick = e => { if (e.target.id === 'mdl') e.target.classList.remove('on'); };
+document.getElementById('chat').onclick = () => { const p = document.getElementById('chatp'); p.innerHTML = `<div class="h">Habitake<small>${t('chatS')}</small></div><div class="b"><div>${t('chat1')}</div><div>${t('chat2')}</div><input disabled placeholder="${t('chatIn')}"></div>`; p.classList.toggle('on'); };
+addEventListener('hashchange', route);
+setLang(KIT.lang === 'en' ? 'en' : 'es');
+route();
 })();
 </script>
 </body></html>

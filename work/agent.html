@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIGC 视频 Agent 工作流 · Jax</title><meta name="description" content="拉美效果广告每周都要新素材。把脚本、参考检索、生成、质检和复盘串成多 Agent 流程，高频任务沉淀成 Skill 模板，人只在关键节点拍板。">
+<title>AIGC 视频 Agent 工作流 · Jax</title><meta name="description" content="拉美效果广告每周都要新素材。从竞品分析出发：爆款模板进检索，技术指标反推成给剪辑和拍摄看的制作规范；脚本、生成、质检和复盘串成多 Agent 流程，质检按规范卡，人只在关键节点拍板。">
 <meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
-<meta property="og:title" content="AIGC 视频 Agent 工作流 · Jax"><meta property="og:description" content="拉美效果广告每周都要新素材。把脚本、参考检索、生成、质检和复盘串成多 Agent 流程，高频任务沉淀成 Skill 模板，人只在关键节点拍板。"><meta property="og:type" content="website">
+<meta property="og:title" content="AIGC 视频 Agent 工作流 · Jax"><meta property="og:description" content="拉美效果广告每周都要新素材。从竞品分析出发：爆款模板进检索，技术指标反推成给剪辑和拍摄看的制作规范；脚本、生成、质检和复盘串成多 Agent 流程，质检按规范卡，人只在关键节点拍板。"><meta property="og:type" content="website">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="en" href="../en/work/agent.html">
 <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=4">
-<script src="../assets/site.js?v=4" defer></script></head>
+<link rel="stylesheet" href="../assets/site.css?v=5">
+<script src="../assets/site.js?v=5" defer></script></head>
 <body class="case"><a class="skip" href="#main">跳到正文</a>
 <header class="bar"><a class="mark" href="../index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
 <nav class="nav" aria-label="主导航"><a href="../index.html#work">作品</a><a href="../contact.html">联系我</a><a href="../notes.html" data-locked>笔记</a><a class="lang" href="../en/work/agent.html" lang="en" hreflang="en">EN</a></nav></header>
 <main id="main" class="case-main">
 <header class="case-head wrap" id="top">
  <a class="back" href="../index.html#work">← 全部作品</a>
- <p class="case-num"><span>02</span> / 09</p>
+ <p class="case-num"><span>02</span> / 10</p>
  <h1>AIGC 视频 Agent 工作流</h1>
- <p class="case-line">拉美效果广告每周都要新素材。把脚本、参考检索、生成、质检和复盘串成多 Agent 流程，高频任务沉淀成 Skill 模板，人只在关键节点拍板。</p>
+ <p class="case-line">拉美效果广告每周都要新素材。从竞品分析出发：爆款模板进检索，技术指标反推成给剪辑和拍摄看的制作规范；脚本、生成、质检和复盘串成多 Agent 流程，质检按规范卡，人只在关键节点拍板。</p>
  <dl class="case-meta"><div><dt>时间</dt><dd>2026.05 — 至今</dd></div><div><dt>角色</dt><dd>海外运营</dd></div><div><dt>在哪</dt><dd>工作项目 · 拉美效果广告</dd></div><div><dt>用到的</dt><dd>Multi-agent · RAG · Skills · ComfyUI · HeyGen · Meta / TikTok / Google</dd></div></dl>
 </header>
 <section class="stage stage-browser" aria-label="界面复现 · 演示数据">
@@ -24,17 +24,17 @@
  <div class="stage-in"><div class="frame frame-browser"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="addr">flow.internal/apps/ugc-mx/workflow</span><a class="full" href="../apps/agent/index.html" target="_blank" rel="noopener">全屏打开 ↗</a></div><div class="viewport" data-vw="1280" data-vh="800"><iframe src="../apps/agent/index.html" title="AIGC 视频 Agent 工作流" loading="lazy" tabindex="0"></iframe></div></div></div>
 </section>
 <div class="case-body wrap">
- <aside class="try" data-reveal><h2>在复现里可以试试</h2><ol><li>选一个 brief，点「运行」看各节点依次执行</li><li>右侧审批卡片里通过或打回</li><li>切到「模型评测」按维度排序</li><li>看「素材复盘」里的钩子表现</li></ol></aside>
+ <aside class="try" data-reveal><h2>在复现里可以试试</h2><ol><li>选一个 brief，点「运行」看各节点依次执行</li><li>右侧审批卡片里通过或打回</li><li>看「制作规范」：试听响度反例，拖剪辑节奏和亮度的滑块</li><li>切到「模型评测」按维度排序</li></ol></aside>
  <article class="story">
   <section data-reveal><h2>为什么做</h2><p>素材供给量是我负责的指标，跟投放一起扛消耗目标。本地团队人手有限，脚本、拍摄、审核排着队；AI 工具每个月冒出来一批，哪个能用在哪一步，没人系统测过。</p></section>
-  <section data-reveal><h2>我做了什么</h2><ul class="ticks"><li>对接投放和拉美本地团队，梳理创意生成、视频制作、质量审核里的痛点，推动 AI 能力选型和方案落地。</li><li>围绕脚本生成、素材检索、视频制作、质量审核和效果复盘，设计多 Agent、RAG 和 Skill 协作流程，把高频创作任务沉淀为可复用模板。</li><li>结合 CTR、UE、CPS、消耗和素材生命周期，分析不同钩子、剧情、视觉和 CTA 的表现，高表现素材结构化沉淀。</li><li>测评 16 个生成式 Agent 平台及模型，按角色一致性、可控性、质量、稳定性和成本制定选型策略。</li></ul></section>
+  <section data-reveal><h2>我做了什么</h2><ul class="ticks"><li>对接投放和拉美本地团队，梳理创意生成、视频制作、质量审核里的痛点，推动 AI 能力选型和方案落地。</li><li>围绕脚本生成、素材检索、视频制作、质量审核和效果复盘，设计多 Agent、RAG 和 Skill 协作流程，把高频创作任务沉淀为可复用模板。</li><li>结合 CTR、UE、CPS、消耗和素材生命周期，分析不同钩子、剧情、视觉和 CTA 的表现，高表现素材结构化沉淀。</li><li>把竞品和我方素材的响度、开口时间、口播占比、切镜、静屏、亮度等技术指标对照，反推成分包、分方向的制作规范，写成剪辑和拍摄同学能直接照做的可视化页面，并接进自动质检。</li><li>测评 16 个生成式 Agent 平台及模型，按角色一致性、可控性、质量、稳定性和成本制定选型策略。</li></ul></section>
   <section class="results" data-reveal><h2>结果</h2><ul class="nums"><li>内容多样性提升 31%</li><li>核心质量问题由每月 11 个降到 1 个</li><li>AI 视频成本降低 50%，整体制作成本下降 29.5%</li><li>本地制作的 AI 参与占比到 35%</li><li>工作流获公司 AI 产品应用组三等奖</li></ul><p class="fine">数字来自本人简历。</p></section>
-  <section class="era" data-reveal><h2>为什么长这样</h2><ul class="era-tags"><li>2026</li><li>节点式工作流编排</li><li>Skill / RAG / MCP</li><li>IM 审批卡片</li></ul><p>2026 年，Agent、Skill、MCP 已经是日常工具。工作流放在低代码的节点画布上编排，模型按场景路由；人工审核不另做系统，直接走公司 IM 里的审批卡片。复现按这个形态画：画布、审批卡片、评测表和素材复盘。</p></section>
-  <section class="about-demo" data-reveal><h2>关于这个复现</h2><p>流程结构按实际工作方式重画；平台名称已匿名，评分、素材和投放数字全部是演示数据。上面的结果数字来自本人简历。</p></section>
+  <section class="era" data-reveal><h2>为什么长这样</h2><ul class="era-tags"><li>2026</li><li>节点式工作流编排</li><li>Skill / RAG / MCP</li><li>IM 审批卡片</li></ul><p>2026 年，Agent、Skill、MCP 已经是日常工具。工作流放在低代码的节点画布上编排，模型按场景路由；人工审核不另做系统，直接走公司 IM 里的审批卡片。复现按这个形态画：画布、审批卡片、制作规范、评测表和素材复盘。</p></section>
+  <section class="about-demo" data-reveal><h2>关于这个复现</h2><p>流程结构按实际工作方式重画；「制作规范」照内部那份规范的结构和阈值重做，产品名换成 A / B 包，示例画面是打了码的关键帧，声音是浏览器现场合成的噪声。平台名称已匿名，评分、素材和投放数字全部是演示数据。上面的结果数字来自本人简历。</p></section>
  </article>
 </div>
 <nav class="pager wrap" aria-label="更多项目">
- <a class="pg prev" href="../work/lci.html"><span>← 上一个</span><strong>竞品素材智能分析平台</strong></a>
- <a class="pg next" href="../work/media.html"><span>下一个 →</span><strong>媒体工作流自动化</strong></a>
+ <a class="pg prev" href="../work/lci.html"><span>← 上一个</span><strong>素材库与竞品分析平台</strong></a>
+ <a class="pg next" href="../work/report.html"><span>下一个 →</span><strong>竞品爆款素材模板报告</strong></a>
 </nav>
 </main><footer class="foot"><div class="foot-in"><span class="foot-name">Jax <i>/</i> 郭冀鑫</span><span class="foot-links"><a href="../night/credits.html">地图 © OpenStreetMap 贡献者 · 采样来源</a><a href="https://github.com/GaJaX" rel="me">GitHub</a><a href="#top" data-top>回到顶部 ↑</a></span></div></footer></body></html>
