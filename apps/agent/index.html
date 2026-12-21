@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><meta name="robots" content="noindex">
+<title>素材工作流 · flow</title>
+<script src="../kit.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#0e0e10;--p2:#1c1d20;--p3:#26272b;--ln:#2c2d32;--ln2:#3a3b41;--ink:#ececef;--ink2:#b5b7bd;--mu:#8e9097;--pri:#7c74ff;--pri2:#2a2850;--ok:#3ccf7e;--okb:#173524;--warn:#f5b301;--warnb:#3a3220;--bad:#ff7a7a;--badb:#3d1f22;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:13px/1.5 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+select,input{background:var(--p3);border:1px solid var(--ln2);border-radius:8px;color:var(--ink);outline:0}
+.top{height:52px;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--p2);border-bottom:1px solid var(--ln);flex:none}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#5b54f0,#a855f7);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none}
+.ttl{position:relative;border-radius:5px;overflow:hidden}.ttl canvas{display:block;width:196px;height:36px;image-rendering:pixelated}
+.tabs{display:flex;gap:2px;margin-left:18px}.tabs button{border:0;background:none;height:52px;padding:0 12px;color:var(--mu);font-weight:550;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}.tabs button:hover{color:var(--ink)}.tabs button.on{color:#fff;border-color:var(--pri)}
+.lockb{font-size:10px;font-weight:600;color:var(--mu);background:var(--p3);border:1px solid var(--ln2);border-radius:4px;padding:0 5px;line-height:16px}
+.sp{flex:1}.who{display:flex;align-items:center;gap:8px;color:var(--ink2)}.av{width:26px;height:26px;border-radius:50%;background:#e8730c;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--ln2);background:var(--p3);color:#dcdde1;font-weight:600;display:inline-flex;align-items:center;gap:6px}.btn:hover{border-color:#55565d;background:#2e2f34}
+.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}.btn.pri:hover{background:#6a61f0}.btn:disabled{opacity:.45;cursor:default}
+.btn.ok{background:#1f8f4e;border-color:#1f8f4e;color:#fff}.btn.bad{color:var(--bad)}
+main{flex:1;min-height:0;display:flex}
+.pane{display:none;flex:1;min-height:0}.pane.on{display:flex}
+/* 编排 */
+.canvas{flex:1;position:relative;overflow:hidden;background:#121315;background-image:radial-gradient(#2a2b30 1px,transparent 1px);background-size:18px 18px}
+.bar{position:absolute;left:14px;top:12px;right:14px;display:flex;gap:8px;align-items:center;z-index:3}
+.bar select{height:32px;padding:0 10px;font-weight:600}
+.ver{font-size:11px;color:var(--ink2);background:var(--p3);border:1px solid var(--ln2);border-radius:6px;padding:4px 8px}
+svg.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+svg.edges path{fill:none;stroke:#45464d;stroke-width:1.6}svg.edges path.go{stroke:var(--pri);stroke-dasharray:5 4;animation:dash .6s linear infinite}svg.edges path.done{stroke:#8f89ff}
+@keyframes dash{to{stroke-dashoffset:-9}}
+.node{position:absolute;width:160px;background:var(--p3);border:1.5px solid var(--ln2);border-radius:12px;box-shadow:0 2px 8px #0006;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.node:hover{border-color:#5d58c9}.node.sel{border-color:var(--pri);box-shadow:0 0 0 3px #7c74ff33}
+.node .h{display:flex;align-items:center;gap:7px;padding:8px 10px 6px}.node .ic{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;color:#fff;flex:none}
+.node .h b{font-size:12.5px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .d{padding:0 10px 9px;font-size:11px;color:var(--mu);line-height:1.45}
+.node .st{position:absolute;right:-7px;top:-7px;width:18px;height:18px;border-radius:50%;display:none;place-items:center;font-size:10px;color:#fff;font-weight:700}
+.node.run .st{display:grid;background:var(--pri);animation:pulse 1s infinite}.node.done .st{display:grid;background:#1f8f4e}.node.wait .st{display:grid;background:#c98a00}.node.skip{opacity:.35}
+.node .m{display:none;border-top:1px dashed var(--ln2);padding:5px 10px 7px;font:11px ui-monospace,Consolas,monospace;color:var(--ink2)}.node.done .m,.node.wait .m{display:block}
+@keyframes pulse{50%{opacity:.45}}
+.log{position:absolute;left:14px;right:14px;bottom:12px;height:132px;background:#0a0a0c;border:1px solid var(--ln);border-radius:10px;color:#cdd5df;font:11.5px/1.6 ui-monospace,Consolas,monospace;padding:8px 12px;overflow:auto;z-index:3;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.log .t{color:#5f6168}.log .g{color:#6ce9a6}.log .y{color:#fec84b}.log .r{color:#fda29b}
+.side{width:340px;flex:none;background:var(--p2);border-left:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}
+.side h3{margin:0;padding:14px 16px 10px;font-size:13px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:8px}
+.sb{flex:1;overflow:auto;padding:14px 16px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff0d;font-size:12px}.kv span{color:var(--mu)}.kv b{font-weight:600;text-align:right}
+.code{background:#141517;border:1px solid var(--ln);border-radius:8px;padding:9px 10px;font:11.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:#c9cad0;margin:8px 0}
+.chat{background:#141517;border-radius:10px;padding:12px}.msg{display:flex;gap:8px;margin-bottom:10px}.msg .av{width:30px;height:30px;border-radius:8px;background:var(--pri);font-size:11px;flex:none}
+.card{background:var(--p3);border-radius:8px;border:1px solid var(--ln2);overflow:hidden;flex:1}.card .ch{background:#3a2e17;color:#ffcf70;font-weight:700;padding:8px 11px;font-size:12.5px;border-bottom:1px solid #4a3a1c}
+.card .cb{padding:10px 11px;font-size:12px}.thumbs{display:flex;gap:6px;margin:8px 0}.thumbs img{width:54px;height:96px;object-fit:cover;border-radius:6px;image-rendering:pixelated;background:#000}
+.card .cf{display:flex;gap:8px;padding:9px 11px;border-top:1px solid var(--ln2)}
+.muted{color:var(--mu);font-size:12px}
+/* 表格页 */
+.page{flex:1;overflow:auto;padding:20px 24px 40px;scrollbar-width:thin;scrollbar-color:#3a3b40 transparent}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px;gap:16px}.hd h2{margin:0;font-size:18px;color:#fff}.hd p{margin:3px 0 0;color:var(--mu)}
+.box{background:var(--p2);border:1px solid var(--ln);border-radius:12px}
+table{width:100%;border-collapse:collapse}th{font-size:11.5px;color:var(--mu);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);white-space:nowrap;background:var(--p2);position:sticky;top:0}
+th.s{cursor:pointer}th.s:hover{color:var(--ink)}th.on{color:#a8a3ff}td{padding:9px 12px;border-bottom:1px solid #ffffff0b;font-size:12.5px}
+tbody tr:hover td{background:#ffffff04}
+.sc{display:inline-block;min-width:26px;text-align:center;border-radius:5px;padding:1px 6px;font-weight:600}
+.s5{background:#14532d;color:#86efac}.s4{background:#173524;color:#6ee7a0}.s3{background:#2f3035;color:#b5b7bd}.s2{background:#3a3220;color:#ffd77a}.s1{background:#3d1f22;color:#ff9b9b}
+.tag{font-size:11px;border-radius:5px;padding:2px 7px;background:var(--pri2);color:#bdb9ff;white-space:nowrap}
+.tag.g{background:var(--okb);color:#6ee7a0}.tag.r{background:var(--badb);color:#ff9b9b}
+.grid2{display:grid;grid-template-columns:1fr 330px;gap:16px}
+.pick{padding:14px 16px}.pick h4{margin:0 0 8px;font-size:13px}.pick li{margin:6px 0;color:var(--ink2)}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.res div{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}.res b{display:block;font-size:22px;letter-spacing:-.02em;color:#fff}.res small{color:var(--mu)}
+.seg{display:inline-flex;background:var(--p3);border-radius:8px;padding:2px}.seg button{border:0;background:none;height:28px;padding:0 12px;border-radius:6px;font-weight:600;color:var(--mu)}.seg button.on{background:#3a3b41;color:#fff}
+.bar1{height:8px;border-radius:4px;background:#2f3035;overflow:hidden;width:120px;display:inline-block;vertical-align:middle;margin-right:8px}.bar1 i{display:block;height:100%;background:var(--pri)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stg{position:relative;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:14px}.stg .n{font:700 11px ui-monospace,Consolas,monospace;color:#a8a3ff}.stg b{display:block;margin:4px 0 6px}.stg p{margin:0;color:var(--mu);font-size:12px}
+.stg .s{display:inline-block;margin-top:8px;font-size:11px;border-radius:4px;padding:2px 7px;line-height:1.45}.stg .s.ok{background:var(--okb);color:#6ee7a0}.stg .s.lim{background:var(--warnb);color:#ffd77a}.stg .s.lock{background:#2a2b30;color:#9b9da4}
+.stg.off{border-style:dashed}.stg.off b,.stg.off p{opacity:.6}
+.stg::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:1px;background:var(--ln2)}.stg:nth-child(4n)::after{display:none}
+.clips{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:12px}.clip{background:var(--p3);border-radius:9px;overflow:hidden;cursor:pointer;border:1px solid transparent}.clip:hover{border-color:var(--pri)}.clip img{width:100%;aspect-ratio:9/14;object-fit:cover;display:block;image-rendering:pixelated;background:#000}.clip div{padding:6px 8px 8px;font-size:11px}.clip b{display:block;font:600 11px ui-monospace,Consolas,monospace}.clip small{color:var(--mu)}
+.q{display:flex;gap:8px;align-items:center}.q input{height:34px;padding:0 12px;flex:1;max-width:420px}
+.ad{display:grid;grid-template-columns:250px 1fr;gap:18px}.ad img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;image-rendering:pixelated;background:#000}
+.ch3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.chc{background:#141517;border:1px solid var(--ln);border-radius:10px;color:#fff;padding:10px 12px}.chc h5{margin:0 0 8px;font-size:12px;color:var(--mu);font-weight:600}.chc .k{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff10;font-size:12px}.chc .k b{font-size:15px}
+.tot td{font-weight:700;background:#1f2023}.best{outline:2px solid var(--ok);outline-offset:-2px}
+.must{color:var(--bad);font-weight:700;margin-left:4px}
+.locked{position:relative;flex:1;min-height:0;overflow:hidden}.locked .ghost{filter:blur(7px) saturate(.4);opacity:.35;pointer-events:none;padding:20px 24px}
+.locked .gate{position:absolute;inset:0;display:grid;place-items:center}.gate>div{width:420px;text-align:center;background:var(--p2);border:1px solid var(--ln2);border-radius:14px;padding:26px 28px;box-shadow:0 20px 60px #000a}
+.gate .ico{width:44px;height:44px;margin:0 auto 12px;border-radius:12px;background:var(--p3);display:grid;place-items:center;font-size:20px}.gate h3{margin:0 0 6px;font-size:16px}.gate p{margin:0 0 4px;color:var(--mu)}
+</style></head>
+<body>
+<div class="top"><div class="logo">fl</div><div class="ttl" title="工作区信息已打码"><canvas id="ttlm" width="33" height="6" aria-label="工作区信息（已打码）"></canvas></div>
+<nav class="tabs" id="tabs"><button data-p="flow" class="on">编排</button><button data-p="eval">模型评测</button><button data-p="review">素材复盘</button><button data-p="dam">DAM 选型</button><button data-p="remix">自动混剪</button><button data-p="perf">素材 × 投放 <span class="lockb">安全起见不让做</span></button></nav>
+<span class="sp"></span><div class="who"><span class="muted">已保存 · 2 分钟前</span><span class="av">J</span></div></div>
+<main>
+<section class="pane on" id="p-flow"><div class="canvas" id="cv"><div class="bar"><select id="brief"></select><button class="btn pri" id="run">▶ 运行</button><button class="btn" id="reset">重置</button><span class="sp"></span><span class="ver">Skill：钩子库 v3 · 西语本地化 v2 · 分镜模板 v5</span></div><svg class="edges" id="edges"></svg><div id="nodes"></div><div class="log" id="log"></div></div>
+<aside class="side"><h3 id="sh">节点详情</h3><div class="sb" id="sb"></div></aside></section>
+<section class="pane" id="p-eval"><div class="page" id="eval"></div></section>
+<section class="pane" id="p-review"><div class="page" id="review"></div></section>
+<section class="pane" id="p-dam"><div class="page" id="dam"></div></section>
+<section class="pane" id="p-remix"><div class="page" id="remix"></div></section>
+<section class="pane" id="p-perf"><div class="locked" id="perf"></div></section>
+</main>
+<script>
+(() => {
+const { rng, esc, toast } = KIT, $ = s => document.querySelector(s);
+const F = (a, k) => `../lci/frames/a${String(a).padStart(2, '0')}_${k}.webp`;
+// 顶栏工作区名：画一行占位字，再缩到 1/6 放大显示 = 马赛克。原名不进页面。
+(() => {
+  const big = document.createElement('canvas'); big.width = 198; big.height = 36; const g = big.getContext('2d');
+  g.fillStyle = '#ececef'; g.font = '700 14px Inter, "Microsoft YaHei", sans-serif'; g.fillText('XXXX 素材工作流', 0, 14);
+  g.fillStyle = '#8e9097'; g.font = '11px Inter, "Microsoft YaHei", sans-serif'; g.fillText('工作空间 · XXXXXX / 已发布 vXX', 0, 31);
+  const c = $('#ttlm'), m = c.getContext('2d'); m.fillStyle = '#1c1d20'; m.fillRect(0, 0, c.width, c.height); m.imageSmoothingEnabled = true; m.drawImage(big, 0, 0, c.width, c.height);
+})();
+document.querySelector('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p)); };
+
+// ---------- 编排：节点画布 ----------
+const BRIEFS = [
+  { k: 'MX · 月底缺钱 · 真人口播', mk: 'MX', hook: '痛点提问', route: 0, fx: [3, 9, 14] },
+  { k: 'CO · 突发医疗 · 情景短剧', mk: 'CO', hook: '情景短剧', route: 1, fx: [5, 17, 22] },
+  { k: 'PE · 进货周转 · 屏幕录制', mk: 'PE', hook: '数字冲击', route: 2, fx: [11, 26, 30] }
+];
+const N = [
+  ['brief', '开始 · Brief', '#667085', '▶', 14, 0, '市场、受众、主钩子、合规要求'],
+  ['rag', '参考检索', '#0ba5ec', '⌕', 196, 0, 'RAG · 竞品素材库 + 历史高表现素材'],
+  ['script', '脚本生成', '#7a5af8', '✎', 378, 0, 'Skill：钩子库 v3 + 西语本地化 v2'],
+  ['board', '分镜拆解', '#7a5af8', '▦', 560, 0, 'Skill：分镜模板 v5 · Hook / Pain / Solution / CTA'],
+  ['route', '模型路由', '#f79009', '⑂', 742, 0, '按镜头类型分到不同平台'],
+  ['avatar', '数字人口播', '#ee46bc', '☺', 378, 150, '平台 B · 西语口型 · 固定角色'],
+  ['scene', '场景生成', '#ee46bc', '◐', 560, 150, '平台 F · 图生视频 · 角色参考图'],
+  ['screen', '录屏合成', '#ee46bc', '▣', 742, 150, 'FFmpeg 模板 · App 演示'],
+  ['edit', '合成与字幕', '#12b76a', '✂', 742, 300, '拼接、配音、字幕安全区、末帧 CTA'],
+  ['qa', '自动质检', '#f04438', '✓', 560, 300, '金额 / 利率 / 期限、免责声明、字幕错字、口型'],
+  ['human', '人工审核', '#f79009', '☑', 378, 300, 'IM 审批卡片 · 本地审核 + 投放'],
+  ['out', '入库 + 推送投放', '#101828', '⇪', 196, 300, '写入 DAM（带标签）· 推到投放排期']
+];
+const E = [['brief', 'rag'], ['rag', 'script'], ['script', 'board'], ['board', 'route'], ['route', 'avatar'], ['route', 'scene'], ['route', 'screen'], ['avatar', 'edit'], ['scene', 'edit'], ['screen', 'edit'], ['edit', 'qa'], ['qa', 'human'], ['human', 'out']];
+const SCALE = 1, OX = 0, OY = 62;
+const nodesEl = $('#nodes'), log = $('#log');
+nodesEl.innerHTML = N.map(([k, n, c, ic, x, y, d]) => `<div class="node" id="n-${k}" data-k="${k}" style="left:${OX + x * SCALE}px;top:${OY + y * SCALE}px"><span class="st"></span><div class="h"><span class="ic" style="background:${c}">${ic}</span><b>${n}</b></div><div class="d">${d}</div><div class="m"></div></div>`).join('');
+$('#brief').innerHTML = BRIEFS.map((b, i) => `<option value="${i}">Brief：${b.k}</option>`).join('');
+function edges() {
+  const cv = $('#cv').getBoundingClientRect(); const pos = k => { const r = $('#n-' + k).getBoundingClientRect(); return { x: r.left - cv.left, y: r.top - cv.top, w: r.width, h: r.height }; };
+  $('#edges').innerHTML = E.map(([a, b]) => { const p = pos(a), q = pos(b); let x1, y1, x2, y2; if (Math.abs(p.y - q.y) < 20) { x1 = p.x + p.w; y1 = p.y + p.h / 2; x2 = q.x; y2 = q.y + q.h / 2; if (x2 < x1) { x1 = p.x; x2 = q.x + q.w; } } else { x1 = p.x + p.w / 2; y1 = q.y > p.y ? p.y + p.h : p.y; x2 = q.x + q.w / 2; y2 = q.y > p.y ? q.y : q.y + q.h; } const my = (y1 + y2) / 2, mx = (x1 + x2) / 2; const d = Math.abs(p.y - q.y) < 20 ? `M${x1} ${y1} C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}` : `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`; return `<path id="e-${a}-${b}" d="${d}"/>`; }).join('');
+}
+requestAnimationFrame(edges); addEventListener('resize', edges);
+const now = () => { const d = new Date(2026, 8, 14, 10, 12 + Math.floor(t0 / 60), t0 % 60); t0 += 3 + Math.floor(R() * 9); return d.toTimeString().slice(0, 8); };
+let t0 = 0, R = rng(14), running = false, timer;
+const L = (cls, s) => { log.innerHTML += `<div><span class="t">[${now()}]</span> <span class="${cls}">${s}</span></div>`; log.scrollTop = 1e6; };
+const set = (k, st, m) => { const n = $('#n-' + k); n.classList.remove('run', 'done', 'wait', 'skip'); if (st) n.classList.add(st); n.querySelector('.st').textContent = st === 'done' ? '✓' : st === 'wait' ? '!' : st === 'run' ? '…' : ''; if (m !== undefined) n.querySelector('.m').textContent = m; };
+const edge = (a, b, c) => { const e = document.getElementById(`e-${a}-${b}`); if (e) e.setAttribute('class', c || ''); };
+const B = () => BRIEFS[+$('#brief').value];
+function reset() { clearTimeout(timer); running = false; t0 = 0; N.forEach(([k]) => set(k, '', '')); E.forEach(([a, b]) => edge(a, b)); log.innerHTML = '<div class="t">等待运行。选择 brief 后点「运行」。</div>'; $('#run').disabled = false; select('brief'); }
+function steps(b) {
+  const br = ['avatar', 'scene', 'screen'][b.route];
+  return [
+    ['brief', 'g', `brief 已载入：${b.k} · 主钩子「${b.hook}」 · 合规模板 ${b.mk}-2026Q3`, '0.2s'],
+    ['rag', 'g', `检索竞品库 4,812 条 + 自有高表现 312 条 → 取 Top 8（同市场、同钩子、在投 > 14 天）`, '1.8s · 8 条'],
+    ['script', 'g', `生成 3 个脚本变体（es-${b.mk}），已替换为本地说法：quincena / lana / chamba 按市场取舍`, '6.4s · 3 版'],
+    ['board', 'g', '拆成 4 个镜头模块：Hook 0–3s / Pain 3–8s / Solution 8–20s / CTA 20–25s', '2.1s · 12 镜'],
+    ['route', 'g', `路由：Hook/Pain → ${['数字人口播', '场景生成', '录屏合成'][b.route]}；CTA → 录屏合成；其余跳过`, '0.1s'],
+    [br, 'g', `${['平台 B 数字人：角色「Mariana v2」，西语口型', '平台 F 图生视频：角色参考图 ×3，保持人物一致', 'FFmpeg 模板：App 演示录屏 + 金额动效'][b.route]} → 3 条初剪`, ['42s · ¥5.4', '1m12s · ¥9.0', '18s · ¥0'][b.route]],
+    ['edit', 'g', '合成 3 条 1080×1920，字幕在安全区内，末帧 CTA 按钮统一', '24s · 3 条'],
+    ['qa', 'y', '自动质检：2 条通过；1 条字幕把「días」写成「dias」→ 已自动修正；金额 / 期限 / 免责声明齐全', '9s · 1 处修正']
+  ];
+}
+function run(from = 0, why = '') {
+  if (running) return; if (!from) reset(); running = true; $('#run').disabled = true;
+  const b = B(), S = steps(b), br = ['avatar', 'scene', 'screen'][b.route];
+  if (why) S[2][2] = `第 2 轮 · 带上审批意见「${why}」重写 3 个脚本变体；上一轮被打回的版本留在历史里`;
+  ['avatar', 'scene', 'screen'].filter(k => k !== br).forEach(k => set(k, 'skip'));
+  let i = from;
+  const next = () => {
+    if (i > from) { const [pk] = S[i - 1]; set(pk, 'done'); }
+    if (i === S.length) { set('human', 'wait', '等待审批'); edge('qa', 'human', 'go'); L('y', '已发送审批卡片到「素材审核群」，等待本地审核和投放确认'); select('human'); return; }
+    const [k, c, msg, m] = S[i];
+    E.filter(([a, z]) => z === k && $('#n-' + a).classList.contains('done')).forEach(([a, z]) => edge(a, z, 'done'));
+    set(k, 'run'); select(k);
+    timer = setTimeout(() => { set(k, 'done', m); L(c, msg); i++; next(); }, 650 + Math.random() * 450);
+  };
+  next();
+}
+const NODEINFO = {
+  brief: b => `<div class="kv"><span>市场</span><b>${b.mk}</b></div><div class="kv"><span>主钩子</span><b>${b.hook}</b></div><div class="kv"><span>时长</span><b>20–25s · 9:16</b></div><div class="kv"><span>合规模板</span><b>${b.mk}-2026Q3（金额 / 期限 / 年化 / 免责）</b></div><div class="code">受众：25–40 岁，月底现金紧\n禁用：保证放款、0 风险、对比银行贬低</div>`,
+  rag: () => `<div class="kv"><span>知识源</span><b>竞品素材库 · 自有高表现素材 · 合规词表</b></div><div class="kv"><span>召回</span><b>向量 + 关键词混合 · Top 8</b></div><div class="kv"><span>过滤</span><b>同市场 · 同钩子 · 在投 &gt; 14 天</b></div><div class="thumbs">${[2, 8, 13, 19, 24].map(a => `<img src="${F(a, 0)}" alt="">`).join('')}</div><p class="muted">参考素材画面已打码。</p>`,
+  script: b => `<div class="kv"><span>Skill</span><b>钩子库 v3 · 西语本地化 v2</b></div><div class="kv"><span>模型</span><b>文本模型 · 温度 0.8</b></div><div class="code">V1 Hook：¿Otra vez sin lana a fin de mes?\nV2 Hook：Le pedí a mi jefe que me adelantara la quincena…\nV3 Hook：3 pasos y el dinero ya está en tu cuenta</div><p class="muted">本地化只按 ${b.mk} 的说法改，不混用其他市场俚语。</p>`,
+  board: () => `<div class="code">01 Hook     0–3s   真人正脸 · 提问\n02 Pain     3–8s   月底账单 · 特写\n03 Solution 8–20s  App 三步申请 · 录屏\n04 CTA      20–25s 按钮 + 金额 / 期限字幕</div>`,
+  route: () => `<div class="code">if shot.type == "talking_head": 平台 B\nelif shot.type == "scene": 平台 F\nelse: FFmpeg 模板（录屏 / 动效）</div><p class="muted">路由规则来自「模型评测」的选型结论。</p>`,
+  avatar: () => `<div class="kv"><span>平台</span><b>平台 B（匿名）</b></div><div class="kv"><span>角色</span><b>Mariana v2 · 授权到 2027-03</b></div><div class="kv"><span>单条成本</span><b>≈ ¥1.8</b></div>`,
+  scene: () => `<div class="kv"><span>平台</span><b>平台 F（匿名）</b></div><div class="kv"><span>一致性</span><b>角色参考图 ×3 + 种子固定</b></div><div class="kv"><span>单条成本</span><b>≈ ¥3.0</b></div>`,
+  screen: () => `<div class="kv"><span>工具</span><b>FFmpeg 模板</b></div><div class="kv"><span>素材</span><b>App 演示录屏 · 金额动效模板</b></div><div class="kv"><span>成本</span><b>¥0</b></div>`,
+  edit: () => `<div class="code">ffmpeg -i v1.mp4 -i vo_es.wav -vf "subtitles=v1.ass:force_style='MarginV=320'" ...</div><div class="kv"><span>字幕安全区</span><b>底部 320px 内不放字</b></div>`,
+  qa: () => `<div class="kv"><span>合规</span><b>金额 · 期限 · 年化 · 免责声明</b></div><div class="kv"><span>文字</span><b>字幕 OCR 对照脚本</b></div><div class="kv"><span>口型</span><b>偏移 &gt; 120ms 打回</b></div><p class="muted">自动质检拿不准的，交给下一步人工审核。</p>`,
+  out: () => `<div class="kv"><span>入库</span><b>DAM · 竞品素材 / 自有 / ${B().mk}</b></div><div class="kv"><span>标签</span><b>市场 · 钩子 · 模块 · 模型 · 批次</b></div><div class="kv"><span>推送</span><b>投放排期表 · 下周一</b></div>`
+};
+function select(k) {
+  document.querySelectorAll('.node').forEach(n => n.classList.toggle('sel', n.dataset.k === k));
+  const n = N.find(x => x[0] === k); $('#sh').innerHTML = `<span class="ic" style="background:${n[2]};width:20px;height:20px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:11px">${n[3]}</span>${n[1]}`;
+  if (k === 'human') {
+    const b = B(), waiting = $('#n-human').classList.contains('wait');
+    $('#sb').innerHTML = `<p class="muted" style="margin-top:0">审批不另做系统，直接发在团队 IM 群里。</p><div class="chat"><div class="msg"><span class="av">fl</span><div class="card"><div class="ch">【待审批】${esc(b.k)} · 3 条</div><div class="cb">发起：工作流 v14 · 自动质检已过<div class="thumbs">${b.fx.map(a => `<img src="${F(a, 1)}" alt="">`).join('')}</div>审批人：本地审核 · 投放<br><span class="muted">画面已打码</span></div><div class="cf">${waiting ? '<button class="btn ok" id="ap">通过</button><button class="btn bad" id="rj">打回</button><select id="why" style="height:32px;padding:0 8px"><option>理由：口型不自然</option><option>理由：钩子不够狠</option><option>理由：本地说法不对</option></select>' : '<span class="muted">运行到这一步时才能审批</span>'}</div></div></div></div>`;
+    if (waiting) {
+      $('#ap').onclick = () => { set('human', 'done', '已通过 · 2 人'); edge('qa', 'human', 'done'); L('g', '本地审核、投放均已通过'); set('out', 'run'); edge('human', 'out', 'go'); select('out'); timer = setTimeout(() => { set('out', 'done', '3 条入库'); edge('human', 'out', 'done'); L('g', '3 条已写入 DAM 并推送到下周投放排期。本次生成成本 ' + ['¥5.4', '¥9.0', '¥0'][b.route] + '。'); running = false; $('#run').disabled = false; toast('跑完了：3 条入库'); }, 900); };
+      $('#rj').onclick = () => { const why = $('#why').value.replace('理由：', ''); set('human', '', '第 1 轮已打回'); L('r', `打回：${why} → 回到「脚本生成」重写，带上审批意见`); ['script', 'board', 'route', 'avatar', 'scene', 'screen', 'edit', 'qa'].forEach(k => { if (!$('#n-' + k).classList.contains('skip')) set(k, ''); }); E.forEach(([a, z]) => { if (a !== 'brief' && a !== 'rag') edge(a, z); }); running = false; select('script'); toast('已打回，意见进了下一轮的提示词'); timer = setTimeout(() => run(2, why), 700); };
+    }
+    return;
+  }
+  $('#sb').innerHTML = (NODEINFO[k] || (() => ''))(B()) + (k === 'brief' ? '' : `<p class="muted">点画布上其他节点看配置。</p>`);
+}
+nodesEl.onclick = e => { const n = e.target.closest('.node'); if (n) select(n.dataset.k); };
+$('#run').onclick = () => run(); $('#reset').onclick = reset; $('#brief').onchange = reset;
+reset();
+
+// ---------- 模型评测：16 个平台（已匿名） ----------
+const R2 = rng(16);
+const TYPES = ['数字人', '视频生成', '图生视频', '配音', '剪辑 Agent', '图像生成'];
+const DIM = [['一致', '角色一致性'], ['可控', '可控性'], ['质量', '画质 / 自然度'], ['稳定', '稳定性'], ['口型', '西语口型 / 发音'], ['成本', '单条成本']];
+const P = 'ABCDEFGHIJKLMNOP'.split('').map((c, i) => { const s = DIM.map(() => 1 + Math.floor(R2() * 5)); if (c === 'B') s.splice(0, 6, 5, 4, 4, 5, 5, 4); if (c === 'F') s.splice(0, 6, 4, 4, 5, 4, 2, 3); return { n: '平台 ' + c, t: TYPES[[0, 0, 1, 2, 1, 2, 3, 4, 1, 5, 0, 2, 4, 3, 1, 5][i]], s, cost: [2.4, 1.8, 6.5, 3.0, 4.2, 3.0, .2, .9, 7.8, .4, 2.9, 3.6, 1.1, .3, 5.5, .5][i] }; });
+const W = { 口播类: [3, 2, 2, 2, 3, 1], 场景类: [3, 3, 3, 2, 0, 1] };
+let ew = '口播类', es = -1, ed = 1;
+function drawEval() {
+  const w = W[ew], tot = p => p.s.reduce((a, v, i) => a + v * w[i], 0) / w.reduce((a, b) => a + b, 0) * 20;
+  const L2 = [...P].sort((a, b) => es < 0 ? tot(b) - tot(a) : (es === 6 ? a.cost - b.cost : b.s[es] - a.s[es]) * ed);
+  $('#eval').innerHTML = `<div class="hd"><div><h2>生成式平台 / 模型评测</h2><p>16 个平台按同一批 brief 各出 5 条，本地审核盲评。平台名已匿名。</p></div><div class="seg" id="ew">${Object.keys(W).map(k => `<button class="${k === ew ? 'on' : ''}">${k}权重</button>`).join('')}</div></div>
+  <div class="res"><div><small>内容多样性</small><b>+31%</b><small>选型后 · 来自简历</small></div><div><small>核心质量问题</small><b>11 → 1 /月</b><small>来自简历</small></div><div><small>AI 视频成本</small><b>−50%</b><small>来自简历</small></div><div><small>测评平台</small><b>16</b><small>数字人 / 视频 / 配音 / 剪辑</small></div></div>
+  <div class="grid2"><div class="box" style="overflow:auto"><table><thead><tr><th>平台</th><th>类型</th>${DIM.map(([s, l], i) => `<th class="s ${es === i ? 'on' : ''}" data-i="${i === 5 ? 6 : i}" title="${l}">${l}</th>`).join('')}<th class="s ${es < 0 ? 'on' : ''}" data-i="-1">加权总分</th></tr></thead><tbody>${L2.map(p => `<tr><td><b>${p.n}</b></td><td><span class="tag">${p.t}</span></td>${p.s.slice(0, 5).map(v => `<td><span class="sc s${v}">${v}</span></td>`).join('')}<td>¥${p.cost.toFixed(1)} / 条</td><td><span class="bar1"><i style="width:${tot(p)}%"></i></span><b>${tot(p).toFixed(0)}</b></td></tr>`).join('')}</tbody></table></div>
+  <div class="box pick"><h4>选型结论（写进路由规则）</h4><ol style="padding-left:18px;margin:0"><li>真人口播 → 平台 B：口型和角色一致性最稳</li><li>场景 / 剧情 → 平台 F：画面好，但西语口型弱，只用在无对白镜头</li><li>App 演示、金额动效 → 不用生成，走 FFmpeg 模板</li><li>配音 → 平台 N，便宜，墨西哥口音可选</li><li>每月复测一次，新平台先进「观察」档</li></ol><p class="muted" style="margin-top:12px">评分是演示数据；维度和流程按实际做法画。</p></div></div>`;
+  $('#ew').onclick = e => { const b = e.target.closest('button'); if (b) { ew = b.textContent.replace('权重', ''); drawEval(); } };
+  $('#eval').querySelectorAll('th.s').forEach(th => th.onclick = () => { const i = +th.dataset.i; ed = es === i ? -ed : 1; es = i; drawEval(); });
+}
+drawEval();
+
+// ---------- 素材复盘 ----------
+const HOOKS = ['痛点提问', '反差开场', '真人口播', '街头采访', '情景短剧', '数字冲击', '前后对比', 'UGC 自拍'];
+let rm = 'MX';
+function drawReview() {
+  const R3 = rng({ MX: 7, CO: 8, PE: 9 }[rm]);
+  const rows = HOOKS.map(h => { const ctr = 0.6 + R3() * 1.9, cvr = 4 + R3() * 9, n = 6 + Math.floor(R3() * 30); return { h, ctr, cvr, cps: 2.2 + R3() * 6, spend: Math.round(800 + R3() * 9000), life: 5 + Math.floor(R3() * 30), n }; }).sort((a, b) => b.ctr - a.ctr);
+  const mx = rows[0].ctr;
+  $('#review').innerHTML = `<div class="hd"><div><h2>素材复盘 · 钩子维度</h2><p>近 4 周 · ${rm} · 只看在投 ≥ 3 天的素材。数字为演示数据。</p></div><div class="seg" id="rm">${['MX', 'CO', 'PE'].map(m => `<button class="${m === rm ? 'on' : ''}">${m}</button>`).join('')}</div></div>
+  <div class="box" style="overflow:auto"><table><thead><tr><th>钩子</th><th>素材数</th><th>CTR</th><th>CVR</th><th>CPS（USD）</th><th>消耗（USD）</th><th>生命周期</th><th>结论</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td><b>${r.h}</b></td><td>${r.n}</td><td><span class="bar1"><i style="width:${r.ctr / mx * 100}%"></i></span>${r.ctr.toFixed(2)}%</td><td>${r.cvr.toFixed(1)}%</td><td>${r.cps.toFixed(2)}</td><td>${r.spend.toLocaleString()}</td><td>${r.life} 天</td><td>${i < 2 ? '<span class="tag g">加量 · 出变体</span>' : r.life < 10 ? '<span class="tag r">衰退快 · 换开场</span>' : '<span class="tag">维持</span>'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="muted">高表现素材的结构（钩子 + 剧情 + 视觉 + CTA）会写回「钩子库」Skill，下一轮脚本生成时优先参考。</p>`;
+  $('#rm').onclick = e => { const b = e.target.closest('button'); if (b) { rm = b.textContent; drawReview(); } };
+}
+drawReview();
+
+// ---------- DAM 选型：需求打分表（6 个系统，已匿名） ----------
+const REQ = [
+  ['素材管理', '素材集中存储', 6, 1], ['素材管理', '原文件不压缩', 5, 1], ['素材管理', '批量入库 / 断点续传', 5, 0], ['素材管理', '批量命名（国家_产品_日期_模块）', 4, 0], ['素材管理', '标签系统（字典、禁止乱建）', 8, 1], ['素材管理', '元数据管理', 5, 0],
+  ['摄制管理', '镜头模块化（Hook / Pain / Solution / CTA）', 8, 1], ['摄制管理', 'Shot / Clip 短镜头库', 6, 0], ['摄制管理', '场景标签', 4, 0], ['摄制管理', '演员管理与授权期', 5, 1], ['摄制管理', '动作与情绪标签', 4, 0], ['摄制管理', '产品绑定程度', 4, 0], ['摄制管理', '合规信息（金额 / 期限 / 利率）', 7, 1], ['摄制管理', '禁用素材管理', 5, 1], ['摄制管理', 'A / B / C 素材等级', 4, 0],
+  ['审核管理', '入库审核流程', 5, 0], ['审核管理', '多级审核', 4, 0], ['审核管理', '视频时间点评论', 6, 1], ['审核管理', '版本管理', 5, 0], ['审核管理', '拍摄批次管理', 3, 0]
+];
+const SYS = ['系统 A', '系统 B', '系统 C', '系统 D', '系统 E', '系统 F'];
+const R4 = rng(6); const SC = REQ.map(([, , w]) => SYS.map((_, j) => Math.round(w * [0.75, 0.55, 0.9, 0.6, 0.7, 0.45][j] * (0.6 + R4() * 0.55)) ));
+SC.forEach(r => r.forEach((v, j) => r[j] = Math.min(v, REQ[SC.indexOf(r)][2])));
+function drawDam() {
+  const tot = SYS.map((_, j) => SC.reduce((a, r) => a + r[j], 0)), max = REQ.reduce((a, r) => a + r[2], 0), best = tot.indexOf(Math.max(...tot));
+  let g = '';
+  $('#dam').innerHTML = `<div class="hd"><div><h2>DAM 选型 · 需求打分</h2><p>先把团队真实的用法写成需求，再拿 6 个系统逐项试用打分。满分 ${max}，<span class="must">*</span> 是必须项，打 0 直接出局。</p></div><button class="btn" onclick="KIT.toast('演示环境不导出文件')">导出 xlsx</button></div>
+  <div class="box" style="overflow:auto;max-height:560px"><table><thead><tr><th>分类</th><th>需求</th><th>满分</th>${SYS.map((s, j) => `<th class="${j === best ? 'on' : ''}">${s}</th>`).join('')}</tr></thead><tbody>${REQ.map(([c, n, w, m], i) => { const first = c !== g; g = c; return `<tr><td>${first ? `<b>${c}</b>` : ''}</td><td>${n}${m ? '<span class="must">*</span>' : ''}</td><td>${w}</td>${SC[i].map((v, j) => `<td><span class="sc s${Math.max(1, Math.min(5, Math.round(v / w * 5)))}">${v}</span></td>`).join('')}</tr>`; }).join('')}<tr class="tot"><td></td><td>合计</td><td>${max}</td>${tot.map((v, j) => `<td class="${j === best ? 'best' : ''}">${v}</td>`).join('')}</tr></tbody></table></div>
+  <p class="muted">需求条目按当时整理的需求表复述；系统名已匿名，分数为演示数据。</p>`;
+}
+drawDam();
+
+// ---------- 自动混剪流水线 ----------
+const ST = [
+  ['01', '热点采集', '每天抓同市场竞品高热素材和社会热点，进「情报池」', '已有：竞品库', 'ok'],
+  ['02', '拆解描述', '把视频拆成镜头、口播、字幕，生成标准描述', '已有：LCI 打标', 'ok'],
+  ['03', '脚本生成', '按平台调性出标题、口播、分镜多版本', '已有：工作流', 'ok'],
+  ['04', '镜头检索', '按脚本从镜头库按 Hook / Pain / Solution / CTA 取镜头', '已有：已接入管理数据库实现关键词 + RAG 查询', 'ok'],
+  ['05', '自动合成', '拼时间轴、加字幕转场、混多轨音频', '已有：FFmpeg 模板', 'ok'],
+  ['06', '全链路质检', '合规、去重、画质，过了才发', '已有：自动质检', 'ok'],
+  ['07', '分发与回传', '投放 API 拉曝光、点击、转化，对到单条素材', '🔒 数据安全起见不让做', 'lock'],
+  ['08', '策略调优', '按结果更新选题、脚本模板和镜头推荐权重', '数据安全优先，仅支持手动导入数据执行单次本地查询处理', 'lim']
+];
+const MODS = ['Hook', 'Pain', 'Solution', 'CTA'];
+const CLIPS = Array.from({ length: 32 }, (_, i) => ({ id: 'clip_' + String(90 + i * 37).padStart(4, '0'), a: i, k: i % 5, mod: MODS[(i * 3) % 4], kw: [['月底', '账单', '缺钱'], ['真人', '口播', '正脸'], ['App', '三步', '录屏'], ['金额', '按钮', '末帧'], ['街头', '采访', '路人'], ['家里', '冰箱', '情景']][i % 6] }));
+let cq = '月底 账单', cm = '关键词 + RAG';
+function drawClips() {
+  const words = cq.trim().split(/\s+/).filter(Boolean);
+  const R5 = rng(cq.length * 131 + (cm === '关键词' ? 7 : 3));
+  const hits = CLIPS.map(c => ({ c, s: words.filter(w => c.kw.some(k => k.includes(w) || w.includes(k))).length * 0.3 + (cm === '关键词' ? 0 : 0.35 + R5() * 0.3) }))
+    .filter(x => x.s > (cm === '关键词' ? 0.1 : 0.5)).sort((a, b) => b.s - a.s).slice(0, 8);
+  $('#clips').innerHTML = hits.length ? hits.map(({ c, s }) => `<div class="clip" data-id="${c.id}"><img src="${F(c.a, c.k)}" alt=""><div><b>${c.id}</b><small>${c.mod} · ${Math.min(0.99, s).toFixed(2)}</small></div></div>`).join('') : '<p class="muted" style="grid-column:1/-1">没有命中，换个词或切到「关键词 + RAG」。</p>';
+  $('#cqn').textContent = `命中 ${hits.length} 个镜头 · ${cm === '关键词' ? '标签全文索引' : '标签全文索引 + bge-m3 向量召回'} · ${(12 + R5() * 30).toFixed(0)} ms`;
+}
+$('#remix').innerHTML = `<div class="hd"><div><h2>自动混剪流水线</h2><p>从「找热点」到「出片入库」，每条素材都能追到它用了哪些镜头、过了哪些质检。投放数据不进这套系统。</p></div><button class="btn" onclick="KIT.toast('流水线配置已是最新')">流水线配置</button></div>
+<div class="flow">${ST.map(([n, t, d, s, k]) => `<div class="stg ${k === 'lock' ? 'off' : ''}"><span class="n">${n}</span><b>${t}</b><p>${d}</p><span class="s ${k}">${s}</span></div>`).join('')}</div>
+<div class="box" style="margin-top:16px;padding:14px 16px"><div class="hd" style="margin-bottom:6px"><div><h2 style="font-size:14px">04 · 镜头检索</h2><p>直接查镜头管理库：先按标签词典走关键词，再用向量补语义相近的。画面已打码。</p></div><div class="seg" id="cm">${['关键词', '关键词 + RAG'].map(m => `<button class="${m === cm ? 'on' : ''}">${m}</button>`).join('')}</div></div>
+<div class="q"><input id="cq" value="${cq}" placeholder="比如：月底 账单 / 真人 口播 / App 三步"><button class="btn pri" id="cgo">查询</button><span class="muted" id="cqn"></span></div><div class="clips" id="clips"></div></div>`;
+drawClips();
+$('#cgo').onclick = () => { cq = $('#cq').value; drawClips(); };
+$('#cq').onkeydown = e => { if (e.key === 'Enter') { cq = e.target.value; drawClips(); } };
+$('#cm').onclick = e => { const b = e.target.closest('button'); if (!b) return; cm = b.textContent; [...$('#cm').children].forEach(x => x.classList.toggle('on', x === b)); drawClips(); };
+$('#clips').onclick = e => { const c = e.target.closest('.clip'); if (c) toast(c.dataset.id + ' 已加入时间轴'); };
+
+// ---------- 素材 × 投放：不接 ----------
+const CH = [['Meta', 127408, 2120, 22, 1.04], ['TikTok', 303053, 937, 235, 25.1], ['Google', 293557, 4395, 38, .86]];
+$('#perf').innerHTML = `<div class="ghost"><div class="ad"><div><img src="${F(9, 1)}" alt=""></div>
+<div><div class="hd" style="margin-bottom:10px"><div><h2>投放数据 · 近 14 天</h2><p>按素材 ID 从各渠道回传</p></div></div>
+<div class="ch3">${CH.map(([c, imp, clk, ins, cvr]) => `<div class="chc"><h5>渠道：${c}</h5><div class="k"><span>展示</span><b>${imp.toLocaleString()}</b></div><div class="k"><span>点击</span><b>${clk.toLocaleString()}</b></div><div class="k"><span>安装</span><b>${ins}</b></div><div class="k"><span>转化率</span><b>${cvr}%</b></div></div>`).join('')}</div></div></div></div>
+<div class="gate"><div><div class="ico">🔒</div><h3>安全起见不让做</h3><p>投放账户和回传数据不接进素材系统，这里只留素材 ID。</p><p>要看效果，去投放后台按 ID 自己对。</p><button class="btn" style="margin-top:14px" onclick="KIT.toast('没有权限：投放数据不对素材系统开放')">申请接入</button></div></div>`;
+})();
+</script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海鸥小镇 · Jax</title><meta name="description" content="郭冀鑫（Jax）的个人站：拉美效果广告、AI 视频工作流，和读书时给自己和同学做的工具。">
+<meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
+<meta property="og:title" content="海鸥小镇 · Jax"><meta property="og:description" content="郭冀鑫（Jax）的个人站：拉美效果广告、AI 视频工作流，和读书时给自己和同学做的工具。"><meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="en/harbor.html">
+<link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script src="assets/site.js?v=4" defer></script></head>
+<body class=""><a class="skip" href="#main">跳到正文</a>
+<header class="bar"><a class="mark" href="index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
+<nav class="nav" aria-label="主导航"><a href="index.html#work">作品</a><a href="contact.html">联系我</a><a href="notes.html" data-locked>笔记</a><a class="lang" href="en/harbor.html" lang="en" hreflang="en">EN</a></nav></header>
+<main id="main" class="long wrap"><header id="top"><a class="back" href="index.html">← 首页</a><p class="kicker">2026.12 · 自己玩的</p><h1>海鸥小镇</h1></header><div class="prose"><p class="lede">以前住过一个海港小镇。晚上躺在屋里，经常是一个方向先嗷一声，然后旁边就有几只接着叫。叫得挺烦的，<del>但我现在还真想听。</del></p>
+<blockquote>像一堆鬼火少年，我拧摩托油门，你也拧摩托油门，然后大家一起拧。</blockquote>
+<figure class="harbor-fig"><img src="field/harbor.svg" width="690" height="470" alt="夜港插画：远处一艘船，海面上有月光。"><figcaption><audio controls preload="none" src="field/harbor.m4a"></audio><span>《远雷过港》· 声景原型片段，早期版本，程序化生成。</span></figcaption></figure>
+<h2>先是一个网页</h2><p>最早是一个能摆声音的离线网页：海鸥、远雷和汽笛分开摆，可以手动一层层叠，也可以让程序自动生成一段像真的环境声。问题是网页里叠复杂了，渲染会断音，换了两种播放模式也一样卡。首页的夜港还是这套声音：点一下水面，会有一声浪；往下滚，有一点风。</p>
+<h2 id="app">现在：声境 · Android</h2>
+<div class="app-show">
+ <figure class="app-video"><video controls playsinline preload="none" poster="field/soundatlas-poster.webp" width="432" height="944" src="field/soundatlas.mp4"></video><figcaption>真机录屏 · 1 分 38 秒 · 有声音</figcaption></figure>
+ <div class="app-text">
+  <p>后来改成原生 Android，叫《声境》。三张地图：海港小镇、月下密林、城市中心。「地图」页把鸥群、拍岸浪、船笛、海风、雨区、雷暴摆到离你近一点或远一点的地方；「混音」页每条轨单独调音量和范围；「聆听」页可以开窗、熄灯、定时，整晚开着睡觉。</p>
+  <p>环境反射和物理反射现在都做得很好，就是超级拟真的场景下 CPU 扛不太住，比打原神还烫，日常用还是得把反射量调低一点。后来我和 GPT 又做了几个 ASMR 场景：砍树中的森林、纽约时代广场正中间、菜市场（真实采样）。体验过的朋友全都打了一星差评，我感到非常欣慰。</p>
+  <p>打算把性能再优化一下，就丢到 GitHub 上，或者找个应用商店上架，让大家一起难受。还有个更抽象的海鸥乱叫版，这次先不放。</p>
+  <div class="apk">
+   <a class="btn solid" href="downloads/SoundAtlas_Motion_1.1.0_arm64-v8a.apk" download>下载 APK</a>
+   <dl><div><dt>版本</dt><dd>1.1.0 · arm64-v8a · 21.7 MB</dd></div><div><dt>SHA-256</dt><dd class="hash">43f7ac55f6ed1351cdd76989bd8663cfd9ff1519c471043ab87f2db521499129</dd></div></dl>
+   <p class="fine">没上应用商店，安装时系统会提示「未知来源」。录音来源和许可写在 App 的「关于」里。</p>
+  </div>
+ </div>
+</div></div></main><footer class="foot"><div class="foot-in"><span class="foot-name">Jax <i>/</i> 郭冀鑫</span><span class="foot-links"><a href="night/credits.html">地图 © OpenStreetMap 贡献者 · 采样来源</a><a href="https://github.com/GaJaX" rel="me">GitHub</a><a href="#top" data-top>回到顶部 ↑</a></span></div></footer></body></html>

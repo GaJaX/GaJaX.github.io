@@ -1,0 +1,29 @@
+<svg viewBox="0 0 690 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="蓝色线刻海港插画">
+ <defs>
+  <pattern id="waves" patternUnits="userSpaceOnUse" width="125" height="23" patternTransform="skewX(-16)">
+   <path d="M4 8h16m10 0h38m22 9h29m-88 0h22" stroke="#b7d7ec" stroke-opacity=".50" stroke-width="1.5" stroke-linecap="round"/>
+  </pattern>
+  <pattern id="grain" patternUnits="userSpaceOnUse" width="14" height="14">
+   <path d="M2 9h1m6-6h1m2 10h1m-9-9h1" stroke="#f1eacb" stroke-opacity=".30" stroke-width="1.2"/>
+  </pattern>
+  <clipPath id="art"><rect x="0" y="0" width="690" height="470"/></clipPath>
+ </defs>
+ <g clip-path="url(#art)">
+  <path fill="#192a69" d="M0 0h690v470H0z"/>
+  <circle cx="495" cy="105" r="56" fill="#f0df9b"/>
+  <path d="M495 48a56 56 0 0119 109c22-26 25-63-19-109z" fill="#dfc578"/>
+  <path d="M0 239l58-27 61 12 79-66 73 39 82 30 56-24 65 14 48-41 39-13 129 57v58H0z" fill="#405589"/>
+  <path d="M0 253l80-6 68-14 55 1 66 17 70-9 72 5 64-14 95 29 79-24 41 11v73H0z" fill="#2d4787"/>
+  <path d="M0 269c168-6 291 7 406 5 102-4 200-9 284-4v200H0z" fill="#385c9b"/>
+  <path d="M0 326c174-20 239 9 416-6s222-26 274-11v161H0z" fill="#496daa"/>
+  <path d="M0 375c159-11 240 12 399 2 123-8 170-17 291-7v100H0z" fill="#557eb9"/>
+  <path d="M0 268h690v202H0z" fill="url(#waves)"/>
+  <path d="M0 324h84l45-16h50l28-9h66l-27 15-19 21-80 18L0 358z" fill="#192a69"/>
+  <g fill="#16245e"><path d="M69 302v-33l7-7 11 7v33zM90 302v-18l23-13 14 11v20zM178 301v-42h6v42zM181 252l40 12-2 4-39-10zM139 300v-16h38v20z"/><path d="M487 313h63l15-7h18l-16 12h-65zM505 312v-12h27v12zM525 300v-10h3v10z"/></g>
+  <g fill="#f1da87"><path d="M98 286h4v4h-4zm10-3h5v4h-5zm34 6h6v4h-6zm12 0h6v4h-6zm12 0h5v4h-5zm341 14h4v3h-4zm7 0h4v3h-4zm6 0h4v3h-4z"/><path d="M484 333h27v2h-27zm20 7h46v2h-46zm-418 23h30v2H86z"/></g>
+  <path d="M0 0h690v470H0z" fill="url(#grain)"/>
+  <g stroke="#f6e3a6" stroke-width="2" stroke-linecap="round" fill="none">
+   <path d="M134 122q12-8 22 3 10-11 25-8m38-21q11-6 17 4 5-7 14-8m86 59q8-7 14 2 6-9 16-6m65-68q8-3 12 3 5-5 13-5"/>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><meta name="robots" content="noindex">
+<title>伊比利亚高校库 · 多维表格</title>
+<script src="../kit.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+:root{--ln:#dee0e3;--ink:#1f2329;--ink2:#646a73;--mu:#8f959e;--pri:#3370ff;--pri2:#e1eaff}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:13px/1.5 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:#fff;display:grid;grid-template-columns:220px 1fr;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+aside{background:#f5f6f7;border-right:1px solid var(--ln);padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.ws{display:flex;align-items:center;gap:8px;padding:6px 8px 14px;font-weight:600}.ws i{width:24px;height:24px;border-radius:6px;background:#3370ff;color:#fff;font-style:normal;display:grid;place-items:center;font-size:12px}
+aside small{color:var(--mu);padding:10px 8px 4px;font-size:12px}
+aside a{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:var(--ink);text-decoration:none;cursor:pointer}aside a:hover{background:#eceef0}aside a.on{background:#e1eaff;color:#245bdb;font-weight:600}
+main{display:flex;flex-direction:column;min-width:0;height:100vh}
+.hd{display:flex;align-items:center;gap:10px;padding:12px 18px 8px}.hd h1{margin:0;font-size:18px}.hd .sp{flex:1}.av{display:flex}.av span{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-6px;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
+.btn{height:30px;padding:0 12px;border-radius:6px;border:1px solid var(--ln);background:#fff;font-weight:500;display:inline-flex;align-items:center;gap:6px}.btn:hover{background:#f5f6f7}.btn.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.views{display:flex;gap:2px;padding:0 14px;border-bottom:1px solid var(--ln)}.views button{border:0;background:none;padding:8px 12px;color:var(--ink2);border-bottom:2px solid transparent}.views button.on{color:var(--pri);border-color:var(--pri);font-weight:600}
+.tb{display:flex;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid var(--ln)}.tb select{height:28px;border:1px solid var(--ln);border-radius:6px;background:#fff;padding:0 8px;font-size:12px}
+.tb .q{display:flex;align-items:center;gap:6px;height:28px;border:1px solid var(--ln);border-radius:6px;padding:0 8px;width:200px}.tb .q input{border:0;outline:0;flex:1;font-size:12px}
+.tb .n{margin-left:auto;color:var(--mu);font-size:12px}
+.body{flex:1;min-height:0;overflow:auto;position:relative}
+table{border-collapse:separate;border-spacing:0;min-width:100%;font-size:12.5px}
+th{position:sticky;top:0;background:#f5f6f7;color:var(--ink2);font-weight:500;text-align:left;padding:7px 10px;border-bottom:1px solid var(--ln);border-right:1px solid var(--ln);white-space:nowrap;z-index:1}
+td{padding:7px 10px;border-bottom:1px solid #eff0f1;border-right:1px solid #eff0f1;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+tr:hover td{background:#f8f9fa}td.no{color:var(--mu);width:44px;text-align:center}td.nm{font-weight:600;cursor:pointer}td.nm:hover{color:var(--pri)}
+.op{display:inline-block;border-radius:4px;padding:1px 8px;font-size:12px}
+.c0{background:#fee7cd;color:#8f4f00}.c1{background:#d9f5d6;color:#186010}.c2{background:#e1eaff;color:#1d3d8f}.c3{background:#f0e4ff;color:#5a2b9b}.c4{background:#eff0f1;color:#646a73}
+.lk{color:var(--pri)}
+.kan{display:flex;gap:12px;padding:14px;align-items:flex-start;min-height:100%}.col{width:250px;flex:none;background:#f5f6f7;border-radius:8px;padding:8px}.col h4{margin:2px 4px 8px;font-size:12.5px;display:flex;justify-content:space-between}.kc{background:#fff;border:1px solid var(--ln);border-radius:6px;padding:8px 10px;margin-bottom:6px;cursor:pointer}.kc b{display:block;font-size:12.5px}.kc small{color:var(--mu)}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:420px;background:#fff;border-left:1px solid var(--ln);box-shadow:-10px 0 30px #1f232914;padding:16px 20px;overflow:auto;transform:translateX(100%);transition:.25s;z-index:5}.drawer.on{transform:none}
+.drawer h2{margin:0 0 4px;font-size:17px}.fd{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #eff0f1;font-size:12.5px}.fd span{color:var(--mu)}
+.x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:18px;color:var(--mu)}
+.qa{display:grid;grid-template-columns:1fr 300px;height:100%}.chat{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--ln)}.ms{flex:1;overflow:auto;padding:18px 24px}
+.m{display:flex;gap:10px;margin-bottom:16px}.m .a{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700}.m .t{max-width:640px;background:#f5f6f7;border-radius:10px;padding:10px 12px}.m.me{flex-direction:row-reverse}.m.me .t{background:#e1eaff}
+.cite{display:inline-block;font-size:11px;background:#fff;border:1px solid var(--ln);border-radius:4px;padding:0 5px;margin:0 2px;color:var(--pri);cursor:pointer}
+.ip{display:flex;gap:8px;padding:12px 24px;border-top:1px solid var(--ln)}.ip input{flex:1;height:36px;border:1px solid var(--ln);border-radius:8px;padding:0 12px;outline:0}
+.sugg{display:flex;gap:6px;flex-wrap:wrap;padding:0 24px 10px}.sugg button{border:1px solid var(--ln);background:#fff;border-radius:14px;padding:3px 10px;font-size:12px;color:var(--ink2)}
+.src{padding:14px 16px;overflow:auto}.src h4{margin:0 0 8px;font-size:13px}.doc{border:1px solid var(--ln);border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:12px}.doc b{display:block}.doc small{color:var(--mu)}.doc.hl{border-color:var(--pri);background:#f5f8ff}
+.term{background:#0f1115;color:#c9d1d9;font:12px/1.65 ui-monospace,Consolas,monospace;padding:14px 18px;min-height:100%}.term .g{color:#7ee787}.term .y{color:#e3b341}.term .r{color:#ff7b72}.term .d{color:#6e7681}
+.cal{padding:14px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.post{border:1px solid var(--ln);border-radius:8px;padding:10px 12px}.post b{display:block;margin:4px 0}.post small{color:var(--mu)}
+.demo{font-size:11px;color:#8f4f00;background:#fff4e5;border-radius:4px;padding:1px 6px;margin-left:6px;font-weight:500}
+</style></head>
+<body>
+<aside><div class="ws"><i>伊</i>伊比利亚项目组</div>
+<small>多维表格</small><a class="on" data-v="grid">▦ 伊比利亚高校库</a><a data-v="org">▤ 本土教育机构</a>
+<small>知识库</small><a data-v="qa">✦ 知识问答</a><a data-v="log">⌘ 采集日志</a>
+<small>内容</small><a data-v="post">✎ 公众号排期</a></aside>
+<main><div class="hd"><h1 id="h1">伊比利亚高校库</h1><span class="demo">演示数据</span><span class="sp"></span><div class="av"><span style="background:#e8730c">J</span><span style="background:#7a5af8">顾</span><span style="background:#12b76a">文</span></div><button class="btn">分享</button><button class="btn pri" onclick="KIT.toast('演示环境：只读')">+ 新增记录</button></div>
+<div class="views" id="views"></div><div class="tb" id="tb"></div><div class="body" id="body"></div></main>
+<script>
+(() => {
+const { rng, esc, toast } = KIT, $ = s => document.querySelector(s);
+const R = rng(2025);
+const U = [['Universidad de Valladolid', 'ES', 'Valladolid', 'uva.es'], ['Universidad de Salamanca', 'ES', 'Salamanca', 'usal.es'], ['Universidade da Coruña', 'ES', 'A Coruña', 'udc.es'], ['Universidade de Santiago de Compostela', 'ES', 'Santiago', 'usc.gal'], ['Universidade de Vigo', 'ES', 'Vigo', 'uvigo.gal'], ['Universidad Complutense de Madrid', 'ES', 'Madrid', 'ucm.es'], ['Universidad Autónoma de Madrid', 'ES', 'Madrid', 'uam.es'], ['Universidad Carlos III de Madrid', 'ES', 'Madrid', 'uc3m.es'], ['Universitat de Barcelona', 'ES', 'Barcelona', 'ub.edu'], ['Universitat Autònoma de Barcelona', 'ES', 'Barcelona', 'uab.cat'], ['Universitat Pompeu Fabra', 'ES', 'Barcelona', 'upf.edu'], ['Universitat de València', 'ES', 'Valencia', 'uv.es'], ['Universidad de Granada', 'ES', 'Granada', 'ugr.es'], ['Universidad de Sevilla', 'ES', 'Sevilla', 'us.es'], ['Universidad de Málaga', 'ES', 'Málaga', 'uma.es'], ['Universidad de Zaragoza', 'ES', 'Zaragoza', 'unizar.es'], ['Universidad de Oviedo', 'ES', 'Oviedo', 'uniovi.es'], ['Universidad de Murcia', 'ES', 'Murcia', 'um.es'], ['Universidad de Navarra', 'ES', 'Pamplona', 'unav.edu', 1], ['Universidad de Deusto', 'ES', 'Bilbao', 'deusto.es', 1], ['Universidad Pontificia Comillas', 'ES', 'Madrid', 'comillas.edu', 1], ['Universidade de Lisboa', 'PT', 'Lisboa', 'ulisboa.pt'], ['Universidade do Porto', 'PT', 'Porto', 'up.pt'], ['Universidade de Coimbra', 'PT', 'Coimbra', 'uc.pt'], ['Universidade NOVA de Lisboa', 'PT', 'Lisboa', 'unl.pt'], ['Universidade do Minho', 'PT', 'Braga', 'uminho.pt'], ['Universidade de Aveiro', 'PT', 'Aveiro', 'ua.pt'], ['Iscte – Instituto Universitário de Lisboa', 'PT', 'Lisboa', 'iscte-iul.pt'], ['Universidade Católica Portuguesa', 'PT', 'Lisboa', 'ucp.pt', 1]];
+const MAJ = ['商科 / 管理', '国际贸易', '计算机', '传媒', '翻译', '教育', '旅游管理', '工程', '建筑', '法律'];
+const ST = ['待采集', '已采集', '待核对', '已核对', '暂缓'];
+const MON = ['1 月', '3 月', '4 月', '5 月', '6 月', '7 月'];
+const ROWS = U.map(([n, c, city, dom, priv], i) => {
+  const lang = c === 'ES' ? (R() < .25 ? 'es / en' : 'es') : (R() < .4 ? 'pt / en' : 'pt');
+  const st = i < 4 ? 3 : Math.floor(R() * 5);
+  return { i: i + 1, n, c, city, dom, priv: !!priv, lang, maj: [MAJ[Math.floor(R() * 10)], MAJ[Math.floor(R() * 10)]].filter((x, j, a) => a.indexOf(x) === j), req: lang.includes('en') ? ['IELTS 6.0', 'IELTS 6.5', 'TOEFL 80'][i % 3] : lang.startsWith('es') ? ['DELE B2', 'DELE B1 / SIELE', 'B1 + 入学语言课', 'SIELE B2'][i % 4] : ['CAPLE B1', 'CAPLE B2'][i % 2], mon: MON[Math.floor(R() * 6)], fee: priv ? ['9k–14k', '12k–19k', '16k–24k'][i % 3] : ['1.2k–2.4k', '1.8k–3.6k', '2.1k–4.0k', '0.9k–1.8k', '2.6k–5.2k'][i % 5], st, upd: `2025-0${3 + Math.floor(R() * 6)}-${String(1 + Math.floor(R() * 28)).padStart(2, '0')}`, src: Math.floor(R() * 3) };
+});
+const SRC = ['官网 · 招生页', 'PDF · 招生简章', '官网 · 硕士项目页'];
+const VIEWS = { grid: ['全部学校', '按资料状态', '截止月份看板'], org: ['机构列表'], qa: ['知识问答'], log: ['采集日志'], post: ['内容日历'] };
+let view = 'grid', sub = 0, f = { c: '', lang: '', q: '' };
+document.querySelector('aside').onclick = e => { const a = e.target.closest('a'); if (!a) return; document.querySelectorAll('aside a').forEach(x => x.classList.toggle('on', x === a)); view = a.dataset.v; sub = 0; $('#h1').textContent = a.textContent.slice(2); draw(); };
+function draw() {
+  $('#views').innerHTML = VIEWS[view].map((v, i) => `<button class="${i === sub ? 'on' : ''}" data-i="${i}">${v}</button>`).join('');
+  $('#views').onclick = e => { const b = e.target.closest('button'); if (b) { sub = +b.dataset.i; draw(); } };
+  $('#tb').style.display = view === 'grid' ? '' : 'none';
+  ({ grid, org, qa, log, post })[view]();
+}
+function list() { return ROWS.filter(r => (!f.c || r.c === f.c) && (!f.lang || r.lang.includes(f.lang)) && (!f.q || (r.n + r.city).toLowerCase().includes(f.q.toLowerCase()))); }
+function grid() {
+  $('#tb').innerHTML = `<label class="q">⌕<input id="q" placeholder="搜索学校、城市" value="${esc(f.q)}"></label><select id="fc"><option value="">国家：全部</option><option value="ES">España</option><option value="PT">Portugal</option></select><select id="fl"><option value="">授课语言：全部</option><option value="es">西语</option><option value="pt">葡语</option><option value="en">英语</option></select><button class="btn">⇅ 排序</button><button class="btn">⊞ 分组</button><span class="n" id="n"></span>`;
+  $('#fc').value = f.c; $('#fl').value = f.lang;
+  $('#q').oninput = e => { f.q = e.target.value; body(); }; $('#fc').onchange = e => { f.c = e.target.value; body(); }; $('#fl').onchange = e => { f.lang = e.target.value; body(); };
+  body();
+}
+function body() {
+  const L = list(); $('#n').textContent = `${L.length} 条记录 · 全库 170 所（演示只放了 ${ROWS.length} 所）`;
+  if (sub === 0) $('#body').innerHTML = `<table><thead><tr><th></th><th>学校</th><th>国家</th><th>城市</th><th>性质</th><th>授课语言</th><th>热门专业</th><th>语言要求</th><th>截止月份</th><th>学费 € / 年</th><th>资料状态</th><th>来源</th><th>更新于</th></tr></thead><tbody>${L.map(r => `<tr data-i="${r.i}"><td class="no">${r.i}</td><td class="nm">${esc(r.n)}</td><td>${r.c === 'ES' ? 'España' : 'Portugal'}</td><td>${r.city}</td><td>${r.priv ? '私立' : '公立'}</td><td>${r.lang}</td><td>${r.maj.map((m, j) => `<span class="op c${j + 2}">${m}</span>`).join(' ')}</td><td>${r.req}</td><td>${r.mon}</td><td>${r.fee}</td><td><span class="op c${[4, 2, 0, 1, 4][r.st]}">${ST[r.st]}</span></td><td class="lk">${r.dom}</td><td>${r.upd}</td></tr>`).join('')}</tbody></table>` + drawer();
+  else { const by = sub === 1 ? ST : MON, key = sub === 1 ? r => ST[r.st] : r => r.mon; $('#body').innerHTML = `<div class="kan">${by.map(g => { const c = L.filter(r => key(r) === g); return `<div class="col"><h4>${g}<small>${c.length}</small></h4>${c.map(r => `<div class="kc" data-i="${r.i}"><b>${esc(r.n)}</b><small>${r.city} · ${r.lang} · ${r.req}</small></div>`).join('')}</div>`; }).join('')}</div>` + drawer(); }
+  $('#body').onclick = e => { const t = e.target.closest('[data-i]'); if (e.target.closest('.x')) return $('#dr').classList.remove('on'); if (t && !e.target.closest('.drawer')) open(+t.dataset.i); };
+}
+const drawer = () => `<div class="drawer" id="dr"></div>`;
+function open(i) {
+  const r = ROWS[i - 1];
+  $('#dr').innerHTML = `<button class="x">×</button><small class="lk">${r.dom}</small><h2>${esc(r.n)}</h2><span class="op c${[4, 2, 0, 1, 4][r.st]}">${ST[r.st]}</span>
+  ${[['国家 / 城市', (r.c === 'ES' ? 'España' : 'Portugal') + ' · ' + r.city], ['性质', r.priv ? '私立' : '公立'], ['授课语言', r.lang], ['热门专业', r.maj.join('、')], ['语言要求', r.req], ['截止月份', r.mon + '（第一轮）'], ['学费 € / 年', r.fee], ['来源', `${SRC[r.src]} · <span class="lk">${r.dom}</span>`], ['采集方式', 'Python 脚本 v1.3 · ' + (r.src === 1 ? 'PDF 解析' : 'HTML 解析')], ['最后核对', r.st === 3 ? r.upd + ' · 人工核对' : '—'], ['备注', r.st === 2 ? '官网和 PDF 的语言要求不一致，待邮件确认' : '']].map(([k, v]) => `<div class="fd"><span>${k}</span><div>${v}</div></div>`).join('')}
+  <p style="color:var(--mu);font-size:12px;margin-top:14px">学校名称是公开信息；字段值都是演示数据，不代表学校真实招生政策。</p>`;
+  $('#dr').classList.add('on');
+}
+function org() {
+  const O = [['语言学校', 'Madrid', '西语课 + 预科', '线下讲座、合作中介'], ['预科机构', 'Valencia', '本科预科', '社媒广告、学校合作'], ['留学中介（本土）', 'Barcelona', '硕士申请', '展会、老生推荐'], ['在线课程平台', 'Lisboa', '葡语课', 'SEO、联盟'], ['职业培训中心', 'Sevilla', '旅游 / 酒店', '政府项目、企业合作']];
+  $('#body').innerHTML = `<table><thead><tr><th></th><th>机构类型</th><th>城市</th><th>主营</th><th>获客方式</th><th>对我们的意义</th></tr></thead><tbody>${O.map((o, i) => `<tr><td class="no">${i + 1}</td><td class="nm">${o[0]}</td><td>${o[1]}</td><td>${o[2]}</td><td>${o[3]}</td><td>${['可做语言衔接', '可做本科入口', '竞争 / 也可合作', '可做线上引流', '看是否有中国学生需求'][i]}</td></tr>`).join('')}</tbody></table><p style="padding:0 14px;color:var(--mu);font-size:12px">机构只写类型，不写名字；用于判断市场切入方向。</p>`;
+}
+const QA = [
+  ['巴利亚多利德大学的硕士一般要什么西语水平？', '按库里的记录，多数西语授课硕士要求 <b>DELE B2</b>，部分项目接受 B1 + 入学后语言课<span class="cite" data-d="0">招生简章 2025 · p.4</span>。同一字段在官网和 PDF 里不一致时，以「最后核对」那条为准<span class="cite" data-d="2">核对规范 v2</span>。', [0, 2]],
+  ['葡萄牙有哪些学校有英语授课的商科硕士？', '库里标了英语授课的葡萄牙学校有 <b>里斯本大学、NOVA、Iscte</b> 等<span class="cite" data-d="1">伊比利亚高校库 · 视图「葡语 / 英语」</span>；具体项目和学费要点进记录看来源链接<span class="cite" data-d="3">FAQ · 学费口径</span>。', [1, 3]],
+  ['截止月份最早的是哪些学校？', '第一轮截止在 <b>1 月和 3 月</b>的主要是私立学校和部分马德里、巴塞罗那的硕士项目<span class="cite" data-d="1">伊比利亚高校库 · 截止月份看板</span>。顾问排期时建议提前 4 个月准备语言成绩<span class="cite" data-d="3">FAQ · 申请时间线</span>。', [1, 3]]
+];
+const DOCS = [['西班牙公立大学招生简章汇总', 'PDF · 2025-04 · v3'], ['伊比利亚高校库（多维表格）', '实时 · 170 条'], ['资料核对规范', '文档 · 2025-05 · v2'], ['顾问常见问题 FAQ', '文档 · 2025-06 · v5']];
+function qa() {
+  $('#body').innerHTML = `<div class="qa"><div class="chat"><div class="ms" id="ms"><div class="m"><span class="a" style="background:#3370ff">✦</span><div class="t">你好，我会在「伊比利亚项目组」的知识库里找答案，并标出处。回答只基于库里的文档和表格。</div></div></div><div class="sugg">${QA.map((q, i) => `<button data-q="${i}">${q[0]}</button>`).join('')}</div><div class="ip"><input id="ask" placeholder="问一个关于学校、申请、要求的问题…"><button class="btn pri" id="go">发送</button></div></div>
+  <div class="src"><h4>检索到的文档</h4><div id="docs">${DOCS.map((d, i) => `<div class="doc" data-d="${i}"><b>${d[0]}</b><small>${d[1]}</small></div>`).join('')}</div><p style="color:var(--mu);font-size:12px">向量 + 关键词混合召回；文档和回答都是演示内容。</p></div></div>`;
+  const ask = i => { const [q, a, ds] = QA[i]; const ms = $('#ms'); ms.innerHTML += `<div class="m me"><span class="a" style="background:#e8730c">J</span><div class="t">${esc(q)}</div></div>`; document.querySelectorAll('.doc').forEach(d => d.classList.toggle('hl', ds.includes(+d.dataset.d))); setTimeout(() => { ms.innerHTML += `<div class="m"><span class="a" style="background:#3370ff">✦</span><div class="t">${a}</div></div>`; ms.scrollTop = 1e6; }, 600); };
+  $('.sugg').onclick = e => { const b = e.target.closest('button'); if (b) ask(+b.dataset.q); };
+  const free = () => { const v = $('#ask').value.trim(); if (!v) return; const hit = QA.findIndex(q => /葡|portugal/i.test(v) ? q[0].includes('葡') : /截止|deadline/i.test(v) ? q[0].includes('截止') : q[0].includes('西语')); $('#ask').value = ''; ask(hit < 0 ? 0 : hit); };
+  $('#go').onclick = free; $('#ask').onkeydown = e => e.key === 'Enter' && free();
+  $('#ms').onclick = e => { const c = e.target.closest('.cite'); if (c) document.querySelectorAll('.doc').forEach(d => d.classList.toggle('hl', d.dataset.d === c.dataset.d)); };
+}
+function log() {
+  const L = ['<span class="d">$ python crawl.py --country ES,PT --since 2025-03-01</span>', '[10:02:11] 读取种子列表 170 所 · 并发 4 · 每域间隔 3s', ...ROWS.slice(0, 14).map((r, i) => { const t = `[10:${String(2 + i).padStart(2, '0')}:${String(10 + i * 3).padStart(2, '0')}]`; return i === 5 ? `${t} <span class="y">WARN</span> ${r.dom} 招生页是扫描版 PDF → 转 OCR 队列` : i === 9 ? `${t} <span class="r">ERR </span> ${r.dom} 403 Forbidden → 改为手动下载，记入待办` : `${t} <span class="g">OK  </span> ${r.dom} · 抓到 ${3 + i % 5} 个项目页 · 字段 11/12`; }), '[10:18:40] 清洗：去重 38 条 · 学费统一为 € / 年 · 语言要求统一为 CEFR', '[10:19:02] 写入 MySQL staging · 同步到多维表格（差异 23 条，标记「待核对」）', '<span class="g">完成</span> 用时 16m51s · 成功 161 · 待手动 6 · OCR 3'];
+  $('#body').innerHTML = `<div class="term">${L.join('<br>')}</div>`;
+}
+function post() {
+  const P = [['选题', '西班牙公立大学硕士，一年要花多少钱？', '9/02'], ['撰稿', '葡萄牙读研：英语授课项目清单', '9/09'], ['剪辑', '视频：在巴利亚多利德上学的一天', '9/16'], ['已发布', '申请时间线：从语言成绩到注册', '8/26'], ['已发布', 'DELE 和 SIELE 有什么区别', '8/19'], ['选题', '西语授课 vs 英语授课怎么选', '9/23'], ['撰稿', '学联活动合集：新生入学第一周', '9/30'], ['已发布', '租房避坑：押金和合同', '8/12']];
+  $('#body').innerHTML = `<div class="cal">${['选题', '撰稿', '剪辑', '已发布'].map(s => `<div><h4 style="margin:2px 0 8px;font-size:12.5px">${s}</h4>${P.filter(p => p[0] === s).map(p => `<div class="post"><small>${p[2]} · 公众号</small><b>${p[1]}</b>${s === '已发布' ? `<small>阅读 ${(800 + p[1].length * 37)} · 在看 ${12 + p[1].length}</small>` : '<small>负责人：J</small>'}</div>`).join('')}</div>`).join('')}</div><p style="padding:0 14px;color:var(--mu);font-size:12px">选题和数据是演示内容；调研库里的信息会顺手变成公众号选题。</p>`;
+}
+draw();
+})();
+</script>
+</body></html>

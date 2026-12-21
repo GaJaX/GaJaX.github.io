@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><meta name="robots" content="noindex">
+<title>媒体工作流 · 启动器</title>
+<script src="../kit.js"></script>
+<style>
+:root{--acc:#005fb8;--acc2:#0067c0;--bg:#f3f3f3;--card:#fbfbfb;--line:#e5e5e5;--ink:#1a1a1a;--ink2:#5d5d5d;--mute:#8a8a8a;--ok:#0f7b0f;--okbg:#dff6dd;--bad:#c42b1c;--badbg:#fde7e9;--warn:#9d5d00;--warnbg:#fff4ce}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:14px/1.45 "Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#eef2f7 0%,#f3f3f3 45%,#f5f1f4 100%);display:grid;grid-template-columns:232px 1fr;overflow:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.nav{padding:10px 6px;display:flex;flex-direction:column;gap:2px}
+.app{display:flex;align-items:center;gap:10px;padding:8px 12px 16px;font-size:13px}.app i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#0a84ff,#5e5ce6);display:grid;place-items:center;color:#fff;font:700 12px system-ui;font-style:normal}
+.nav a{display:flex;align-items:center;gap:14px;height:38px;padding:0 12px;border-radius:6px;color:var(--ink);text-decoration:none;position:relative}
+.nav a:hover{background:#0000000a}.nav a.on{background:#0000000f;font-weight:600}
+.nav a.on::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:2px;background:var(--acc)}
+.nav a .ic{width:18px;text-align:center;font-size:15px;color:#3b3b3b}
+.nav .sp{flex:1}.nav .b{margin-left:auto;font-size:11px;background:var(--bad);color:#fff;border-radius:999px;padding:0 6px;line-height:16px}
+main{background:#f9f9f9;border-left:1px solid var(--line);border-top-left-radius:8px;margin-top:0;display:flex;flex-direction:column;min-width:0;height:100vh;overflow:hidden}
+.page{flex:1;overflow:auto;padding:26px 34px 18px}
+h1{font:600 28px/1.2 "Segoe UI Variable Display","Segoe UI","Microsoft YaHei UI",sans-serif;margin:0 0 4px}.desc{color:var(--ink2);margin:0 0 18px;font-size:13px}
+.cmd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.btn{height:32px;padding:0 14px;border-radius:5px;border:1px solid #0000000f;border-bottom-color:#00000029;background:#fff;display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.btn:hover{background:#f6f6f6}.btn:active{background:#f0f0f0;color:#5d5d5d}
+.btn.acc{background:var(--acc2);color:#fff;border-color:#ffffff14;border-bottom-color:#00000066}.btn.acc:hover{background:#1a73c8}
+.btn:disabled{opacity:.45;cursor:default}
+.combo{height:32px;border:1px solid #0000000f;border-bottom-color:#00000029;border-radius:5px;background:#fff;padding:0 30px 0 11px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%);background-position:calc(100% - 15px) 14px,calc(100% - 11px) 14px;background-size:4px 4px;background-repeat:no-repeat}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px}
+.qhead,.qrow{display:grid;grid-template-columns:28px minmax(220px,1.6fr) 150px minmax(330px,2.2fr) 110px;align-items:center;gap:12px;padding:0 14px}
+.qhead{height:34px;font-size:12px;color:var(--ink2)}
+.qrow{min-height:58px;border-top:1px solid var(--line);background:#fff}.qrow:first-of-type{border-top:0}
+.qrow:hover{background:#fafafa}
+.fname b{display:block;font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fname small{color:var(--mute);font-size:12px}
+.chk{width:16px;height:16px;border-radius:4px;border:1px solid #8a8a8a;background:#fff;display:grid;place-items:center;font-size:11px}.chk.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.steps{display:flex;gap:4px;align-items:center}
+.st{flex:1;min-width:0}.st span{display:block;font-size:11px;color:var(--mute);margin-bottom:4px;white-space:nowrap}
+.st .bar{height:4px;border-radius:2px;background:#e5e5e5;overflow:hidden}.st .bar i{display:block;height:100%;width:0;background:var(--acc2);border-radius:2px;transition:width .3s linear}
+.st.done span{color:var(--ok)}.st.done .bar i{background:var(--ok);width:100%}
+.st.run span{color:var(--acc2);font-weight:600}
+.st.fail span{color:var(--bad);font-weight:600}.st.fail .bar i{background:var(--bad);width:100%}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.b-wait{background:#f0f0f0;color:var(--ink2)}.b-run{background:#e5f1fb;color:var(--acc2)}.b-ok{background:var(--okbg);color:var(--ok)}.b-bad{background:var(--badbg);color:var(--bad)}
+.info{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:6px;border:1px solid #0000000f;margin:0 0 14px;font-size:13px}
+.info.err{background:var(--badbg)}.info.ok{background:var(--okbg)}.info.warn{background:var(--warnbg)}
+.info .ii{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11px system-ui;flex:none;margin-top:1px}
+.info.err .ii{background:var(--bad)}.info.ok .ii{background:var(--ok)}.info.warn .ii{background:var(--warn)}
+.info b{margin-right:6px}.info .acts{margin-left:auto;display:flex;gap:6px;flex:none}
+.log{height:168px;flex:none;border-top:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.loghead{display:flex;align-items:center;gap:12px;padding:6px 16px;font-size:12px;color:var(--ink2);border-bottom:1px solid #f0f0f0}
+.loghead b{color:var(--ink);font-weight:600}
+.logbody{flex:1;overflow:auto;padding:6px 16px;font:12px/1.6 "Cascadia Mono",Consolas,ui-monospace,monospace;color:#3a3a3a;white-space:pre}
+.logbody .e{color:var(--bad)}.logbody .k{color:var(--ok)}.logbody .d{color:#8a8a8a}
+.grid{display:grid;gap:12px}
+.set{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid var(--line)}.set:first-child{border-top:0}
+.set b{display:block;font-weight:500}.set small{color:var(--ink2);font-size:12px}
+.tog{width:40px;height:20px;border-radius:10px;border:1px solid #5d5d5d;background:#fff;position:relative;padding:0}.tog::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#5d5d5d;transition:.15s}
+.tog.on{background:var(--acc2);border-color:var(--acc2)}.tog.on::after{left:23px;background:#fff}
+input[type=range]{accent-color:var(--acc2);width:200px}
+.kpi{padding:16px 18px}.kpi small{color:var(--ink2);font-size:12px}.kpi b{display:block;font:600 26px "Segoe UI Variable Display","Segoe UI",sans-serif;margin-top:2px}
+.preset{padding:16px 18px;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff}.preset.on{border-color:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc2)}
+.preset b{display:block}.preset small{color:var(--ink2)}
+.ratio{display:inline-block;border:1.5px solid #5d5d5d;border-radius:3px;margin-right:8px;vertical-align:middle}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+</style></head>
+<body>
+<div class="nav"><div class="app"><i>媒</i>媒体工作流 · 启动器</div>
+<a href="#queue" data-p="queue"><span class="ic">☰</span>任务队列<span class="b" id="nb" hidden>1</span></a>
+<a href="#presets" data-p="presets"><span class="ic">⧉</span>预设模板</a>
+<a href="#watch" data-p="watch"><span class="ic">▣</span>监视文件夹</a>
+<a href="#board" data-p="board"><span class="ic">▤</span>监控看板</a>
+<a href="#logs" data-p="logs"><span class="ic">≣</span>执行日志</a>
+<div class="sp"></div>
+<a href="#help" data-p="help"><span class="ic">?</span>使用手册</a>
+<a href="#settings" data-p="settings"><span class="ic">⚙</span>设置</a></div>
+<main><div class="page" id="page"></div>
+<div class="log"><div class="loghead"><b>执行日志</b><span id="lstat">空闲</span><span style="margin-left:auto">ffmpeg 7.1 · faster-whisper 1.1 (large-v3, int8, CPU) · 并行 2</span></div><div class="logbody" id="log"></div></div></main>
+<script>
+(() => {
+const $ = s => document.querySelector(s), { toast } = KIT;
+const PRESETS = [
+  { id: 'v916', name: '视频号 / 抖音 竖版', size: '1080×1920', w: 9, h: 16, crf: 20, lufs: -14, sub: '中文，烧录', cover: '00:00:01', fps: 30 },
+  { id: 'xhs', name: '小红书 3:4', size: '1080×1440', w: 3, h: 4, crf: 21, lufs: -14, sub: '中文，烧录', cover: '00:00:02', fps: 30 },
+  { id: 'h169', name: '公众号 / B站 横版', size: '1920×1080', w: 16, h: 9, crf: 19, lufs: -16, sub: '中文，外挂 SRT', cover: '00:00:03', fps: 25 },
+  { id: 'reels', name: 'Instagram Reels（ES）', size: '1080×1920', w: 9, h: 16, crf: 20, lufs: -14, sub: '西语，烧录', cover: '00:00:01', fps: 30 }
+];
+let preset = PRESETS[0];
+const FILES = [
+  ['活动宣传_粗剪_v3.mp4', '412 MB', '02:48'], ['产品介绍_ES_定稿.mov', '1.3 GB', '01:36'], ['线下沙龙_机位A.mp4', '2.1 GB', '14:05'],
+  ['用户访谈_03_口播.mp4', '688 MB', '05:12'], ['校园探访vlog_素材合辑.mp4', '936 MB', '03:57'], ['直播切片_0815_片段2.mp4', '204 MB', '00:58']
+];
+const STG = ['探测', '转码', '响度', '字幕', '封面'];
+let rows = FILES.map(([n, s, d], i) => ({ n, s, d, sel: i < 5, st: STG.map(() => 0), stage: -1, status: 'wait', fail: false, willFail: i === 2 }));
+let running = false, timer, page = 'queue';
+const log = (t, c = '') => { const el = $('#log'); const ts = new Date().toTimeString().slice(0, 8); el.insertAdjacentHTML('beforeend', `<span class="${c}">[${ts}] ${t}</span>\n`); el.scrollTop = el.scrollHeight; };
+
+function stageCmd(r, k) {
+  const base = r.n.replace(/\.[^.]+$/, '');
+  return [
+    `ffprobe -v error -show_streams "${r.n}"  →  h264 3840×2160 / aac 48k / ${r.d}`,
+    `ffmpeg -i "${r.n}" -vf scale=${preset.size.replace('×', ':')}:force_original_aspect_ratio=decrease,pad=... -c:v libx264 -crf ${preset.crf} -r ${preset.fps} "${base}_${preset.id}.mp4"`,
+    `loudnorm I=${preset.lufs}:TP=-1.5:LRA=11  measured I=${(preset.lufs - 4.6).toFixed(1)} LUFS → ${preset.lufs} LUFS`,
+    `faster-whisper large-v3 (int8, cpu) lang=${preset.sub.startsWith('西') ? 'es' : 'zh'} vad_filter=True → "${base}.srt"`,
+    `ffmpeg -ss ${preset.cover} -frames:v 1 "${base}_cover.jpg"`
+  ][k];
+}
+function tick() {
+  const act = rows.filter(r => r.sel && (r.status === 'run' || r.status === 'wait'));
+  if (!act.length) { running = false; clearInterval(timer); $('#lstat').textContent = '队列完成'; log('队列完成：' + rows.filter(r => r.status === 'ok').length + ' 个成功，' + rows.filter(r => r.status === 'fail').length + ' 个失败', 'k'); draw(); return; }
+  act.slice(0, 2).forEach(r => {
+    if (r.status === 'wait') { r.status = 'run'; r.stage = 0; log('开始 ' + r.n + ' · 预设「' + preset.name + '」'); log('  ' + stageCmd(r, 0), 'd'); }
+    const k = r.stage; r.st[k] = Math.min(100, r.st[k] + (k === 1 ? 9 : k === 3 ? 7 : 26));
+    if (r.willFail && k === 3 && r.st[k] > 40) {
+      r.status = 'fail'; r.fail = true; r.willFail = false;
+      log(`字幕 失败 ${r.n}`, 'e'); log(`  PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: '${r.n.replace('.mp4', '.wav')}'`, 'e'); log('  已保留转码和响度结果；修复后可只重试「字幕」这一步', 'd');
+      return;
+    }
+    if (r.st[k] >= 100) { if (k < 4) { r.stage++; log('  ' + stageCmd(r, r.stage), 'd'); } else { r.status = 'ok'; log('完成 ' + r.n + ' → 输出\\' + preset.id + '\\', 'k'); } }
+  });
+  $('#lstat').textContent = '运行中 · ' + rows.filter(r => r.status === 'run').length + ' 个任务';
+  if (page === 'queue') drawRows();
+}
+function start() { if (running) return; if (!rows.some(r => r.sel && r.status === 'wait')) { rows.forEach(r => { if (r.sel && r.status !== 'fail') { r.st = STG.map(() => 0); r.status = 'wait'; r.stage = -1; } }); } running = true; log('队列开始 · 并行 2 · 预设「' + preset.name + '」'); timer = setInterval(tick, 260); draw(); }
+function retry(i) { const r = rows[i]; r.status = 'run'; r.fail = false; r.st[3] = 0; log('只重试「字幕」 ' + r.n + '（跳过已完成的 探测 / 转码 / 响度）'); if (!running) { running = true; timer = setInterval(tick, 260); } draw(); }
+
+function drawRows() {
+  const b = $('#qb'); if (!b) return;
+  b.innerHTML = rows.map((r, i) => `<div class="qrow"><span class="chk ${r.sel ? 'on' : ''}" data-sel="${i}">${r.sel ? '✓' : ''}</span>
+    <span class="fname"><b title="${r.n}">${r.n}</b><small>${r.s} · ${r.d}</small></span>
+    <span style="font-size:12px;color:var(--ink2)">${preset.name}<br><small style="color:var(--mute)">${preset.size} · ${preset.lufs} LUFS</small></span>
+    <span class="steps">${STG.map((s, k) => `<span class="st ${r.st[k] >= 100 ? 'done' : (r.fail && k === 3) ? 'fail' : (r.status === 'run' && r.stage === k) ? 'run' : ''}"><span>${s}${r.st[k] >= 100 ? ' ✓' : (r.fail && k === 3) ? ' ✕' : ''}</span><span class="bar"><i style="width:${r.st[k]}%"></i></span></span>`).join('')}</span>
+    <span>${r.status === 'ok' ? '<span class="badge b-ok">● 完成</span>' : r.status === 'fail' ? `<button class="btn" data-retry="${i}" style="height:28px;padding:0 10px;color:var(--bad)">只重试这一步</button>` : r.status === 'run' ? '<span class="badge b-run">● 处理中</span>' : `<span class="badge b-wait">${r.sel ? '等待' : '未选中'}</span>`}</span></div>`).join('');
+  const f = rows.find(r => r.fail);
+  $('#err').innerHTML = f ? `<div class="info err"><span class="ii">✕</span><div><b>「${f.n}」在「字幕」这一步失败</b>音频临时文件被别的程序占用（通常是 Premiere 还开着这个工程）。转码和响度结果已保留，关掉占用的程序后只重试这一步就行。</div><div class="acts"><button class="btn" data-retry="${rows.indexOf(f)}">只重试这一步</button><button class="btn" onclick="location.hash='#logs'">查看日志</button></div></div>` : rows.every(r => !r.sel || r.status === 'ok') && rows.some(r => r.status === 'ok') ? `<div class="info ok"><span class="ii">✓</span><div><b>全部完成</b>输出在 Z:\\渲染机\\导出\\${preset.id}\\，字幕和封面在同名文件旁边。</div></div>` : '';
+  $('#nb').hidden = !f;
+  $('#go') && ($('#go').disabled = running);
+}
+const PAGES = {
+  queue() {
+    return `<h1>任务队列</h1><p class="desc">拖入文件或文件夹，选一个预设，点开始。每一步单独记录，失败了只重试那一步。</p>
+    <div class="cmd"><button class="btn acc" id="go">▶ 开始队列</button><button class="btn" id="pause">❚❚ 暂停</button><span class="sep"></span><button class="btn" id="add">＋ 添加文件</button><button class="btn" id="addf">📁 添加文件夹</button><span class="sep"></span>
+    <select class="combo" id="pre">${PRESETS.map(p => `<option value="${p.id}" ${p === preset ? 'selected' : ''}>${p.name} · ${p.size}</option>`).join('')}</select><select class="combo"><option>并行 2</option><option>并行 1</option><option>并行 3</option></select></div>
+    <div id="err"></div><div class="card"><div class="qhead"><span></span><span>文件</span><span>预设</span><span>探测 → 转码 → 响度 → 字幕 → 封面</span><span>状态</span></div><div id="qb"></div></div>`;
+  },
+  presets() {
+    return `<h1>预设模板</h1><p class="desc">把常用参数存成模板，团队共用。改这里会影响之后入队的任务。</p>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr)" id="pl">${PRESETS.map(p => `<div class="preset ${p === preset ? 'on' : ''}" data-id="${p.id}"><span class="ratio" style="width:${p.w * 1.6}px;height:${p.h * 1.6}px"></span><b>${p.name}</b><small>${p.size} · ${p.fps}fps · CRF ${p.crf}</small></div>`).join('')}</div>
+    <div class="card" style="margin-top:14px"><div class="set"><div><b>响度目标</b><small>短视频平台常用 -14 LUFS；横版长视频可以低一点</small></div><div><input type="range" id="lu" min="-23" max="-10" step="1" value="${preset.lufs}"> <b id="luv" style="display:inline-block;width:70px;text-align:right">${preset.lufs} LUFS</b></div></div>
+    <div class="set"><div><b>画质（CRF）</b><small>数字越小越清晰，文件越大</small></div><div><input type="range" id="crf" min="16" max="28" value="${preset.crf}"> <b id="crfv" style="display:inline-block;width:70px;text-align:right">${preset.crf}</b></div></div>
+    <div class="set"><div><b>字幕</b><small>faster-whisper 识别，之后可以在剪辑软件里改</small></div><select class="combo"><option>${preset.sub}</option><option>中文，外挂 SRT</option><option>西语，烧录</option><option>不生成</option></select></div>
+    <div class="set"><div><b>封面截帧</b><small>从这个时间点截一张 JPG</small></div><input class="combo" style="padding-right:11px;width:110px" value="${preset.cover}"></div>
+    <div class="set"><div><b>团队共享</b><small>保存到共享盘的 presets.json，其他同学重启后可见</small></div><button class="tog on" onclick="this.classList.toggle('on')"></button></div></div>`;
+  },
+  watch() {
+    return `<h1>监视文件夹</h1><p class="desc">导出到这些文件夹的视频会自动入队，用对应的预设处理。</p><div class="card">${[['Z:\\渲染机\\待处理_竖版', '视频号 / 抖音 竖版', true], ['Z:\\渲染机\\待处理_小红书', '小红书 3:4', true], ['\\\\NAS\\marketing\\ES_reels\\inbox', 'Instagram Reels（ES）', false]].map(([p, n, on]) => `<div class="set"><div><b style="font-family:Consolas,monospace;font-size:13px">${p}</b><small>→ ${n} · 文件写完 10 秒无变化后才入队</small></div><button class="tog ${on ? 'on' : ''}" onclick="this.classList.toggle('on');KIT.toast(this.classList.contains('on')?'已开始监视':'已停止监视')"></button></div>`).join('')}</div>
+    <div class="info warn" style="margin-top:14px"><span class="ii">!</span><div>网络盘上的文件夹按 60 秒轮询，不会实时触发。</div></div>`;
+  },
+  board() {
+    const by = ['探测', '转码', '响度', '字幕', '封面'], fail = [0, 1, 0, 4, 0], avg = ['2s', '1m48s', '22s', '1m05s', '1s'];
+    return `<h1>监控看板</h1><p class="desc">最近 7 天 · 演示数据</p><div class="grid" style="grid-template-columns:repeat(4,1fr)"><div class="card kpi"><small>处理文件</small><b>143</b></div><div class="card kpi"><small>成功率</small><b>96.5%</b></div><div class="card kpi"><small>平均每条耗时</small><b>3m16s</b></div><div class="card kpi"><small>最常见失败</small><b style="font-size:18px;margin-top:8px">文件被占用</b></div></div>
+    <div class="card" style="margin-top:12px;padding:16px 18px"><b>各阶段失败次数 / 平均耗时</b>${by.map((s, i) => `<div style="display:grid;grid-template-columns:60px 1fr 60px 80px;gap:12px;align-items:center;margin-top:10px;font-size:13px"><span>${s}</span><span style="height:6px;background:#eee;border-radius:3px"><i style="display:block;height:100%;width:${fail[i] * 20}%;background:var(--bad);border-radius:3px"></i></span><span style="color:var(--bad)">${fail[i]} 次</span><span style="color:var(--ink2)">${avg[i]}</span></div>`).join('')}</div>`;
+  },
+  logs() { return `<h1>执行日志</h1><p class="desc">每个文件、每一步的命令和输出都在这里，出错时把这段发给我就行。</p><div class="card" style="padding:12px 16px;font:12px/1.6 Consolas,monospace;white-space:pre;overflow:auto;max-height:440px">${$('#log').innerHTML || '还没有运行记录。'}</div>`; },
+  help() { return `<h1>使用手册</h1><p class="desc">给剪辑同学的一页说明</p><div class="card" style="padding:18px 22px;line-height:1.9">1. 选预设：发哪个平台就选哪个。<br>2. 把导出的视频拖进来，或者直接导出到「监视文件夹」。<br>3. 点「开始队列」，可以去干别的。<br>4. 红色的那一行：看提示，大多数是文件被占用或磁盘满了，处理完点「只重试这一步」。<br>5. 还不行：打开「执行日志」，把最后 20 行发群里。</div>`; },
+  settings() { return `<h1>设置</h1><p class="desc">一般不用动</p><div class="card">${[['输出目录', 'Z:\\渲染机\\导出'], ['ffmpeg 路径', '内置'], ['识别模型', 'faster-whisper large-v3 · int8 · CPU'], ['并行任务数', '2（CPU 8 核）']].map(([a, b]) => `<div class="set"><b>${a}</b><span style="color:var(--ink2)">${b}</span></div>`).join('')}<div class="set"><div><b>深色模式</b><small>跟随系统</small></div><button class="tog" onclick="this.classList.toggle('on')"></button></div></div>`; }
+};
+function draw() {
+  page = (location.hash.slice(1) || 'queue'); if (!PAGES[page]) page = 'queue';
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.dataset.p === page));
+  $('#page').innerHTML = PAGES[page]();
+  if (page === 'queue') {
+    drawRows();
+    $('#go').onclick = start; $('#pause').onclick = () => { if (!running) return; running = false; clearInterval(timer); $('#lstat').textContent = '已暂停'; log('已暂停（当前步骤做完后停）'); draw(); };
+    $('#add').onclick = () => { rows.push({ n: '新导出_' + (rows.length + 1) + '.mp4', s: '318 MB', d: '01:12', sel: true, st: STG.map(() => 0), stage: -1, status: 'wait' }); toast('已添加 1 个文件'); drawRows(); };
+    $('#addf').onclick = () => { ['周末活动_花絮_A.mp4', '周末活动_花絮_B.mp4'].forEach(n => rows.push({ n, s: '540 MB', d: '02:05', sel: true, st: STG.map(() => 0), stage: -1, status: 'wait' })); toast('从文件夹添加了 2 个视频'); drawRows(); };
+    $('#pre').onchange = e => { preset = PRESETS.find(p => p.id === e.target.value); drawRows(); };
+    $('#qb').onclick = e => { const s = e.target.closest('[data-sel]'); if (s) { const r = rows[+s.dataset.sel]; if (r.status === 'wait') { r.sel = !r.sel; drawRows(); } } };
+  }
+  if (page === 'presets') {
+    $('#pl').onclick = e => { const c = e.target.closest('.preset'); if (c) { preset = PRESETS.find(p => p.id === c.dataset.id); draw(); } };
+    $('#lu').oninput = e => { preset.lufs = +e.target.value; $('#luv').textContent = preset.lufs + ' LUFS'; };
+    $('#crf').oninput = e => { preset.crf = +e.target.value; $('#crfv').textContent = preset.crf; };
+  }
+}
+document.addEventListener('click', e => { const r = e.target.closest('[data-retry]'); if (r) retry(+r.dataset.retry); });
+addEventListener('hashchange', draw);
+log('启动器就绪 · 读取预设 4 个 · 监视文件夹 2 个', 'd');
+draw();
+if (!KIT.thumb) setTimeout(start, 900);
+})();
+</script>
+</body></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><meta name="robots" content="noindex">
+<title>TIE 居留卡预约指南 – UDC.wiki</title>
+<script src="../kit.js"></script>
+<style>
+/* 2021 年 WordPress 默认主题 Twenty Twenty-One 的观感：淡绿底、深灰字、系统字体、大标题、下划线链接 */
+:root{--bg:#d1e4dd;--fg:#28303d;--mu:#39414d}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font:20px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue","Microsoft YaHei",sans-serif;padding-top:32px}
+a{color:var(--fg);text-underline-offset:3px}a:hover{text-decoration-style:dotted}
+button,input,select,textarea{font:inherit;color:inherit}
+#wpadminbar{position:fixed;top:0;left:0;right:0;height:32px;background:#1d2327;color:#f0f0f1;font:13px/32px -apple-system,"Segoe UI",Roboto,"Microsoft YaHei",sans-serif;display:flex;gap:2px;padding:0 8px;z-index:9}
+#wpadminbar span{padding:0 10px;cursor:pointer}#wpadminbar span:hover{background:#2c3338;color:#72aee6}#wpadminbar .r{margin-left:auto}
+.wrap{max-width:1000px;margin:0 auto;padding:0 30px}
+header{display:flex;align-items:center;justify-content:space-between;padding:58px 0 40px}
+.st{font-size:24px;letter-spacing:.02em;text-transform:uppercase;font-weight:400}.st a{text-decoration:none}.st small{display:block;text-transform:none;font-size:16px;letter-spacing:0;opacity:.8}
+nav ul{list-style:none;display:flex;gap:26px;margin:0;padding:0;font-size:18px}nav a{text-decoration:none;cursor:pointer}nav a:hover,nav a.on{text-decoration:underline}
+.lang{display:flex;gap:6px;margin-left:26px;font-size:15px}.lang a{border:1px solid var(--fg);padding:0 8px;text-decoration:none;cursor:pointer}.lang a.on{background:var(--fg);color:var(--bg)}
+.sr{display:flex;gap:0;margin:0 0 46px}.sr input{flex:1;border:3px solid var(--fg);background:#fff;padding:8px 14px;font-size:17px;outline:0}.sr button{border:3px solid var(--fg);background:var(--fg);color:var(--bg);padding:0 20px;font-size:17px;cursor:pointer}
+h1.et{font-size:64px;line-height:1.1;font-weight:300;margin:0 0 30px}
+.meta{font-size:16px;border-bottom:3px solid var(--fg);padding-bottom:30px;margin-bottom:40px}
+.ec{max-width:610px}.ec h2{font-size:32px;font-weight:400;line-height:1.3;margin:44px 0 12px}.ec p{margin:0 0 22px}.ec ol,.ec ul{padding-left:28px}.ec li{margin-bottom:8px}
+.ec .wp-block-quote{border-left:2px solid var(--fg);padding-left:22px;margin:30px 0;font-size:18px}
+.box{border:3px solid var(--fg);padding:16px 22px;margin:30px 0;font-size:17px;background:#e6f0ec}
+.rev{font-size:16px;margin-top:50px;border-top:3px solid var(--fg);padding-top:20px}.rev table{width:100%;border-collapse:collapse;font-size:15px}.rev td,.rev th{border-bottom:1px solid #28303d55;padding:6px 8px;text-align:left}
+.btn{background:var(--fg);color:var(--bg);border:3px solid var(--fg);padding:10px 22px;font-size:17px;cursor:pointer}.btn:hover{background:transparent;color:var(--fg)}
+.list article{border-bottom:1px solid #28303d55;padding:24px 0}.list h2{font-size:34px;font-weight:300;margin:0 0 6px;line-height:1.25}.list h2 a{cursor:pointer}.list p{margin:0;font-size:17px}.list .m{font-size:15px;opacity:.85}
+.tp{font-size:15px}.tp table{width:100%;border-collapse:collapse;background:#fff}.tp th{background:#28303d;color:#d1e4dd;text-align:left;padding:7px 10px;font-weight:500}.tp td{padding:7px 10px;border-bottom:1px solid #ddd}.tp select{font-size:14px}
+.tp .tt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.tp .tt input{border:1px solid #888;padding:3px 8px;font-size:14px}
+.form label{display:block;font-size:16px;margin:14px 0 4px}.form input,.form select,.form textarea{width:100%;border:3px solid var(--fg);background:#fff;padding:8px 12px;font-size:16px}
+footer{margin-top:80px;border-top:3px solid var(--fg);padding:36px 0 60px;font-size:16px;display:flex;justify-content:space-between}
+.hl{background:#fff3a3}
+</style></head>
+<body>
+<div id="wpadminbar"><span>Ⓦ</span><span>UDC.wiki</span><span>💬 3</span><span>＋ 新建</span><span id="edit">✎ 编辑文章</span><span class="r">你好，jax</span></div>
+<div class="wrap">
+<header><div class="st"><a href="#/" data-go="home">UDC.wiki</a><small id="tag"></small></div><div style="display:flex;align-items:center"><nav><ul id="menu"></ul></nav><div class="lang" id="lang"><a data-l="zh">中</a><a data-l="es">ES</a><a data-l="en">EN</a></div></div></header>
+<main id="main"></main>
+<footer><div><b>UDC.wiki</b><br><span id="ft"></span></div><div>由 WordPress 强力驱动</div></footer>
+</div>
+<script>
+(() => {
+const { esc, toast } = KIT, $ = s => document.querySelector(s);
+let lang = KIT.lang === 'en' ? 'en' : 'zh', page = 'post', q = '';
+const UI = {
+  zh: { tag: '拉科鲁尼亚中国学生的办事指南', menu: ['首页', '办事指南', '答疑登记', '关于'], search: '搜索…', go: '搜索', by: '作者', rev: '核对人', upd: '最后更新', revs: '修订版本', ft: '学生志愿者维护 · 非官方 · 办事以官方最新要求为准', res: '搜索结果：', none: '没有找到。换个词试试，或者去「答疑登记」提问。', rh: ['时间', '修改人', '说明', '对比', '当前'], ask: '留下问题，值班志愿者两天内回复。不要写证件号和手机号。', cat: '分类', qq: '问题', send: '提交', tbl: '答疑登记表', srch: '搜索：' },
+  es: { tag: 'Guías prácticas para estudiantes chinos en A Coruña', menu: ['Inicio', 'Guías', 'Consultas', 'Acerca de'], search: 'Buscar…', go: 'Buscar', by: 'Autor', rev: 'Revisado por', upd: 'Última actualización', revs: 'Revisiones', ft: 'Mantenido por estudiantes voluntarios · no oficial · consulta siempre la fuente oficial', res: 'Resultados para: ', none: 'Sin resultados. Prueba otra palabra o envía tu consulta.', rh: ['Fecha', 'Autor', 'Cambio', 'Comparar', 'Actual'], ask: 'Deja tu pregunta y un voluntario te responde en dos días. No escribas tu NIE ni tu teléfono.', cat: 'Categoría', qq: 'Pregunta', send: 'Enviar', tbl: 'Registro de consultas', srch: 'Buscar:' },
+  en: { tag: 'How-to guides for Chinese students in A Coruña', menu: ['Home', 'Guides', 'Questions', 'About'], search: 'Search…', go: 'Search', by: 'By', rev: 'Reviewed by', upd: 'Last updated', revs: 'Revisions', ft: 'Run by student volunteers · unofficial · always check the official source', res: 'Search results for: ', none: 'Nothing found. Try another word, or send us your question.', rh: ['Date', 'Editor', 'Change', 'Compare', 'Current'], ask: 'Leave your question; a volunteer replies within two days. Don’t include your NIE or phone number.', cat: 'Category', qq: 'Question', send: 'Submit', tbl: 'Question log', srch: 'Search:' }
+};
+const POSTS = [
+  { k: 'tie', t: { zh: 'TIE 居留卡预约指南', es: 'Cómo pedir cita para la TIE', en: 'Booking your TIE appointment' }, d: '2021-10-12', kw: 'tie cita extranjería 居留 nie huellas', ex: { zh: '网上预约、要带的材料、按手印那天怎么走。', es: 'Cita previa, documentos y el día de las huellas.', en: 'Online booking, documents, and fingerprint day.' } },
+  { k: 'padron', t: { zh: '市政登记（Padrón）怎么办', es: 'Empadronarse en A Coruña', en: 'Registering on the Padrón' }, d: '2021-09-28', kw: 'padrón empadronamiento 登记 ayuntamiento', ex: { zh: '租房合同、护照，去市政府或网上办。', es: 'Contrato de alquiler y pasaporte, presencial u online.', en: 'Rental contract and passport, in person or online.' } },
+  { k: 'salud', t: { zh: '学生医保和看病', es: 'Seguro médico y centro de salud', en: 'Health insurance and seeing a doctor' }, d: '2021-11-03', kw: 'seguro salud tarjeta sanitaria 医保 看病 médico', ex: { zh: '私人保险、卫生中心挂号、急诊怎么去。', es: 'Seguro privado, cita en el centro de salud y urgencias.', en: 'Private insurance, booking your health centre, emergencies.' } },
+  { k: 'mail', t: { zh: '学校邮箱和 Moodle 开通', es: 'Correo de la UDC y Moodle', en: 'University email and Moodle' }, d: '2021-09-15', kw: 'correo email moodle 邮箱 账号', ex: { zh: '注册后多久能用、密码重置找谁。', es: 'Cuándo se activa y a quién pedir la contraseña.', en: 'When it activates and who resets your password.' } },
+  { k: 'banco', t: { zh: '银行开户', es: 'Abrir una cuenta bancaria', en: 'Opening a bank account' }, d: '2021-10-01', kw: 'banco cuenta 银行 开户', ex: { zh: '学生账户、要带什么、怎么避免手续费。', es: 'Cuenta joven, documentos y comisiones.', en: 'Student accounts, documents, avoiding fees.' } }
+];
+const BODY = {
+  zh: `<p>第一次办 TIE 的同学，最容易卡在「约不到号」和「材料不全」两步。下面是我们几个人轮流办过之后整理的流程。</p><div class="box">这是示例指南，不是官方说明。办事前请看警察局和外国人办公室的最新要求。</div><h2>1. 网上预约</h2><ol><li>打开政府的 cita previa 页面，省份选 A Coruña。</li><li>业务选「POLICÍA – TOMA DE HUELLAS」。</li><li>约不到就隔天早上再刷，号通常是一批一批放的。</li></ol><h2>2. 要带的材料</h2><ul><li>护照原件和复印件</li><li>EX-17 表格</li><li>缴费单（Tasa 790-012）和缴费凭证</li><li>证件照一张</li><li>学校录取或注册证明</li></ul><h2>3. 按手印那天</h2><p>提前 15 分钟到，带好预约确认。按完手印会给一张取卡回执，大约 30–45 天后凭回执取卡。</p><blockquote class="wp-block-quote">遇到问题先别急，在「答疑登记」里留言，值班的同学会在两天内回复。</blockquote>`,
+  es: `<p>Los dos puntos donde más se atasca la gente con la TIE son conseguir cita y llevar todos los papeles. Esto es lo que aprendimos haciéndolo varias veces.</p><div class="box">Guía de ejemplo, no oficial. Consulta siempre los requisitos actuales de la Policía y Extranjería.</div><h2>1. Pedir cita</h2><ol><li>Entra en la cita previa y elige la provincia de A Coruña.</li><li>Trámite: «POLICÍA – TOMA DE HUELLAS».</li><li>Si no hay citas, vuelve a mirar al día siguiente por la mañana.</li></ol><h2>2. Documentos</h2><ul><li>Pasaporte y copia</li><li>Formulario EX-17</li><li>Tasa 790-012 y justificante de pago</li><li>Una foto</li><li>Matrícula o carta de admisión</li></ul><h2>3. El día de las huellas</h2><p>Llega 15 minutos antes con la confirmación. Te darán un resguardo para recoger la tarjeta en 30–45 días.</p><blockquote class="wp-block-quote">Si algo falla, déjanos tu consulta y te respondemos en dos días.</blockquote>`,
+  en: `<p>First-timers usually get stuck on two things: finding an appointment and bringing every document. Here is what we learned doing it several times.</p><div class="box">Example guide, not official. Always check current requirements from the Police and the Foreigners’ Office.</div><h2>1. Book online</h2><ol><li>Open the cita previa site and choose A Coruña.</li><li>Pick “POLICÍA – TOMA DE HUELLAS”.</li><li>No slots? Check again the next morning; they’re released in batches.</li></ol><h2>2. Documents</h2><ul><li>Passport and a copy</li><li>Form EX-17</li><li>Fee 790-012 and payment receipt</li><li>One photo</li><li>Enrolment or admission letter</li></ul><h2>3. Fingerprint day</h2><p>Arrive 15 minutes early with your confirmation. You’ll get a receipt to collect the card in 30–45 days.</p><blockquote class="wp-block-quote">Stuck? Leave your question and a volunteer replies within two days.</blockquote>`
+};
+const REVS = [['2021-10-12 21:04', '志愿者 B', '更新缴费单编号；补了取卡时间'], ['2021-09-30 18:22', '志愿者 A', '核对材料清单（亲自办过）'], ['2021-09-06 23:41', 'jax', '三语版本同步'], ['2021-07-19 16:10', 'jax', '初稿']];
+const ST = ['新提交', '已分配', '处理中', '已回复', '已回访'];
+let TK = [['#0123', '2021-10-14', 'TIE', '约不到号，一直显示没有可用时间', 'B', 3], ['#0124', '2021-10-14', 'Padrón', '合同上只有房东名字可以登记吗', 'A', 2], ['#0125', '2021-10-15', '医保', '保险公司要的入学证明去哪开', 'C', 1], ['#0126', '2021-10-15', '邮箱', '注册两周了邮箱还登不上', 'A', 0], ['#0127', '2021-10-16', '银行', '没有 NIE 能不能先开户', '—', 0], ['#0128', '2021-10-16', 'TIE', '取卡回执丢了怎么办', 'B', 4]];
+function chrome() {
+  const u = UI[lang]; $('#tag').textContent = u.tag; $('#ft').textContent = u.ft;
+  $('#menu').innerHTML = u.menu.map((m, i) => `<li><a data-go="${['home', 'home', 'ask', 'about'][i]}" class="${(page === 'home' && i === 1) || (page === 'ask' && i === 2) ? 'on' : ''}">${m}</a></li>`).join('');
+  document.querySelectorAll('#lang a').forEach(a => a.classList.toggle('on', a.dataset.l === lang));
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+}
+const sr = () => `<form class="sr" id="sf"><input id="sq" placeholder="${UI[lang].search}" value="${esc(q)}"><button>${UI[lang].go}</button></form>`;
+function draw() {
+  chrome(); const u = UI[lang], m = $('#main');
+  if (page === 'post') { const p = POSTS[0]; document.title = p.t[lang] + ' – UDC.wiki'; m.innerHTML = `${sr()}<h1 class="et">${p.t[lang]}</h1><div class="meta">${u.by} jax · ${u.rev}：志愿者 A、志愿者 B · ${u.upd} ${p.d} · <a data-l="zh" style="cursor:pointer">中</a> / <a data-l="es" style="cursor:pointer">ES</a> / <a data-l="en" style="cursor:pointer">EN</a></div><div class="ec">${BODY[lang]}</div><div class="rev"><b>${u.revs}</b><table><tr>${u.rh.slice(0, 3).map(h => `<th>${h}</th>`).join('')}<th></th></tr>${REVS.map((r, i) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${i ? `<a class="cmp" style="cursor:pointer">${u.rh[3]}</a>` : u.rh[4]}</td></tr>`).join('')}</table></div>`; }
+  else if (page === 'home' || page === 'search') {
+    const L = page === 'search' ? POSTS.filter(p => (p.kw + p.t.zh + p.t.es + p.t.en).toLowerCase().includes(q.toLowerCase())) : POSTS;
+    m.innerHTML = `${sr()}${page === 'search' ? `<h1 class="et" style="font-size:44px">${u.res}“${esc(q)}”</h1>` : ''}<div class="list">${L.map(p => `<article><h2><a data-p="${p.k}">${p.t[lang]}</a></h2><p>${p.ex[lang]}</p><div class="m">${p.d} · jax</div></article>`).join('') || `<p>${u.none}</p>`}</div>`;
+  } else if (page === 'ask') {
+    m.innerHTML = `<h1 class="et">${u.menu[2]}</h1><div class="ec form" style="max-width:100%;display:grid;grid-template-columns:330px 1fr;gap:40px"><div><p style="font-size:17px">${u.ask}</p><label>${u.cat}</label><select id="cat"><option>TIE</option><option>Padrón</option><option>医保</option><option>邮箱</option><option>银行</option><option>其他</option></select><label>${u.qq}</label><textarea id="qt" rows="4"></textarea><p style="margin-top:14px"><button class="btn" id="send">${u.send}</button></p></div>
+    <div class="tp"><div class="tt"><b>${u.tbl}</b><span>${u.srch} <input id="tq"></span></div><table><thead><tr><th>编号</th><th>日期</th><th>分类</th><th>问题</th><th>值班</th><th>状态</th></tr></thead><tbody id="tb"></tbody></table><p id="cnt" style="font-size:14px"></p></div></div>`;
+    const tb = () => { const s = ($('#tq').value || '').toLowerCase(); const L = TK.filter(t => t.join(' ').toLowerCase().includes(s)); $('#tb').innerHTML = L.map(t => `<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${esc(t[3])}</td><td>${t[4] === '—' ? '—' : '志愿者 ' + t[4]}</td><td><select data-id="${t[0]}">${ST.map((x, i) => `<option ${i === t[5] ? 'selected' : ''} value="${i}">${x}</option>`).join('')}</select></td></tr>`).join(''); $('#cnt').textContent = `显示 1 到 ${L.length} 条，共 ${L.length + 31} 条（演示只放了最近几条）`; };
+    tb(); $('#tq').oninput = tb;
+    $('#tb').onchange = e => { const s = e.target.closest('select'); if (!s) return; TK.find(t => t[0] === s.dataset.id)[5] = +s.value; toast(`${s.dataset.id} 改为「${ST[+s.value]}」`); };
+    $('#send').onclick = () => { const v = $('#qt').value.trim(); if (!v) return toast('先写一下问题'); TK.unshift(['#0' + (129 + TK.length - 6), '2021-10-17', $('#cat').value, v, '—', 0]); $('#qt').value = ''; tb(); toast('已提交，进了答疑登记表'); };
+  } else { m.innerHTML = `<h1 class="et">${u.menu[3]}</h1><div class="ec">${{ zh: '<p>UDC.wiki 是拉科鲁尼亚的中国学生自己做的非盈利办事指南。每篇指南都有人写、有人核对，过一段时间有人回头更新。</p><p>网站用 WordPress 搭在一台便宜的虚拟主机上，主题是默认的 Twenty Twenty-One，多语言靠插件。</p>', es: '<p>UDC.wiki es una guía sin ánimo de lucro hecha por estudiantes chinos en A Coruña. Cada guía la escribe alguien, la revisa otra persona y se actualiza cada cierto tiempo.</p><p>Funciona con WordPress en un hosting barato, con el tema por defecto Twenty Twenty-One y un plugin de idiomas.</p>', en: '<p>UDC.wiki is a non-profit how-to guide made by Chinese students in A Coruña. Every guide has a writer and a reviewer, and someone comes back to update it.</p><p>It runs on WordPress on cheap shared hosting, with the default Twenty Twenty-One theme and a language plugin.</p>' }[lang]}</div>`; }
+  m.querySelectorAll('[data-p]').forEach(a => a.onclick = () => { if (a.dataset.p === 'tie') { page = 'post'; draw(); scrollTo(0, 0); } else toast('演示只做了 TIE 这一篇全文'); });
+  const sf = $('#sf'); if (sf) sf.onsubmit = e => { e.preventDefault(); q = $('#sq').value.trim(); page = q ? 'search' : 'home'; draw(); };
+  m.querySelectorAll('.cmp').forEach(a => a.onclick = () => { toast('修订对比：左旧右新，改动处标黄'); document.querySelectorAll('.ec li').forEach((li, i) => li.classList.toggle('hl', i === 5 || i === 7)); });
+}
+document.body.onclick = e => { const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); page = g.dataset.go; q = ''; draw(); scrollTo(0, 0); } const l = e.target.closest('[data-l]'); if (l) { lang = l.dataset.l; draw(); } };
+$('#edit').onclick = () => toast('演示环境：不能进后台');
+draw();
+})();
+</script>
+</body></html>

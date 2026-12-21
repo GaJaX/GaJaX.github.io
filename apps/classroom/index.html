@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><meta name="robots" content="noindex">
+<title>课堂字幕 — Aula</title>
+<script src="../kit.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:13px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:#1b1b1b;background:#f0f0f0;display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit;color:inherit;cursor:pointer}
+.vbar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-bottom:1px solid #d9d9d9;font-size:12px}
+.vbar .sp{flex:1}.vs{display:inline-flex;border:1px solid #c8c8c8;border-radius:4px;overflow:hidden}.vs button{border:0;background:#fff;padding:3px 12px}.vs button+button{border-left:1px solid #c8c8c8}.vs button.on{background:#0067c0;color:#fff}
+.app{flex:1;min-height:0;display:flex}
+/* v1：Python 脚本跑在 cmd 里，识别和译文直接打在控制台 */
+.v1{flex:1;display:flex;flex-direction:column;font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#e9e9e9;min-height:0}
+.v1 .tool{display:flex;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid #d0d0d0;background:#f3f3f3;font-size:12px}
+.v1 .tool button{border:1px solid #c4c4c4;background:#fdfdfd;border-radius:3px;padding:2px 12px;font-size:12px}.v1 .tool button:hover{background:#e5f1fb;border-color:#0078d4}
+.v1 .tool label{margin-left:8px;color:#444}.v1 .tool code{font:12px Consolas,monospace;background:#fff;border:1px solid #d0d0d0;border-radius:3px;padding:1px 6px;color:#333}
+.cmdwin{flex:1;min-height:0;margin:10px 14px;display:flex;flex-direction:column;border:1px solid #5a5a5a;box-shadow:0 6px 24px #0003;background:#0c0c0c}
+.cmdbar{height:30px;flex:none;display:flex;align-items:center;gap:8px;padding-left:10px;background:#fff;color:#000;font-size:12px}
+.cmdbar i{width:16px;height:14px;background:#0c0c0c;border:1px solid #888;color:#ccc;font:bold 7px/12px Consolas,monospace;font-style:normal;text-align:center}
+.cmdbar .wb{margin-left:auto;display:flex;height:100%}.cmdbar .wb span{width:46px;display:grid;place-items:center;font-size:13px;color:#333}.cmdbar .wb span:last-child:hover{background:#e81123;color:#fff}
+.v1 .con{flex:1;min-height:0;overflow:auto;padding:4px 8px 10px;color:#cccccc;font:15px/1.5 Consolas,"NSimSun","新宋体","SimSun",monospace;white-space:pre-wrap;word-break:break-all;scrollbar-color:#5a5a5a #171717}
+.con .d{color:#767676}.con .w{color:#f2f2f2}.con .y{color:#f9f1a5}.con .g{color:#16c60c}.con .r{color:#e74856}.con .c{color:#61d6d6}
+.con .cur{display:inline-block;width:.55em;height:.14em;background:#cccccc;vertical-align:-.1em;animation:blk 1.06s steps(1) infinite}@keyframes blk{50%{opacity:0}}
+.v1 .stat{display:flex;gap:16px;padding:3px 10px;border-top:1px solid #d0d0d0;font-size:12px;background:#f3f3f3;color:#444}.v1 .stat .off{color:#c42b1c;font-weight:700}
+/* v2：AutoGPT / Cursor 辅助重写后：本地识别、深色字幕、左侧历史 */
+.v2{flex:1;display:grid;grid-template-columns:270px 1fr;background:#202020;color:#eee;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.v2 .his{border-right:1px solid #333;overflow:auto;padding:10px}.v2 .his h4{margin:2px 4px 8px;font-size:12px;color:#aaa;font-weight:600}
+.hi{padding:7px 8px;border-radius:6px;cursor:pointer;font-size:12px;margin-bottom:2px}.hi:hover{background:#2c2c2c}.hi small{color:#888;font:11px Consolas,monospace}.hi .t{color:#9ecbff}
+.v2 .main,.v3 .main{display:flex;flex-direction:column;min-width:0}
+.top2{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #333;font-size:12px;color:#bbb}.top2 .b{border:1px solid #444;background:#2b2b2b;color:#eee;border-radius:6px;padding:4px 14px}.top2 .b.go{background:#0067c0;border-color:#0067c0;color:#fff}.top2 .sp{flex:1}
+.chip{border-radius:10px;padding:1px 8px;background:#2f2f2f;color:#ccc;font-size:11px}.chip.g{background:#1e3a26;color:#7ee2a0}.chip.r{background:#4a1f1f;color:#ff9b9b}
+.stage{flex:1;overflow:auto;padding:20px 28px;display:flex;flex-direction:column;justify-content:flex-end}
+.ln{margin-bottom:16px}.ln .es{font-size:22px;line-height:1.4}.ln .zh{font-size:20px;color:#ffd666;margin-top:4px}.ln .part{color:#8a8a8a}.ln .lat{font:11px Consolas,monospace;color:#777;margin-top:2px}
+/* v3：GPT 翻译与理解 + 术语表 + 费用 */
+.v3{flex:1;display:grid;grid-template-columns:250px 1fr 300px;background:#f7f7f8;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.v3 .his{border-right:1px solid #e3e3e6;overflow:auto;padding:10px;background:#fff}.v3 .his h4{margin:2px 4px 8px;font-size:12px;color:#777}
+.v3 .hi:hover{background:#f1f1f4}.v3 .hi .t{color:#5b4bd6}
+.v3 .top2{color:#555;border-color:#e3e3e6;background:#fff}.v3 .top2 .b{background:#fff;border-color:#d4d4d8;color:#222}.v3 .top2 .b.go{background:#5b4bd6;border-color:#5b4bd6;color:#fff}.v3 .chip{background:#efeff3;color:#555}.v3 .chip.g{background:#e6f6ec;color:#1a7f3c}
+.v3 .stage{background:#111;color:#fff;margin:12px;border-radius:12px}.v3 .ln .zh{color:#c9c2ff}.v3 .ln .dl{font-size:14px;color:#8a8a8a;margin-top:2px}
+.term{border-bottom:1.5px dotted #ffd666;color:#ffe9a8;cursor:help;position:relative}.term:hover::after{content:attr(data-d);position:absolute;left:0;top:100%;margin-top:6px;width:260px;background:#fff;color:#222;font-size:12.5px;line-height:1.45;padding:8px 10px;border-radius:8px;box-shadow:0 8px 24px #0006;z-index:5;white-space:normal}
+.v3 .side{border-left:1px solid #e3e3e6;background:#fff;overflow:auto;padding:12px 14px}.v3 .side h4{margin:4px 0 8px;font-size:13px}
+.pt{font-size:12.5px;padding:7px 9px;border-radius:8px;background:#f6f5ff;margin-bottom:6px;animation:fi .4s ease both}
+.gl{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid #f0f0f2}.gl b{font-weight:600}.gl span{color:#777}
+.cost{margin-top:12px;border:1px solid #ececf0;border-radius:10px;padding:10px 12px;font-size:12px}.cost div{display:flex;justify-content:space-between;padding:3px 0}.cost b{font-variant-numeric:tabular-nums}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}}
+.note{font-size:11.5px;color:#777;padding:6px 14px}
+</style></head>
+<body>
+<div class="vbar"><b id="vt"></b><span class="sp"></span><span>版本</span><div class="vs" id="vs"><button data-v="1">v1</button><button data-v="2">v2</button><button data-v="3" class="on">v3</button></div></div>
+<div class="app" id="app"></div>
+<script>
+(() => {
+const { esc, toast } = KIT, $ = s => document.querySelector(s);
+// 示例讲课稿是自己写的：v1 / v2 用本科「信息与文献管理」的内容，v3 用硕士「对外贸易」的内容。
+const DOC = [
+  ['Bueno, hoy seguimos con el ciclo de vida del documento.', '好，今天我们继续讲文件的生命周期。'],
+  ['Primero está el archivo de gestión, que es el de cada oficina.', '首先是管理档案，就是每个办公室的档案。'],
+  ['Luego los documentos pasan al archivo central según el calendario de conservación.', '然后文件根据保存日历转到中央档案。'],
+  ['Para eso necesitamos un cuadro de clasificación y metadatos mínimos.', '为此我们需要一个分类表和最少的元数据。'],
+  ['La norma ISO 15489 nos da los principios, pero no el procedimiento.', 'ISO 15489 标准给我们原则，但不是程序。'],
+  ['Para el viernes, traed una propuesta de cuadro para vuestra facultad.', '周五之前，带一份你们学院的分类表方案来。']
+];
+const TRADE = [
+  ['Vale, empezamos con los Incoterms 2020, que entran en el examen.', '好，我们从 2020 版国际贸易术语讲起，考试会考。', '好的，我们开始讲 Incoterms 2020，它们在考试里。'],
+  ['Con FOB, el riesgo pasa al comprador cuando la mercancía está a bordo.', '在 FOB 条款下，货物装上船时风险就转移给买方。', '用 FOB，当货物在船上时风险传给买方。'],
+  ['En CIF, el vendedor paga el flete y un seguro mínimo, pero el riesgo se transmite en el mismo punto.', '在 CIF 下，卖方付运费和最低限度的保险，但风险转移点和 FOB 一样。', '在 CIF，卖方支付运费和最低保险，但风险在同一点传递。'],
+  ['Muchas empresas españolas prefieren DAP para no ocuparse del despacho en destino.', '很多西班牙企业更喜欢 DAP，这样不用管目的港的清关。', '许多西班牙公司更喜欢 DAP，以便不处理目的地的清关。'],
+  ['Y si pagáis con carta de crédito, los documentos tienen que coincidir exactamente.', '如果用信用证付款，单据必须严格相符。', '如果你们用信用证付款，文件必须完全一致。'],
+  ['Para el jueves, un caso: exportación de aceite de oliva a México.', '周四之前做一个案例：向墨西哥出口橄榄油。', '对于周四，一个案例：橄榄油出口到墨西哥。']
+];
+const GLOSS = { 'Incoterms 2020': '国际贸易术语解释通则 2020 版，规定买卖双方的费用和风险划分。', 'FOB': 'Free On Board，船上交货：货物装上船，风险转给买方。', 'CIF': 'Cost, Insurance and Freight，成本加保险费加运费：卖方付到目的港的运费和最低保险。', 'DAP': 'Delivered At Place，目的地交货：卖方送到指定地点，不负责进口清关。', 'despacho': '清关（despacho aduanero）。', 'carta de crédito': '信用证（L/C）：银行按单据相符付款。' };
+const V = {
+  1: { t: '课堂字幕 v1 · Python 脚本 + cmd · 微软语音识别 + DeepL', lines: DOC, lat: 1800 },
+  2: { t: '课堂字幕 v2 · 本地 faster-whisper small · DeepL', lines: DOC, lat: 1100 },
+  3: { t: '课堂字幕 v3 · faster-whisper + GPT-4o mini 翻译与理解 · 术语表', lines: TRADE, lat: 1400 }
+};
+const CWD = 'C:\\Users\\Jax\\Desktop\\课堂字幕', CMD = 'python main.py --asr azure --lang es-ES --mt deepl --to ZH';
+const con = {
+  t0: 0, base: new Date(2022, 2, 14, 10, 2, 7).getTime(),
+  ts(ms) { const d = new Date(this.base + (performance.now() - this.t0)); const p = n => String(n).padStart(2, '0'); return `[${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}${ms ? '.' + String(d.getMilliseconds()).padStart(3, '0') : ''}]`; },
+  el() { return $('#cap'); },
+  cur() { this.el().querySelector('.cur')?.remove(); },
+  put(html) { const c = this.el(); if (!c) return null; this.cur(); const d = document.createElement('div'); d.innerHTML = (html || '&nbsp;') + '<span class="cur"></span>'; c.append(d); c.scrollTop = 1e6; return d; },
+  log(cls, msg) { return this.put(`<span class="d">${this.ts(1)}</span> <span class="${cls}">${msg}</span>`); },
+  prompt(cmd) { return this.put(`${esc(CWD)}&gt;${cmd ? esc(cmd) : ''}`); },
+  reset() { this.t0 = performance.now(); const c = this.el(); c.innerHTML = ''; this.put('Microsoft Windows [版本 10.0.19044.1586]'); this.put('(c) Microsoft Corporation。保留所有权利。'); this.put(''); this.prompt(); }
+};
+let v = 3, timer = [], playing = false, idx = 0, offline = false, used = 37, cost = { asr: 0, mt: 0, dl: 0 };
+const clear = () => { timer.forEach(clearTimeout); timer = []; playing = false; };
+const T = (f, ms) => timer.push(setTimeout(f, ms));
+const speak = s => { try { const u = new SpeechSynthesisUtterance(s); u.lang = 'es-ES'; speechSynthesis.cancel(); speechSynthesis.speak(u); toast('回听：浏览器西语朗读'); } catch (e) { toast('这台设备不支持朗读'); } };
+const gloss = s => { let h = esc(s); Object.keys(GLOSS).forEach(k => { h = h.replace(new RegExp(k.replace(/ /g, ' '), 'g'), `<span class="term" data-d="${esc(GLOSS[k])}">${k}</span>`); }); return h; };
+function render() {
+  clear(); idx = 0; cost = { asr: 0, mt: 0, dl: 0 };
+  document.querySelectorAll('#vs button').forEach(b => b.classList.toggle('on', +b.dataset.v === v));
+  $('#vt').textContent = V[v].t;
+  const app = $('#app');
+  if (v === 1) { app.innerHTML = `<div class="v1"><div class="tool"><button id="go">▶ 运行</button><button id="stop">Ctrl+C</button><label>识别 <code>Microsoft Speech · es-ES</code></label><label>翻译 <code>DeepL · ZH</code></label><label><input type="checkbox" id="net"> 模拟断网</label></div>
+    <div class="cmdwin"><div class="cmdbar"><i>C:\\</i><span id="cmdt">命令提示符</span><span class="wb"><span>─</span><span>☐</span><span>✕</span></span></div><div class="con" id="cap"></div></div>
+    <div class="stat"><span id="st">就绪</span><span>本月已用 <b id="used">37</b> 分钟 · 免费额度 5 小时，超出按时长计费</span><span>延迟 ≈ 1.8 s</span><span id="ns">网络：在线</span></div></div>`;
+    con.reset(); }
+  else if (v === 2) app.innerHTML = `<div class="v2"><div class="his"><h4>历史 · 点一句回听</h4><div id="his"></div></div><div class="main"><div class="top2"><button class="b go" id="go">▶ 开始</button><button class="b" id="stop">■ 停止</button><span class="chip g">本地识别 · faster-whisper small · int8 · CPU</span><span class="chip">翻译 · DeepL</span><span class="sp"></span><label><input type="checkbox" id="net"> 模拟断网</label><span class="chip" id="ns">在线</span></div><div class="stage" id="cap"></div></div></div>`;
+  else app.innerHTML = `<div class="v3"><div class="his"><h4>历史 · 点一句回听</h4><div id="his"></div></div><div class="main"><div class="top2"><button class="b go" id="go">▶ 开始</button><button class="b" id="stop">■ 停止</button><span class="chip g">识别 · 本地 faster-whisper</span><span class="chip">翻译 · GPT-4o mini + 术语表</span><span class="sp"></span><label><input type="checkbox" id="cmp"> 对比 DeepL 译文</label></div><div class="stage" id="cap"></div><div class="note">术语按自己的术语表翻；把鼠标放在黄色虚线的词上看释义。</div></div>
+    <div class="side"><h4>本节要点（GPT 实时整理）</h4><div id="pts"><p style="color:#999;font-size:12px">开始后，每讲完一段会在这里补一条要点。</p></div><h4 style="margin-top:14px">术语表 · 对外贸易</h4>${Object.keys(GLOSS).map(k => `<div class="gl"><b>${k}</b><span>${GLOSS[k].split('，')[0].split('：')[0]}</span></div>`).join('')}
+    <div class="cost"><b>本节课花费（示例稿）</b><div><span>识别 · 本地</span><b>¥0.00</b></div><div><span>GPT-4o mini · 翻译 + 要点</span><b id="c1">0 tokens · ¥0.000</b></div><div><span>DeepL Free（每月 50 万字符内）</span><b>¥0.00</b></div><div style="border-top:1px solid #ececf0;margin-top:4px;padding-top:6px"><span>按一节 90 分钟课估算</span><b>GPT ≈ ¥1.4 / 节</b></div><div style="color:#777"><span>每句都带上下文和术语表，译得更准；DeepL 免费额度内不花钱。</span></div></div></div></div>`;
+  $('#go').onclick = play; $('#stop').onclick = () => { const was = playing; clear(); if (v === 1 && was) { con.put('<span class="w">^C</span>'); con.log('d', 'KeyboardInterrupt · 已断开语音服务，字幕已保存'); con.put(''); con.prompt(); $('#cmdt').textContent = '命令提示符'; $('#st').textContent = '已停止'; } toast('已停止'); };
+  const net = $('#net'); if (net) net.onchange = () => { offline = net.checked; $('#ns').textContent = v === 1 ? (offline ? '网络：断开' : '网络：在线') : (offline ? '离线 · 识别照常' : '在线'); if (v === 1) $('#ns').className = offline ? 'off' : ''; if (v === 2) $('#ns').className = 'chip ' + (offline ? 'r' : ''); };
+  const his = $('#his'); if (his) his.onclick = e => { const h = e.target.closest('.hi'); if (h) speak(V[v].lines[+h.dataset.i][0]); };
+  const cmp = $('#cmp'); if (cmp) cmp.onchange = () => document.querySelectorAll('.dl').forEach(d => d.style.display = cmp.checked ? '' : 'none');
+}
+function play() {
+  if (playing) return; clear(); playing = true; idx = 0;
+  if (v === 1) return playCmd();
+  const cap = $('#cap'); cap.innerHTML = ''; const his = $('#his'); if (his) his.innerHTML = '';
+  if (v === 3) $('#pts').innerHTML = '';
+  let at = 200;
+  V[v].lines.forEach((L, i) => {
+    const words = L[0].split(' ');
+    T(() => {
+      if (v === 1 && offline) { $('#st').innerHTML = '<span class="off">识别中断：无法连接到语音服务（检查网络）</span>'; playing = false; clear(); return; }
+      const el = document.createElement('div'); el.className = v === 1 ? '' : 'ln'; el.innerHTML = `<div class="es part"></div>`; cap.append(el); if (v === 1) $('#st').textContent = '识别中…';
+      words.forEach((w, k) => T(() => { const es = el.querySelector('.es'); es.textContent = words.slice(0, k + 1).join(' '); cap.scrollTop = 1e6; }, k * 140));
+      T(() => {
+        const es = el.querySelector('.es'); es.classList.remove('part'); if (v === 3) es.innerHTML = gloss(L[0]);
+        T(() => {
+          if (v === 1) { el.innerHTML += `<div class="zh">${esc(L[1])}</div>`; used++; $('#used').textContent = used; }
+          else if (v === 2) el.innerHTML += offline ? `<div class="zh" style="color:#8a8a8a">（译文排队中，联网后补上）</div><div class="lat">识别 ${(0.9 + Math.random() * .6).toFixed(1)} s · 离线</div>` : `<div class="zh">${esc(L[1])}</div><div class="lat">延迟 ${(0.9 + Math.random() * .6).toFixed(1)} s</div>`;
+          else { el.innerHTML += `<div class="zh">${esc(L[1])}</div><div class="dl" style="display:${$('#cmp').checked ? '' : 'none'}">DeepL：${esc(L[2])}</div>`; cost.tk = (cost.tk || 0) + 820 + Math.floor(Math.random() * 140) + (i % 2 ? 260 : 0); $('#c1').textContent = cost.tk.toLocaleString('en') + ' tokens · ¥' + (cost.tk * 1.57e-6).toFixed(3); if (i % 2 === 1) $('#pts').innerHTML += `<div class="pt">${['FOB 与 CIF 的风险转移点相同，都在装船时；区别在于谁付运费和保险。', 'DAP 由卖方送到目的地，但进口清关仍是买方的事。', '作业：橄榄油出口墨西哥的案例，周四交。'][(i - 1) / 2]}</div>`; }
+          if (his) his.innerHTML += `<div class="hi" data-i="${i}"><small>${String(Math.floor(i * 9 / 60)).padStart(2, '0')}:${String(i * 9 % 60).padStart(2, '0')}</small> ${esc(L[0])}<div class="t">${esc(L[1])}</div></div>`;
+          cap.scrollTop = 1e6;
+        }, V[v].lat);
+      }, words.length * 140 + 200);
+    }, at);
+    at += words.length * 140 + 200 + V[v].lat + 900;
+  });
+  T(() => { playing = false; if (v === 1) $('#st').textContent = '就绪'; toast('示例讲课稿放完了'); }, at);
+}
+function playCmd() {
+  con.reset(); $('#cmdt').textContent = '命令提示符'; $('#cap').lastElementChild.remove();
+  con.prompt(CMD); $('#cmdt').textContent = 'C:\\WINDOWS\\system32\\cmd.exe - python  main.py';
+  const boot = [['', '读取配置 ' + CWD + '\\config.ini'], ['', '麦克风：Realtek High Definition Audio · 16 kHz 单声道'], ['g', 'Microsoft Speech 已连接 · 区域 westeurope · 识别语言 es-ES'], ['g', 'DeepL API Free 已连接 · 目标语言 ZH'], ['c', '本月已用 ' + used + ' 分钟（免费 5 小时）· 字幕同时写入 output\\gestion-documental.txt'], ['w', '开始监听，按 Ctrl+C 结束']];
+  let at = 300;
+  boot.forEach(([c, m]) => { T(() => con.log(c, esc(m)), at); at += 260; });
+  at += 500;
+  V[1].lines.forEach((L, i) => {
+    const words = L[0].split(' ');
+    T(() => {
+      if (offline) { con.log('r', '识别取消：CancellationReason.Error'); con.put('<span class="r">ErrorDetails: Connection failed (no connection to the remote host). Internal error: 1. Error details: Failed with error: WS_OPEN_ERROR_UNDERLYING_IO_OPEN_FAILED</span>'); con.log('d', '已保存 output\\gestion-documental.txt（' + i + ' 句）'); con.put(''); con.prompt(); $('#cmdt').textContent = '命令提示符'; $('#st').innerHTML = '<span class="off">识别中断：无法连接到语音服务（检查网络）</span>'; playing = false; clear(); return; }
+      $('#st').textContent = '识别中…';
+      const row = con.log('d', ''); const span = row.children[1];
+      words.forEach((w, k) => T(() => { span.textContent = '识别中 ▸ ' + words.slice(0, k + 1).join(' '); $('#cap').scrollTop = 1e6; }, k * 140));
+      T(() => {
+        row.innerHTML = `<span class="d">${con.ts(1)}</span> <span class="c">ES</span> <span class="w">${esc(L[0])}</span>`;
+        T(() => { con.log('y', 'ZH ' + esc(L[1])); used++; $('#used').textContent = used; }, V[1].lat);
+      }, words.length * 140 + 200);
+    }, at);
+    at += words.length * 140 + 200 + V[1].lat + 900;
+  });
+  T(() => { con.log('d', '讲课稿放完了 · 已保存 output\\gestion-documental.txt（' + V[1].lines.length + ' 句）'); con.put(''); con.prompt(); $('#cmdt').textContent = '命令提示符'; $('#st').textContent = '就绪'; playing = false; toast('示例讲课稿放完了'); }, at);
+}
+$('#vs').onclick = e => { const b = e.target.closest('button'); if (b) { v = +b.dataset.v; render(); } };
+render();
+if (!KIT.thumb) setTimeout(play, 700); else play();
+})();
+</script>
+</body></html>

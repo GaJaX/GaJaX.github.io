@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><meta name="robots" content="noindex">
+<title>第3批新春包 登记汇总 - 在线表格</title>
+<script src="../kit.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:12px/1.4 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#1f2329;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+.t1{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #e5e6eb}.t1 .ic{width:26px;height:26px;border-radius:5px;background:#1aad19;color:#fff;display:grid;place-items:center;font-weight:700}.t1 b{font-size:15px}.t1 small{color:#8f959e}.t1 .sp{flex:1}
+.av span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;color:#fff;font-weight:700;margin-left:-5px;border:2px solid #fff}
+.sh{height:28px;padding:0 12px;border-radius:4px;background:#1aad19;color:#fff;border:0;font-weight:600}
+.t2{height:36px;display:flex;align-items:center;gap:2px;padding:0 10px;border-bottom:1px solid #e5e6eb;color:#4e5969}.t2 span{padding:3px 7px;border-radius:3px;cursor:default}.t2 span:hover{background:#f2f3f5}.t2 i{width:1px;height:16px;background:#e5e6eb;margin:0 4px}
+.fx{height:30px;display:flex;align-items:center;border-bottom:1px solid #e5e6eb}.fx .nm{width:70px;text-align:center;border-right:1px solid #e5e6eb;color:#4e5969}.fx .f{padding:0 10px;font-family:Consolas,monospace;color:#1f2329}.fx .f em{color:#8f959e;font-style:normal;margin-right:8px}
+.wrap{flex:1;min-height:0;display:flex}
+.grid{flex:1;overflow:auto;position:relative}
+table{border-collapse:collapse;table-layout:fixed}
+th,td{border:1px solid #e5e6eb;height:26px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+thead th{position:sticky;top:0;background:#f5f6f7;color:#646a73;font-weight:400;z-index:2;text-align:center}
+td.rn,th.rn{background:#f5f6f7;color:#646a73;text-align:center;position:sticky;left:0;z-index:1;width:40px}
+tr.h td:not(.rn){background:#fafafa;font-weight:700}
+td.sel{outline:2px solid #1aad19;outline-offset:-2px}
+tr.dup td:not(.rn){background:#fff1e0}tr.new td:not(.rn){background:#e9f7e9;transition:background 2s}
+td select{border:0;background:none;width:100%;font-size:12px;cursor:pointer}
+.s0{color:#646a73}.s1{color:#1d6fd8}.s2{color:#1a8f19}.s3{color:#d83931}
+tr.sum td:not(.rn){background:#f3f9ff}
+.tabs{height:32px;display:flex;align-items:flex-end;gap:2px;padding:0 10px;border-top:1px solid #e5e6eb;background:#f5f6f7}.tabs span{padding:5px 14px;background:#ebedf0;border-radius:4px 4px 0 0;color:#646a73;cursor:pointer}.tabs span.on{background:#fff;color:#1aad19;font-weight:600;border:1px solid #e5e6eb;border-bottom:0}
+.form{width:330px;flex:none;border-left:1px solid #e5e6eb;background:#f2f3f5;overflow:auto;padding:14px}
+.fc{background:#fff;border-radius:8px;padding:16px 18px}.fc h3{margin:0 0 4px;font-size:16px}.fc p{margin:0 0 10px;color:#8f959e}
+.fc label{display:block;margin:12px 0 5px;font-weight:600}.fc label i{color:#d83931;font-style:normal}.fc input,.fc select{width:100%;height:32px;border:1px solid #dcdfe6;border-radius:4px;padding:0 8px}
+.fc .rd{display:flex;gap:14px}.fc .rd label{font-weight:400;margin:0;display:flex;gap:4px;align-items:center}
+.fc button{margin-top:16px;width:100%;height:36px;border:0;border-radius:4px;background:#1aad19;color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.lg{margin-top:12px;font-size:11.5px;color:#8f959e;line-height:1.6}.lg b{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:4px;border-radius:2px}
+</style></head>
+<body>
+<div class="t1"><span class="ic">表</span><div><b>第3批新春包 登记汇总</b><br><small>学联物资组 · 最近修改 2022-01-23 22:41</small></div><span class="sp"></span><span class="av"><span style="background:#e8730c">J</span><span style="background:#3370ff">物</span><span style="background:#7a5af8">校</span><span style="background:#12b76a">+5</span></span><button class="sh" onclick="KIT.toast('演示：不能分享')">分享</button></div>
+<div class="t2"><span>↶</span><span>↷</span><i></i><span>宋体 ▾</span><span>11 ▾</span><span><b>B</b></span><span><i style="width:auto;height:auto;background:none;margin:0;font-style:italic">I</i></span><span>A ▾</span><span>▦ ▾</span><i></i><span>合并</span><span>≡ ▾</span><i></i><span id="ffilter">⏷ 筛选</span><span>条件格式</span><span>数据验证</span><i></i><span>Σ 公式</span></div>
+<div class="fx"><span class="nm" id="cn">A1</span><span class="f" id="cf"><em>fx</em></span></div>
+<div class="wrap"><div class="grid" id="grid"></div>
+<aside class="form"><div class="fc"><h3>第3批新春包 · 登记问卷</h3><p>每人限领一份。登记后会和这张表自动同步。</p>
+<label>姓名 <i>*</i></label><input id="fn" placeholder="会在表里打码显示">
+<label>学校 <i>*</i></label><select id="fs"><option>UDC</option><option>USC</option><option>UVigo</option></select>
+<label>校区 <i>*</i></label><select id="fp"><option>Elviña</option><option>Zapateira</option><option>Riazor</option><option>Oza</option><option>Ferrol</option></select>
+<label>领取方式 <i>*</i></label><div class="rd"><label><input type="radio" name="w" value="自取" checked style="width:auto;height:auto">集中自取</label><label><input type="radio" name="w" value="邮寄" style="width:auto;height:auto">邮寄</label></div>
+<button id="sub">提交</button>
+<div class="lg"><b style="background:#fff1e0"></b>姓名 + 校区重复（疑似重复登记）<br><b style="background:#e9f7e9"></b>刚从问卷同步进来的新登记<br>手机号和地址不在表里显示，只有物资组能看。</div></div></aside></div>
+<div class="tabs" id="tabs"><span>第1批 健康包</span><span>第2批 健康包</span><span class="on">第3批 新春包</span><span>汇总</span></div>
+<script>
+(() => {
+const { rng, toast } = KIT, $ = s => document.querySelector(s);
+const R = rng(2022);
+const SUR = '王李张刘陈杨黄赵周吴徐孙马朱胡郭何林高罗'.split('');
+const CAMP = ['Elviña', 'Zapateira', 'Riazor', 'Oza', 'Ferrol'];
+const ST = ['待发放', '已发放', '已签收', '联系不上'];
+let rows = Array.from({ length: 42 }, (_, i) => ({ id: i, n: SUR[Math.floor(R() * SUR.length)] + '*' + (R() < .3 ? '*' : ''), sc: R() < .8 ? 'UDC' : (R() < .5 ? 'USC' : 'UVigo'), c: CAMP[Math.floor(R() * (R() < .85 ? 3 : 5))], w: R() < .78 ? '自取' : '邮寄', t: `01-${String(10 + Math.floor(i / 4)).padStart(2, '0')} ${String(9 + Math.floor(R() * 13)).padStart(2, '0')}:${String(Math.floor(R() * 60)).padStart(2, '0')}`, s: R() < .55 ? 2 : R() < .6 ? 1 : R() < .8 ? 0 : 3, nw: 0 }));
+// 判重用的是问卷里的完整姓名（这里用 id 代替），表里只显示打码后的姓
+rows[17].id = rows[5].id; rows[17].n = rows[5].n; rows[17].c = rows[5].c; rows[31].id = rows[22].id; rows[31].n = rows[22].n; rows[31].c = rows[22].c;
+let filt = -1, tab = 2;
+const COLS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
+const W = [44, 70, 64, 84, 110, 74, 96, 92, 170];
+function draw() {
+  const key = r => r.id + '|' + r.c, cnt = {}; rows.forEach(r => cnt[key(r)] = (cnt[key(r)] || 0) + 1);
+  const L = rows.map((r, i) => ({ ...r, i })).filter(r => filt < 0 || r.s === filt);
+  const sum = CAMP.map(c => [c, ...ST.map((_, s) => rows.filter(r => r.c === c && r.s === s).length)]);
+  let h = `<table><colgroup><col style="width:40px">${W.map(w => `<col style="width:${w}px">`).join('')}</colgroup><thead><tr><th class="rn"></th>${COLS.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>`;
+  h += `<tr class="h"><td class="rn">1</td>${['序号', '姓名', '学校', '校区', '联系方式', '领取方式', '登记时间', '状态', '备注'].map((x, j) => `<td data-c="${COLS[j]}1">${x}</td>`).join('')}</tr>`;
+  L.forEach((r, k) => { const rn = r.i + 2, dup = cnt[key(r)] > 1; h += `<tr class="${dup ? 'dup' : ''} ${r.nw ? 'new' : ''}"><td class="rn">${rn}</td><td data-c="A${rn}">${r.i + 1}</td><td data-c="B${rn}">${r.n}</td><td data-c="C${rn}">${r.sc}</td><td data-c="D${rn}">${r.c}</td><td data-c="E${rn}">+34 6** *** ${String(100 + (r.i * 37) % 900)}</td><td data-c="F${rn}">${r.w}</td><td data-c="G${rn}">2022-${r.t}</td><td data-c="H${rn}"><select data-i="${r.i}" class="s${r.s}">${ST.map((s, j) => `<option value="${j}" ${j === r.s ? 'selected' : ''}>${s}</option>`).join('')}</select></td><td data-c="I${rn}">${dup ? '疑似重复，已私信确认' : r.s === 3 ? '电话没接，群里@了' : ''}</td></tr>`; });
+  const base = rows.length + 3;
+  h += `<tr><td class="rn">${base}</td><td colspan="9" style="border-left:0"></td></tr><tr class="h"><td class="rn">${base + 1}</td><td></td><td>校区汇总</td>${ST.map(s => `<td>${s}</td>`).join('')}<td>合计</td><td></td><td></td></tr>`;
+  sum.forEach(([c, ...v], k) => { const rn = base + 2 + k; h += `<tr class="sum"><td class="rn">${rn}</td><td></td><td>${c}</td>${v.map((x, j) => `<td data-c="${COLS[j + 2]}${rn}" data-f="=COUNTIFS($D$2:$D$${rows.length + 1},&quot;${c}&quot;,$H$2:$H$${rows.length + 1},&quot;${ST[j]}&quot;)">${x}</td>`).join('')}<td data-c="G${rn}" data-f="=SUM(C${rn}:F${rn})"><b>${v.reduce((a, b) => a + b, 0)}</b></td><td></td><td></td></tr>`; });
+  const tot = ST.map((_, s) => rows.filter(r => r.s === s).length), rn = base + 7;
+  h += `<tr class="h"><td class="rn">${rn}</td><td></td><td>合计</td>${tot.map((x, j) => `<td data-c="${COLS[j + 2]}${rn}" data-f="=SUM(${COLS[j + 2]}${base + 2}:${COLS[j + 2]}${base + 6})">${x}</td>`).join('')}<td>${rows.length}</td><td></td><td></td></tr></tbody></table>`;
+  $('#grid').innerHTML = h;
+}
+$('#grid').onclick = e => { const td = e.target.closest('td[data-c]'); if (!td) return; document.querySelectorAll('td.sel').forEach(x => x.classList.remove('sel')); td.classList.add('sel'); $('#cn').textContent = td.dataset.c; $('#cf').innerHTML = '<em>fx</em>' + (td.dataset.f || td.textContent); };
+$('#grid').onchange = e => { const s = e.target.closest('select'); if (!s) return; rows[+s.dataset.i].s = +s.value; draw(); toast(`第 ${+s.dataset.i + 2} 行改为「${ST[+s.value]}」，汇总已更新`); };
+$('#ffilter').onclick = () => { filt = filt === 3 ? -1 : filt + 1; draw(); toast(filt < 0 ? '已清除筛选' : `筛选：状态 = ${ST[filt]}`); };
+$('#sub').onclick = () => { const n = $('#fn').value.trim(); if (!n) return toast('姓名必填'); rows.forEach(r => r.nw = 0); rows.push({ id: 'new' + rows.length, n: n[0] + '*', sc: $('#fs').value, c: $('#fp').value, w: document.querySelector('input[name=w]:checked').value, t: '01-23 22:4' + (rows.length % 10), s: 0, nw: 1 }); $('#fn').value = ''; filt = -1; draw(); $('#grid').scrollTop = 1e6; toast('问卷已同步到表格第 ' + (rows.length + 1) + ' 行'); };
+$('#tabs').onclick = e => { const s = e.target.closest('span'); if (!s) return; const i = [...$('#tabs').children].indexOf(s); if (i !== 2) return toast(i === 3 ? '汇总页：三批合计 400+ 份（演示只做了第 3 批）' : '演示只做了第 3 批'); };
+draw();
+})();
+</script>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实时课堂 AI 助理 · Jax</title><meta name="description" content="在西班牙上课，低头查一个词，抬头就漏了一句。做了个悬浮字幕：西语原文和中文译文一起滚，专业词按术语表翻，漏了能回听。">
+<meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
+<meta property="og:title" content="实时课堂 AI 助理 · Jax"><meta property="og:description" content="在西班牙上课，低头查一个词，抬头就漏了一句。做了个悬浮字幕：西语原文和中文译文一起滚，专业词按术语表翻，漏了能回听。"><meta property="og:type" content="website">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="../en/work/classroom.html">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=4">
+<script src="../assets/site.js?v=4" defer></script></head>
+<body class="case"><a class="skip" href="#main">跳到正文</a>
+<header class="bar"><a class="mark" href="../index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
+<nav class="nav" aria-label="主导航"><a href="../index.html#work">作品</a><a href="../contact.html">联系我</a><a href="../notes.html" data-locked>笔记</a><a class="lang" href="../en/work/classroom.html" lang="en" hreflang="en">EN</a></nav></header>
+<main id="main" class="case-main">
+<header class="case-head wrap" id="top">
+ <a class="back" href="../index.html#work">← 全部作品</a>
+ <p class="case-num"><span>05</span> / 09</p>
+ <h1>实时课堂 AI 助理</h1>
+ <p class="case-line">在西班牙上课，低头查一个词，抬头就漏了一句。做了个悬浮字幕：西语原文和中文译文一起滚，专业词按术语表翻，漏了能回听。</p>
+ <dl class="case-meta"><div><dt>时间</dt><dd>2022.02 — 2026.03</dd></div><div><dt>角色</dt><dd>独立开发</dd></div><div><dt>在哪</dt><dd>留学时自己做的</dd></div><div><dt>用到的</dt><dd>Python · Microsoft Speech · DeepL · faster-whisper · GPT-4o mini · Glossary</dd></div></dl>
+</header>
+<section class="stage stage-window" aria-label="界面复现 · 演示数据">
+ <div class="stage-bar wrap"><span class="chip"><i></i>界面复现 · 演示数据</span><span class="stage-hint">可以直接点。</span></div>
+ <div class="stage-in"><div class="frame frame-window"><div class="chrome win"><span class="win-title">课堂字幕 — Aula</span><a class="full" href="../apps/classroom/index.html" target="_blank" rel="noopener">全屏打开 ↗</a><span class="win-ctl" aria-hidden="true"><i>—</i><i>▢</i><i>✕</i></span></div><div class="viewport" data-vw="1280" data-vh="800"><iframe src="../apps/classroom/index.html" title="实时课堂 AI 助理" loading="lazy" tabindex="0"></iframe></div></div></div>
+</section>
+<div class="case-body wrap">
+ <aside class="try" data-reveal><h2>在复现里可以试试</h2><ol><li>右上角切换 v1 / v2 / v3 三个版本</li><li>点「开始」，看西语字幕和译文一句句出来</li><li>v3 里术语会高亮，悬停看释义；底部看本节课花了多少钱</li><li>在历史里点任意一句回听</li></ol></aside>
+ <article class="story">
+  <section data-reveal><h2>为什么做</h2><p>只看译文不行：翻错了还得回去听原句。所以要原文和译文同时在，专业术语按自己的术语表来。</p></section>
+  <section data-reveal><h2>我做了什么</h2><ul class="ticks"><li>面向本地语言还不够用的同学独立开发，课堂语音实时转成原文字幕和译文。</li><li>迭代了三年多，只靠同学之间口口相传，30 多位同学用过。</li><li>按实际课堂反馈拆开采集、转写、分段、翻译、展示几个环节，逐个解决延迟、断网和术语翻错。</li><li>最早是一个 Python 脚本，在 cmd 窗口里跑，识别和译文带时间戳一行行打出来，外面套一个 HTML 页面放大字幕；接微软语音识别和 DeepL；后来借助 AutoGPT、Cursor 重写，识别换成本地 faster-whisper；再往后翻译和理解交给 GPT，效果更好，但成本也更高。</li></ul></section>
+  
+  <section class="era" data-reveal><h2>为什么长这样</h2><ul class="era-tags"><li>v1 Python 脚本 · cmd 输出</li><li>微软语音识别 + DeepL</li><li>v2 AutoGPT / Cursor 辅助重写</li><li>v3 GPT 翻译与理解</li></ul><p>版本顺序是确定的，具体年月没留记录，这里不硬写。第一版是 Python 脚本，跑起来就是一个 cmd 窗口，识别结果和译文带着时间戳往下滚（外面套过一个 HTML 页面放大字幕）：语音识别接微软的接口，翻译接 DeepL，按用量计费，断网就停。AutoGPT 和 Cursor 都是 2023 年春天才出来的，第二版是借着它们重写的，识别换成本地 faster-whisper（2023 年 2 月开源），省钱，也不怕断网。再往后翻译和理解交给 GPT（主要用 2024 年 7 月发布的 GPT-4o mini），能结合上下文、按术语表翻，比 DeepL 好，但也更贵。复现右上角可以切这三个版本。</p></section>
+  <section class="about-demo" data-reveal><h2>关于这个复现</h2><p>这里没有接麦克风，播放的是我写的一段示例讲课稿；没有放真实课堂录音或同学信息。设备支持时，「回听」会用浏览器的西语朗读。</p></section>
+ </article>
+</div>
+<nav class="pager wrap" aria-label="更多项目">
+ <a class="pg prev" href="../work/iberia.html"><span>← 上一个</span><strong>伊比利亚高校调研库</strong></a>
+ <a class="pg next" href="../work/habitake.html"><span>下一个 →</span><strong>Habitake 租房信息平台</strong></a>
+</nav>
+</main><footer class="foot"><div class="foot-in"><span class="foot-name">Jax <i>/</i> 郭冀鑫</span><span class="foot-links"><a href="../night/credits.html">地图 © OpenStreetMap 贡献者 · 采样来源</a><a href="https://github.com/GaJaX" rel="me">GitHub</a><a href="#top" data-top>回到顶部 ↑</a></span></div></footer></body></html>

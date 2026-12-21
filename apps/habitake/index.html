@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=1280"><meta name="robots" content="noindex">
+<title>Habitake · Prototipo v3</title>
+<script src="../kit.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(../../assets/fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:12px/1.4 Inter,system-ui,sans-serif;background:#1e1e1e;color:#e6e6e6;display:grid;grid-template-rows:44px 1fr;grid-template-columns:232px 1fr 264px;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 12px;background:#2c2c2c;border-bottom:1px solid #383838}
+.top b{font-weight:600}.top .crumb{color:#a0a0a0}.top .sp{flex:1}.tb{height:28px;border:0;border-radius:6px;background:#383838;padding:0 10px;color:#e6e6e6}.tb:hover{background:#444}.tb.on{background:#0d99ff;color:#fff}
+.top .av span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:11px;font-weight:700;color:#fff;margin-left:-4px;border:2px solid #2c2c2c}
+.left,.right{background:#2c2c2c;overflow:auto}.left{border-right:1px solid #383838;padding:10px 8px}.right{border-left:1px solid #383838;padding:12px}
+.left h5,.right h5{margin:6px 6px 6px;font-size:11px;color:#a0a0a0;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.fl{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer}.fl:hover{background:#383838}.fl.on{background:#0d99ff33;color:#fff}.fl i{font-style:normal;width:18px;height:18px;border-radius:4px;background:#444;display:grid;place-items:center;font-size:10px}
+.pgs{margin:2px 0 10px 18px}.pg{padding:4px 8px;border-radius:4px;color:#b8b8b8;cursor:pointer}.pg:hover{background:#383838}.pg.on{color:#fff;background:#444}
+.stage{position:relative;overflow:hidden;background:#1e1e1e}
+.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);color:#8a8a8a;font-size:11px;background:#2c2c2ccc;padding:4px 10px;border-radius:999px}
+.dev{position:absolute;left:50%;top:calc(50% - 16px);width:375px;height:812px;border-radius:44px;background:#111;padding:10px;box-shadow:0 30px 80px #000a;transform:translate(-50%,-50%) scale(.8)}
+.fr{width:100%;height:100%;border-radius:34px;background:#fff;color:#1d1b19;overflow:hidden;position:relative;font:14px/1.4 Inter,system-ui,sans-serif}
+.scr{position:absolute;inset:0;overflow:auto;padding-bottom:20px;animation:sl .28s ease both}.scr::-webkit-scrollbar{display:none}
+@keyframes sl{from{opacity:0;transform:translateX(24px)}}
+.sb{height:40px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 24px 6px;font-weight:600;font-size:13px}
+[data-go]{cursor:pointer}
+.fr.flash [data-go]{outline:2px solid #0d99ff;outline-offset:-1px;background-color:#0d99ff1f!important;transition:none}
+.fr [data-go]{transition:outline-color .5s,background-color .5s;outline:2px solid transparent;outline-offset:-1px}
+.hd{display:flex;align-items:center;gap:10px;padding:6px 18px 10px}.hd .lg{font-weight:800;font-size:19px;letter-spacing:-.02em;color:#e4572e}.hd .sp{flex:1}.hd .me{width:30px;height:30px;border-radius:50%;background:#f1ece7;display:grid;place-items:center;font-size:12px;font-weight:700}
+.bk{font-size:22px;line-height:1;padding:2px 6px;border-radius:8px}
+.srch{margin:0 18px 10px;border:1px solid #e3ddd7;border-radius:12px;padding:10px 12px;display:flex;gap:8px;color:#6b645e;font-size:13px}
+.chips{display:flex;gap:6px;padding:0 18px 12px;overflow:auto}.chip{flex:none;border:1px solid #e3ddd7;border-radius:999px;padding:5px 10px;font-size:12px}.chip.on{background:#1d1b19;color:#fff;border-color:#1d1b19}
+.ai{margin:0 18px 12px;border-radius:12px;background:#fff4ef;padding:10px 12px;font-size:12px;color:#6b3a28}.ai b{color:#c2410c}
+.card{margin:0 18px 14px;border-radius:14px;overflow:hidden;border:1px solid #eee7e1}.ph{height:150px;position:relative}.ph .bd{position:absolute;left:10px;top:10px;background:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:600}
+.card .in{padding:10px 12px}.card b{font-size:15px}.card .mu{color:#6b645e;font-size:12px}.row{display:flex;justify-content:space-between;align-items:center}
+.st{color:#1d1b19;font-weight:600;font-size:13px}.src{font-size:11px;color:#8b847e;margin-top:4px}
+.sec{padding:12px 18px;border-top:8px solid #f6f2ee}.sec h4{margin:0 0 8px;font-size:15px}
+.ck{display:flex;gap:8px;font-size:13px;margin-bottom:6px}.ck i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;flex:none}.ck .y{background:#dcfce7;color:#166534}.ck .n{background:#fee2e2;color:#991b1b}.ck .q{background:#fef3c7;color:#92400e}
+.sum{background:#fff4ef;border-radius:12px;padding:10px 12px;font-size:13px}.sum ul{margin:6px 0 0;padding-left:18px}.sum small{color:#8b847e}
+.nb{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:12.5px}.nb div{background:#f6f2ee;border-radius:10px;padding:8px 10px}
+.rv{border:1px solid #eee7e1;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:13px}.rv .who{display:flex;gap:8px;align-items:center;font-size:12px;color:#6b645e;margin-bottom:4px}.rv .who b{color:#1d1b19}.vf{color:#166534;font-weight:600}
+.cta{position:sticky;bottom:0;padding:10px 18px 14px;background:linear-gradient(#fff0,#fff 30%)}.btn{width:100%;height:46px;border-radius:12px;border:0;background:#e4572e;color:#fff;font-weight:700;font-size:15px}.btn.sec2{background:#f6f2ee;color:#1d1b19}
+.steps{display:flex;gap:4px;padding:0 18px 12px}.steps i{flex:1;height:4px;border-radius:2px;background:#eee7e1}.steps i.on{background:#e4572e}
+.fld{padding:0 18px 14px}.fld label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.up{border:1.5px dashed #d8cfc7;border-radius:12px;padding:16px;text-align:center;color:#6b645e;font-size:13px}.up.ok{border-color:#16a34a;background:#f0fdf4;color:#166534}
+.rt{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}.stars span{font-size:20px;color:#e3ddd7;cursor:pointer}.stars span.on{color:#f59e0b}
+.fld textarea{width:100%;height:90px;border:1px solid #e3ddd7;border-radius:12px;padding:10px;font-size:13px;resize:none;outline:0}
+.yn{display:flex;gap:6px}.yn span{flex:1;text-align:center;border:1px solid #e3ddd7;border-radius:10px;padding:7px;font-size:13px;cursor:pointer}.yn span.on{background:#1d1b19;color:#fff}
+.tl{padding:0 26px}.tl div{position:relative;padding:0 0 18px 22px;font-size:13px}.tl div::before{content:"";position:absolute;left:0;top:3px;width:12px;height:12px;border-radius:50%;background:#e3ddd7}.tl div.d::before{background:#16a34a}.tl div.c::before{background:#e4572e;box-shadow:0 0 0 4px #e4572e33}.tl div::after{content:"";position:absolute;left:5px;top:17px;bottom:2px;width:2px;background:#eee7e1}.tl div:last-child::after{display:none}.tl small{display:block;color:#8b847e}
+.q{border:1px solid #eee7e1;border-radius:12px;padding:10px 12px;margin:0 18px 10px;font-size:13px}.q .fg{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;margin-right:4px}.fg.r{background:#fee2e2;color:#991b1b}.fg.a{background:#fef3c7;color:#92400e}.fg.g{background:#dcfce7;color:#166534}
+.q .act{display:flex;gap:6px;margin-top:8px}.q .act span{flex:1;text-align:center;border-radius:8px;padding:6px;font-size:12.5px;font-weight:600}.ok2{background:#dcfce7;color:#166534}.no2{background:#fee2e2;color:#991b1b}
+.cm{background:#383838;border-radius:8px;padding:8px 10px;margin-bottom:8px}.cm .h{display:flex;align-items:center;gap:6px;margin-bottom:3px}.cm .h span{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;color:#fff}.cm small{color:#8a8a8a;margin-left:auto}.cm p{margin:0;color:#d8d8d8}.cm .pg2{color:#0d99ff;font-size:11px}
+.kv{display:flex;justify-content:space-between;padding:5px 6px;color:#b8b8b8;border-bottom:1px solid #383838}.kv b{color:#e6e6e6;font-weight:500}
+</style></head>
+<body>
+<div class="top"><b>Habitake</b><span class="crumb">/ Prototipo v3 /</span><span id="fn">Flujo principal</span><span class="sp"></span><button class="tb" id="restart">↺ Reiniciar</button><button class="tb on" id="hot">Mostrar zonas al pulsar</button><span class="av"><span style="background:#e8730c">J</span><span style="background:#7a5af8">A</span><span style="background:#12b76a">B</span><span style="background:#f04438">C</span><span style="background:#2e90fa">D</span></span><button class="tb" style="background:#0d99ff;color:#fff">Compartir</button></div>
+<div class="left"><h5>Flujos</h5><div id="flows"></div></div>
+<div class="stage" id="stage"><div class="dev" id="dev"><div class="fr" id="fr"></div></div><div class="hint">Pulsa una zona vacía para ver qué se puede tocar · ← → para navegar</div></div>
+<div class="right"><h5>Comentarios</h5><div id="cms"></div><h5 style="margin-top:16px">Pantalla</h5><div id="info"></div></div>
+<script>
+(() => {
+const { esc, toast } = KIT, $ = s => document.querySelector(s);
+const FLOWS = [
+  { n: 'Flujo principal', s: ['buscar', 'detalle', 'resena', 'enviado'] },
+  { n: 'Verificación del inquilino', s: ['resena', 'enviado'] },
+  { n: 'Moderación', s: ['moder', 'agregado'] },
+  { n: 'Alta de propietario', s: ['alta', 'altaok'] }
+];
+const NAMES = { buscar: 'Buscar · Valladolid', detalle: 'Detalle del piso', resena: 'Escribir reseña', enviado: 'Reseña enviada', moder: 'Cola de moderación', agregado: 'Puntuación agregada', alta: 'Alta de piso', altaok: 'Piso publicado' };
+const CM = { buscar: [['J', '#e8730c', '¿Ponemos de cuántas reseñas sale el resumen IA? Si no, nadie se lo cree.', '12 abr'], ['B', '#12b76a', 'El filtro «+6 meses» debería ir activado por defecto.', '12 abr']], detalle: [['C', '#f04438', 'La fianza tiene que verse antes que las fotos. Es lo que más preguntaron en las entrevistas.', '15 abr'], ['J', '#e8730c', 'Ok, la subo encima de «Barrio».', '15 abr']], resena: [['A', '#7a5af8', 'Pedir el contrato asusta. Explicar que solo miramos fechas y dirección.', '18 abr']], moder: [['D', '#2e90fa', 'Marcar en rojo si hay teléfonos o nombres completos.', '20 abr']], enviado: [], agregado: [['J', '#e8730c', 'Peso por duración: 12 meses cuenta más que 2.', '22 abr']], alta: [['B', '#12b76a', 'Arranque en frío: empezamos con pisos de estudiantes que ya conocemos.', '24 abr']], altaok: [] };
+let flow = 0, cur = 'buscar', hist = [], rate = { c: 4, e: 3, b: 5 }, fian = 1, up = 0, q = [1, 1, 1];
+const S = {
+  buscar: () => `<div class="hd"><span class="lg">habitake</span><span class="sp"></span><span class="me">JX</span></div><div class="srch">⌕ Valladolid · Centro y Universidad</div><div class="chips"><span class="chip on">Reseñas +6 meses</span><span class="chip">Contrato verificado</span><span class="chip">≤ 600 €</span><span class="chip">Mascotas</span></div><div class="ai"><b>✦ Resumen IA</b> · En esta zona, quien se quedó más de un año habla bien del transporte y mal del ruido los jueves. <u>Basado en 46 reseñas</u></div>
+  ${[['Piso 3 hab. · Calle Santiago', '540 €', '4,4', 14, 'linear-gradient(135deg,#d6c3a8,#8c7a62)', 'Contrato verificado'], ['Estudio · Plaza Circular', '450 €', '3,7', 6, 'linear-gradient(135deg,#9fb3c8,#56708a)', 'Fianza: 2 meses'], ['Piso 2 hab. · Paseo Zorrilla', '610 €', '4,1', 9, 'linear-gradient(135deg,#b8c9a8,#6a7f58)', 'Contrato verificado']].map((c, i) => `<div class="card" ${i === 0 ? 'data-go="detalle"' : ''}><div class="ph" style="background:${c[4]}"><span class="bd">${c[5]}</span></div><div class="in"><div class="row"><b>${c[0]}</b><span class="st">${c[1]}<span class="mu">/mes</span></span></div><div class="mu">★ ${c[2]} · ${c[3]} reseñas de inquilinos de +6 meses</div><div class="src">Agregado de 3 portales · actualizado hace 2 días</div></div></div>`).join('')}`,
+  detalle: () => `<div class="hd"><span class="bk" data-go="back">‹</span><b>Calle Santiago</b><span class="sp"></span>♡</div><div class="ph" style="height:190px;background:linear-gradient(135deg,#d6c3a8,#8c7a62)"></div><div style="padding:12px 18px"><div class="row"><b style="font-size:18px">540 €/mes</b><span class="mu">3 hab. · 85 m²</span></div><div class="mu">★ 4,4 · 14 reseñas largas · <span class="vf">Contrato verificado</span></div></div>
+  <div class="sec"><h4>Contrato y fianza</h4><div class="ck"><i class="y">✓</i>Fianza: 1 mes (legal) + sin garantía extra</div><div class="ck"><i class="y">✓</i>Duración mínima 1 año, salida con 30 días de aviso</div><div class="ck"><i class="q">?</i>Gastos de comunidad: «según consumo» — 3 inquilinos dicen que suben en invierno</div><div class="ck"><i class="n">✕</i>Fianza devuelta a tiempo: 2 de 5 dicen que tardó más de 2 meses</div></div>
+  <div class="sec"><h4>Qué dicen quienes vivieron +6 meses</h4><div class="sum"><b>✦ Resumen IA</b> <small>de 14 reseñas verificadas</small><ul><li>Casero responde rápido a averías.</li><li>Calefacción vieja: factura alta en enero.</li><li>Ruido de bares los jueves.</li></ul></div></div>
+  <div class="sec"><h4>Barrio</h4><div class="nb"><div>🛒 Supermercado · 4 min</div><div>🚌 Bus a campus · 2 min</div><div>🏥 Centro de salud · 9 min</div><div>🌙 Ruido nocturno · medio</div></div></div>
+  <div class="sec"><h4>Reseñas</h4>${[['M.', 'Vivió 14 meses', 'Buen casero. La calefacción es lo peor, pero lo avisó antes de firmar.'], ['R.', 'Vivió 9 meses', 'Bien comunicado. Me devolvieron la fianza a los 70 días, tuve que insistir.']].map(r => `<div class="rv"><div class="who"><b>${r[0]}</b><span class="vf">✓ ${r[1]}</span></div>${r[2]}</div>`).join('')}</div>
+  <div class="cta"><button class="btn" data-go="resena">Viví aquí · Escribir reseña</button></div>`,
+  resena: () => `<div class="hd"><span class="bk" data-go="back">‹</span><b>Tu reseña</b></div><div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+  <div class="fld"><label>1. Demuestra que viviste aquí</label><div class="up ${up ? 'ok' : ''}" data-go="up">${up ? '✓ contrato_2023.pdf · fechas y dirección coinciden<br><small>Solo miramos fechas y dirección. El archivo se borra tras verificar.</small>' : '⇪ Sube contrato o recibo de alquiler<br><small>Solo miramos fechas y dirección</small>'}</div></div>
+  <div class="fld"><label>2. Puntúa</label>${[['c', 'Casero'], ['e', 'Estado del piso'], ['b', 'Barrio']].map(([k, n]) => `<div class="rt">${n}<span class="stars" data-k="${k}">${[1, 2, 3, 4, 5].map(i => `<span data-go="star" data-v="${i}" class="${i <= rate[k] ? 'on' : ''}">★</span>`).join('')}</span></div>`).join('')}<div class="rt" style="margin-top:10px">¿Te devolvieron la fianza a tiempo?</div><div class="yn">${['Sí', 'Tarde', 'No'].map((x, i) => `<span data-go="fian" data-v="${i}" class="${i === fian ? 'on' : ''}">${x}</span>`).join('')}</div></div>
+  <div class="fld"><label>3. Cuéntalo</label><textarea placeholder="Lo que te habría gustado saber antes de firmar…">La calefacción gasta mucho en invierno; el casero arregla rápido.</textarea></div>
+  <div class="cta"><button class="btn" data-go="${up ? 'enviado' : 'needup'}">Enviar a revisión</button></div>`,
+  enviado: () => `<div class="hd"><span class="bk" data-go="back">‹</span><b>Reseña enviada</b></div><div style="text-align:center;padding:24px 18px 10px"><div style="width:64px;height:64px;border-radius:50%;background:#fff4ef;color:#e4572e;display:grid;place-items:center;font-size:30px;margin:0 auto 12px">✓</div><b style="font-size:18px">Gracias. La revisamos antes de publicarla.</b><p class="mu" style="font-size:13px">Normalmente en menos de 48 h.</p></div>
+  <div class="tl"><div class="d">Contrato verificado<small>fechas: sep 2022 – nov 2023</small></div><div class="c">En moderación<small>comprobamos datos personales y lenguaje</small></div><div>Publicada<small>entra en la puntuación del piso</small></div><div>Recomendación actualizada<small>pesa más por haber vivido 14 meses</small></div></div>
+  <div class="cta"><button class="btn sec2" data-go="moder">Ver como moderador →</button></div>`,
+  moder: () => `<div class="hd"><b>Moderación</b><span class="sp"></span><span class="mu">${q.filter(Boolean).length} pendientes</span></div>
+  ${[['Calle Santiago', '★ 4 · Vivió 14 meses', 'La calefacción gasta mucho en invierno; el casero arregla rápido.', '<span class="fg g">contrato ✓</span>'], ['Plaza Circular', '★ 1 · Vivió 2 meses', 'El casero es un desastre, llamadle al 6** *** ***…', '<span class="fg r">teléfono</span><span class="fg a">tono</span>'], ['Paseo Zorrilla', '★ 5 · Vivió 3 semanas', '¡Perfecto! ¡El mejor piso! Contactad con la agencia…', '<span class="fg a">posible promo</span><span class="fg r">estancia corta</span>']].map((r, i) => q[i] ? `<div class="q"><div class="row"><b>${r[0]}</b><span class="mu">${r[1]}</span></div><div style="margin:4px 0">${esc(r[2])}</div>${r[3]}<div class="act"><span class="ok2" data-go="ok" data-i="${i}">Publicar</span><span class="no2" data-go="no" data-i="${i}">Rechazar</span></div></div>` : '').join('') || '<p style="text-align:center" class="mu">Cola vacía ✓</p>'}
+  <div class="cta"><button class="btn sec2" data-go="agregado">Ver puntuación agregada →</button></div>`,
+  agregado: () => `<div class="hd"><span class="bk" data-go="back">‹</span><b>Calle Santiago · puntuación</b></div><div style="padding:6px 18px"><b style="font-size:34px">4,4</b> <span class="mu">→ ${q[0] ? '4,4' : '4,3'} tras la nueva reseña</span></div>
+  <div class="sec"><h4>Cómo se calcula</h4>${[['Casero', 4.6], ['Estado', 3.8], ['Barrio', 4.7], ['Fianza a tiempo', 3.1]].map(([n, v]) => `<div class="rt">${n}<span style="display:flex;align-items:center;gap:8px"><i style="display:block;width:120px;height:6px;border-radius:3px;background:linear-gradient(90deg,#e4572e ${v / 5 * 100}%,#eee7e1 0)"></i>${v}</span></div>`).join('')}<p class="mu" style="font-size:12px">Cada reseña pesa según los meses vividos (máx. 12). Las de menos de 3 meses no cuentan para la nota.</p></div>
+  <div class="sec"><h4>Recomendado para</h4><div class="nb"><div>🎓 Estudiantes de la UVa</div><div>🚌 Sin coche</div></div></div><div class="cta"><button class="btn sec2" data-go="buscar">Volver al inicio</button></div>`,
+  alta: () => `<div class="hd"><b>Publicar un piso</b></div><div class="steps"><i class="on"></i><i></i><i></i></div><div class="fld"><label>Dirección</label><div class="up" style="text-align:left">Calle ________, Valladolid</div></div><div class="fld"><label>Condiciones (se muestran tal cual)</label><div class="ck"><i class="y">✓</i>Fianza: 1 mes</div><div class="ck"><i class="y">✓</i>Gastos incluidos: agua</div><div class="ck"><i class="q">?</i>Garantía adicional: no indicada</div></div><div class="fld"><label>¿Ya está en otro portal?</label><div class="up" style="text-align:left">Pega el enlace y lo importamos ✦</div></div><div class="cta"><button class="btn" data-go="altaok">Publicar</button></div>`,
+  altaok: () => `<div class="hd"><b>Piso publicado</b></div><div style="padding:20px 18px"><b style="font-size:18px">Tu piso ya aparece en Habitake</b><p class="mu">Aún no tiene reseñas. Invita a antiguos inquilinos: sus reseñas verificadas suben tu posición.</p></div><div class="cta"><button class="btn sec2" data-go="buscar">Ver como inquilino</button></div>`
+};
+function flows() { $('#flows').innerHTML = FLOWS.map((f, i) => `<div class="fl ${i === flow ? 'on' : ''}" data-f="${i}"><i>${i + 1}</i>${f.n}</div><div class="pgs">${f.s.map(s => `<div class="pg ${s === cur && i === flow ? 'on' : ''}" data-s="${s}" data-f="${i}">${NAMES[s]}</div>`).join('')}</div>`).join(''); }
+function show(s, push = true) {
+  if (push && s !== cur) hist.push(cur); cur = s;
+  $('#fr').innerHTML = `<div class="scr"><div class="sb"><span>9:41</span><span>●●● 5G ▮</span></div>${S[s]()}</div>`;
+  $('#fn').textContent = FLOWS[flow].n; flows();
+  $('#cms').innerHTML = (CM[s] || []).map(c => `<div class="cm"><div class="h"><span style="background:${c[1]}">${c[0]}</span><small>${c[3]}</small></div><p>${esc(c[2])}</p></div>`).join('') || '<p style="color:#8a8a8a;padding:0 6px">Sin comentarios en esta pantalla.</p>';
+  $('#info').innerHTML = [['Marco', NAMES[s]], ['Tamaño', '375 × 812'], ['Zonas activas', $('#fr').querySelectorAll('[data-go]').length], ['Versión', 'v3 · abr 2024']].map(([k, v]) => `<div class="kv">${k}<b>${v}</b></div>`).join('');
+}
+$('#fr').onclick = e => {
+  const h = e.target.closest('[data-go]');
+  if (!h) { if (!$('#hot').classList.contains('on')) return; const f = $('#fr'); f.classList.add('flash'); setTimeout(() => f.classList.remove('flash'), 450); return; }
+  const g = h.dataset.go;
+  if (g === 'back') { if (hist.length) show(hist.pop(), false); return; }
+  if (g === 'up') { up = 1; return show('resena', false); }
+  if (g === 'needup') return toast('Primero verifica que viviste aquí');
+  if (g === 'star') { rate[h.parentElement.dataset.k] = +h.dataset.v; return show('resena', false); }
+  if (g === 'fian') { fian = +h.dataset.v; return show('resena', false); }
+  if (g === 'ok' || g === 'no') { q[+h.dataset.i] = 0; toast(g === 'ok' ? 'Publicada · la nota del piso se recalcula' : 'Rechazada · se avisa al autor con el motivo'); return show('moder', false); }
+  const fi = FLOWS.findIndex(f => f.s.includes(g)); if (fi >= 0 && !FLOWS[flow].s.includes(g)) flow = fi;
+  show(g);
+};
+$('#flows').onclick = e => { const p = e.target.closest('[data-s]'), f = e.target.closest('[data-f]'); if (!f) return; flow = +f.dataset.f; hist = []; show(p ? p.dataset.s : FLOWS[flow].s[0], false); };
+$('#restart').onclick = () => { flow = 0; hist = []; up = 0; q = [1, 1, 1]; show('buscar', false); };
+$('#hot').onclick = e => e.target.classList.toggle('on');
+addEventListener('keydown', e => { const L = FLOWS[flow].s, i = L.indexOf(cur); if (e.key === 'ArrowRight' && i < L.length - 1) show(L[i + 1]); if (e.key === 'ArrowLeft' && i > 0) show(L[i - 1]); });
+const fit = () => { const st = $('#stage'), k = Math.min(1, (st.clientHeight - 64) / 812, (st.clientWidth - 40) / 375); $('#dev').style.transform = `translate(-50%,-50%) scale(${k})`; };
+addEventListener('resize', fit); fit();
+show('buscar', false);
+})();
+</script>
+</body></html>

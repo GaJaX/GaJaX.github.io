@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Media workflow automation · Jax</title><meta name="description" content="A batch of videos meant transcoding, loudness, subtitles and covers across four or five apps. I folded them into one launcher and one queue: pick a preset, drop a folder, watch it run, and see exactly which step failed.">
+<meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
+<meta property="og:title" content="Media workflow automation · Jax"><meta property="og:description" content="A batch of videos meant transcoding, loudness, subtitles and covers across four or five apps. I folded them into one launcher and one queue: pick a preset, drop a folder, watch it run, and see exactly which step failed."><meta property="og:type" content="website">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="zh-CN" href="../../work/media.html">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=4">
+<script src="../../assets/site.js?v=4" defer></script></head>
+<body class="case"><a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="mark" href="../../en/index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
+<nav class="nav" aria-label="Main"><a href="../../en/index.html#work">Work</a><a href="../../en/contact.html">Contact</a><a href="../../en/notes.html" data-locked>Notes</a><a class="lang" href="../../work/media.html" lang="zh-CN" hreflang="zh-CN">中文</a></nav></header>
+<main id="main" class="case-main">
+<header class="case-head wrap" id="top">
+ <a class="back" href="../../en/index.html#work">← All work</a>
+ <p class="case-num"><span>03</span> / 09</p>
+ <h1>Media workflow automation</h1>
+ <p class="case-line">A batch of videos meant transcoding, loudness, subtitles and covers across four or five apps. I folded them into one launcher and one queue: pick a preset, drop a folder, watch it run, and see exactly which step failed.</p>
+ <dl class="case-meta"><div><dt>When</dt><dd>Jul 2025 — Feb 2026</dd></div><div><dt>Role</dt><dd>PM · solo build</dd></div><div><dt>Where</dt><dd>Marketing team · internal tool</dd></div><div><dt>Tools</dt><dd>FFmpeg · faster-whisper · Python · Task queue · Windows</dd></div></dl>
+</header>
+<section class="stage stage-window" aria-label="Recreation · demo data">
+ <div class="stage-bar wrap"><span class="chip"><i></i>Recreation · demo data</span><span class="stage-hint">Go ahead and click.</span></div>
+ <div class="stage-in"><div class="frame frame-window"><div class="chrome win"><span class="win-title">媒体工作流 · 启动器 v0.3</span><a class="full" href="../../apps/media/index.html?lang=en" target="_blank" rel="noopener">Open full screen ↗</a><span class="win-ctl" aria-hidden="true"><i>—</i><i>▢</i><i>✕</i></span></div><div class="viewport" data-vw="1280" data-vh="800"><iframe src="../../apps/media/index.html?lang=en" title="Media workflow automation" loading="lazy" tabindex="0"></iframe></div></div></div>
+</section>
+<div class="case-body wrap">
+ <aside class="try" data-reveal><h2>Things to try</h2><ol><li>Hit Start queue and watch five stages run</li><li>One file fails at transcription — retry just that step</li><li>Open Presets and change the loudness target</li><li>Watch the live log at the bottom</li></ol></aside>
+ <article class="story">
+  <section data-reveal><h2>Why</h2><p>Editors repeated the same steps every day: export, compress, rename, run subtitles. When something broke, nobody knew which step, so the whole batch started over.</p></section>
+  <section data-reveal><h2>What I did</h2><ul class="ticks"><li>Shadowed the editors’ real workflow to find the repeated steps in transcoding, subtitles and audio.</li><li>Shipped the first MVP in one week: presets, task queue, execution log and failure location.</li><li>Integrated FFmpeg and faster-whisper behind one entry point, with parallel processing and status monitoring.</li><li>Two iterations from pilot feedback added template management, parallel queues, watched folders and a monitoring board; wrote the SOP, a troubleshooting guide and the roadmap.</li></ul></section>
+  <section class="results" data-reveal><h2>Results</h2><ul class="nums"><li>Team weekly output up ~35% during the pilot</li><li>6–8 hours saved per person per week</li></ul><p class="fine">Figures are from my CV.</p></section>
+  <section class="era" data-reveal><h2>Why it looks like this</h2><ul class="era-tags"><li>2025 下半年</li><li>Python + FFmpeg + faster-whisper</li><li>Fluent 风格桌面组件</li><li>AI 辅助开发</li></ul><p>By late 2025, building a desktop tool solo with AI assistance was routine: a Python backend driving FFmpeg and faster-whisper, and a Fluent-style UI kit popular with Chinese developers at the time, looking a lot like Windows 11 Settings. The users were editors, so no command line — just drop a folder, pick a preset, press start.</p></section>
+  <section class="about-demo" data-reveal><h2>About this recreation</h2><p>Redrawn from the structure of the desktop launcher. Filenames, presets and logs are demo data; nothing calls FFmpeg in the browser. Results are from my CV. The interface is in Chinese, as the original was.</p></section>
+ </article>
+</div>
+<nav class="pager wrap" aria-label="More projects">
+ <a class="pg prev" href="../../en/work/agent.html"><span>← Previous</span><strong>AI video agent pipeline</strong></a>
+ <a class="pg next" href="../../en/work/iberia.html"><span>Next →</span><strong>Iberian universities database</strong></a>
+</nav>
+</main><footer class="foot"><div class="foot-in"><span class="foot-name">Jax <i>/</i> Jixin Guo</span><span class="foot-links"><a href="../../night/credits.html">Map © OpenStreetMap contributors · sound credits</a><a href="https://github.com/GaJaX" rel="me">GitHub</a><a href="#top" data-top>Back to top ↑</a></span></div></footer></body></html>
