@@ -86,7 +86,8 @@ body.freeze .water-light,body.freeze .ring{display:none}
 .intro-lead{margin:22px 0 0;max-width:26em;font:500 clamp(24px,3.2vw,44px)/1.32 var(--sans);letter-spacing:-.03em;color:var(--ink);text-wrap:pretty}
 :lang(en) .intro-lead{letter-spacing:-.035em}
 .intro-lead em{font:italic 400 1.08em var(--serif);letter-spacing:0;color:var(--blush)}
-:lang(zh-CN) .intro-lead em{font:inherit;font-style:normal;color:var(--blush);background:linear-gradient(transparent 62%,#efbfcf2e 62%)}
+.intro-lead span{display:inline-block}
+.intro-lead.more{margin-top:.35em;color:var(--mute);text-wrap:balance}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:clamp(40px,6vh,64px) 0 0;border-top:1px solid var(--line)}
 .facts div{padding:18px 22px 0 0}
 .facts div+div{padding-left:22px;border-left:1px solid var(--line)}

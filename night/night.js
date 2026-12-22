@@ -21,7 +21,7 @@ wet.onload=()=>{mask=wet;setup();wake();};
 wet.src=BASE+'night/wet.png?v=clean3';
 function setMotion(){
  document.body.classList.toggle('freeze',still);motion.setAttribute('aria-pressed',String(still));
- motion.textContent=still?t('让水动起来','Moving map'):t('静止地图','Still map');
+ motion.textContent=still?t('让水动起来','Move the water'):t('静止地图','Still the water');
  if(still&&nextFrame){cancelAnimationFrame(nextFrame);nextFrame=0;} else wake();
 }
 motion.onclick=()=>{
@@ -127,7 +127,7 @@ const replies=['gull6','gull7','gull8','gull9','gull11'];
 const boot=performance.now(), mix=.39, clips=[...leaders,...replies,'gull0','gull2','sea0','sea1','sea2','wind'];
 const fetches={};
 function drawSound(){
- sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?t('环境声关','Mute harbor'):t('开启环境声','Sound on');
+ sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?t('关掉环境声','Turn sound off'):t('开启环境声','Turn sound on');
 }
 function ready(name){
  if(!fetches[name])fetches[name]=fetch(BASE+'night/'+name+'.mp3?v=g2').then(r=>{if(!r.ok)throw Error(name);return r.arrayBuffer()}).then(raw=>ac.decodeAudioData(raw)).then(buf=>(buffers[name]=buf)).catch(()=>(buffers[name]={url:BASE+'night/'+name+'.mp3?v=g2'}));
