@@ -8,7 +8,7 @@
 body{font:14px/1.45 "Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#eef2f7 0%,#f3f3f3 45%,#f5f1f4 100%);display:grid;grid-template-columns:232px 1fr;overflow:hidden}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .nav{padding:10px 6px;display:flex;flex-direction:column;gap:2px}
-.app{display:flex;align-items:center;gap:10px;padding:8px 12px 16px;font-size:13px}.app i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#0a84ff,#5e5ce6);display:grid;place-items:center;color:#fff;font:700 12px system-ui;font-style:normal}
+.app{display:flex;align-items:center;gap:10px;padding:8px 14px 16px;font-size:14px;font-weight:600}
 .nav a{display:flex;align-items:center;gap:14px;height:38px;padding:0 12px;border-radius:6px;color:var(--ink);text-decoration:none;position:relative}
 .nav a:hover{background:#0000000a}.nav a.on{background:#0000000f;font-weight:600}
 .nav a.on::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:3px;border-radius:2px;background:var(--acc)}
@@ -47,7 +47,7 @@ h1{font:600 28px/1.2 "Segoe UI Variable Display","Segoe UI","Microsoft YaHei UI"
 .log{height:168px;flex:none;border-top:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
 .loghead{display:flex;align-items:center;gap:12px;padding:6px 16px;font-size:12px;color:var(--ink2);border-bottom:1px solid #f0f0f0}
 .loghead b{color:var(--ink);font-weight:600}
-.logbody{flex:1;overflow:auto;padding:6px 16px;font:12px/1.6 "Cascadia Mono",Consolas,ui-monospace,monospace;color:#3a3a3a;white-space:pre}
+.logbody{flex:1;overflow:auto;padding:6px 16px;font:12px/1.6 "Cascadia Mono",Consolas,ui-monospace,PingFang SC,Microsoft YaHei,monospace;color:#3a3a3a;white-space:pre}
 .logbody .e{color:var(--bad)}.logbody .k{color:var(--ok)}.logbody .d{color:#8a8a8a}
 .grid{display:grid;gap:12px}
 .set{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid var(--line)}.set:first-child{border-top:0}
@@ -62,7 +62,7 @@ input[type=range]{accent-color:var(--acc2);width:200px}
 .empty{padding:40px;text-align:center;color:var(--mute)}
 </style></head>
 <body>
-<div class="nav"><div class="app"><i>媒</i>媒体工作流 · 启动器</div>
+<div class="nav"><div class="app">媒体工作流 · 启动器</div>
 <a href="#queue" data-p="queue"><span class="ic">☰</span>任务队列<span class="b" id="nb" hidden>1</span></a>
 <a href="#presets" data-p="presets"><span class="ic">⧉</span>预设模板</a>
 <a href="#watch" data-p="watch"><span class="ic">▣</span>监视文件夹</a>
@@ -150,7 +150,7 @@ const PAGES = {
     <div class="set"><div><b>团队共享</b><small>保存到共享盘的 presets.json，其他同学重启后可见</small></div><button class="tog on" onclick="this.classList.toggle('on')"></button></div></div>`;
   },
   watch() {
-    return `<h1>监视文件夹</h1><p class="desc">导出到这些文件夹的视频会自动入队，用对应的预设处理。</p><div class="card">${[['Z:\\渲染机\\待处理_竖版', '视频号 / 抖音 竖版', true], ['Z:\\渲染机\\待处理_小红书', '小红书 3:4', true], ['\\\\NAS\\marketing\\ES_reels\\inbox', 'Instagram Reels（ES）', false]].map(([p, n, on]) => `<div class="set"><div><b style="font-family:Consolas,monospace;font-size:13px">${p}</b><small>→ ${n} · 文件写完 10 秒无变化后才入队</small></div><button class="tog ${on ? 'on' : ''}" onclick="this.classList.toggle('on');KIT.toast(this.classList.contains('on')?'已开始监视':'已停止监视')"></button></div>`).join('')}</div>
+    return `<h1>监视文件夹</h1><p class="desc">导出到这些文件夹的视频会自动入队，用对应的预设处理。</p><div class="card">${[['Z:\\渲染机\\待处理_竖版', '视频号 / 抖音 竖版', true], ['Z:\\渲染机\\待处理_小红书', '小红书 3:4', true], ['\\\\NAS\\marketing\\ES_reels\\inbox', 'Instagram Reels（ES）', false]].map(([p, n, on]) => `<div class="set"><div><b style="font-family:Consolas,PingFang SC,Microsoft YaHei,monospace;font-size:13px">${p}</b><small>→ ${n} · 文件写完 10 秒无变化后才入队</small></div><button class="tog ${on ? 'on' : ''}" onclick="this.classList.toggle('on');KIT.toast(this.classList.contains('on')?'已开始监视':'已停止监视')"></button></div>`).join('')}</div>
     <div class="info warn" style="margin-top:14px"><span class="ii">!</span><div>网络盘上的文件夹按 60 秒轮询，不会实时触发。</div></div>`;
   },
   board() {
@@ -158,7 +158,7 @@ const PAGES = {
     return `<h1>监控看板</h1><p class="desc">最近 7 天 · 演示数据</p><div class="grid" style="grid-template-columns:repeat(4,1fr)"><div class="card kpi"><small>处理文件</small><b>143</b></div><div class="card kpi"><small>成功率</small><b>96.5%</b></div><div class="card kpi"><small>平均每条耗时</small><b>3m16s</b></div><div class="card kpi"><small>最常见失败</small><b style="font-size:18px;margin-top:8px">文件被占用</b></div></div>
     <div class="card" style="margin-top:12px;padding:16px 18px"><b>各阶段失败次数 / 平均耗时</b>${by.map((s, i) => `<div style="display:grid;grid-template-columns:60px 1fr 60px 80px;gap:12px;align-items:center;margin-top:10px;font-size:13px"><span>${s}</span><span style="height:6px;background:#eee;border-radius:3px"><i style="display:block;height:100%;width:${fail[i] * 20}%;background:var(--bad);border-radius:3px"></i></span><span style="color:var(--bad)">${fail[i]} 次</span><span style="color:var(--ink2)">${avg[i]}</span></div>`).join('')}</div>`;
   },
-  logs() { return `<h1>执行日志</h1><p class="desc">每个文件、每一步的命令和输出都在这里，出错时把这段发给我就行。</p><div class="card" style="padding:12px 16px;font:12px/1.6 Consolas,monospace;white-space:pre;overflow:auto;max-height:440px">${$('#log').innerHTML || '还没有运行记录。'}</div>`; },
+  logs() { return `<h1>执行日志</h1><p class="desc">每个文件、每一步的命令和输出都在这里，出错时把这段发给我就行。</p><div class="card" style="padding:12px 16px;font:12px/1.6 Consolas,PingFang SC,Microsoft YaHei,monospace;white-space:pre;overflow:auto;max-height:440px">${$('#log').innerHTML || '还没有运行记录。'}</div>`; },
   help() { return `<h1>使用手册</h1><p class="desc">给剪辑同学的一页说明</p><div class="card" style="padding:18px 22px;line-height:1.9">1. 选预设：发哪个平台就选哪个。<br>2. 把导出的视频拖进来，或者直接导出到「监视文件夹」。<br>3. 点「开始队列」，可以去干别的。<br>4. 红色的那一行：看提示，大多数是文件被占用或磁盘满了，处理完点「只重试这一步」。<br>5. 还不行：打开「执行日志」，把最后 20 行发群里。</div>`; },
   settings() { return `<h1>设置</h1><p class="desc">一般不用动</p><div class="card">${[['输出目录', 'Z:\\渲染机\\导出'], ['ffmpeg 路径', '内置'], ['识别模型', 'faster-whisper large-v3 · int8 · CPU'], ['并行任务数', '2（CPU 8 核）']].map(([a, b]) => `<div class="set"><b>${a}</b><span style="color:var(--ink2)">${b}</span></div>`).join('')}<div class="set"><div><b>深色模式</b><small>跟随系统</small></div><button class="tog" onclick="this.classList.toggle('on')"></button></div></div>`; }
 };
@@ -184,7 +184,7 @@ document.addEventListener('click', e => { const r = e.target.closest('[data-retr
 addEventListener('hashchange', draw);
 log('启动器就绪 · 读取预设 4 个 · 监视文件夹 2 个', 'd');
 draw();
-if (!KIT.thumb) setTimeout(start, 900);
+KIT.onSeen(start, 900);
 })();
 </script>
 </body></html>

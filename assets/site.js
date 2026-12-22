@@ -46,9 +46,8 @@ if (audio && controls) {
 // 项目页：桌面端界面按 1280×800 渲染再等比缩放；窄屏换成截图 + 全屏打开
 $$('.viewport').forEach(vp => {
   const frame = $('iframe', vp), src = frame.getAttribute('src'), W = +vp.dataset.vw, H = +vp.dataset.vh;
-  const slug = (src.match(/apps\/([^/]+)\//) || [])[1];
-  const fb = document.createElement('div'); fb.className = 'vp-fallback';
-  fb.innerHTML = `<img src="${src.replace(/apps\/.*$/, 'shots/' + slug + '.webp')}" alt="" loading="lazy"><a href="${src}" target="_blank" rel="noopener">${en ? 'Open the recreation' : '打开界面复现'} ↗</a>`;
+    const fb = document.createElement('div'); fb.className = 'vp-fallback';
+  fb.innerHTML = `<img src="${vp.dataset.shot}" alt="" loading="lazy"><a href="${src}" target="_blank" rel="noopener">${en ? 'Open the recreation' : '打开界面复现'} ↗</a>`;
   vp.append(fb);
   frame.removeAttribute('src');
   let loaded = false;
@@ -100,7 +99,7 @@ function notesForm() {
     const st = store.get('notesGate');
     if (st.until > Date.now()) { msg.textContent = T(`尝试次数过多，请 ${Math.ceil((st.until - Date.now()) / 60000)} 分钟后再试。`, `Too many attempts. Try again in ${Math.ceil((st.until - Date.now()) / 60000)} min.`); return; }
     if (!f.pw.value || !f.cap.value) { msg.textContent = T('请输入访问密码和验证码。', 'Enter the password and the code.'); return; }
-    if (!cap.ok(f.cap.value)) { msg.textContent = T('验证码不对，换了一张。', 'Wrong code — here’s a new one.'); cap.next(); f.cap.value = ''; return; }
+    if (!cap.ok(f.cap.value)) { msg.textContent = T('验证码不对，换了一张。', 'Wrong code. Here’s a new one.'); cap.next(); f.cap.value = ''; return; }
     busy = true; btn.disabled = true; msg.textContent = T('正在验证…', 'Verifying…');
     setTimeout(() => {
       const n = (st.n || 0) + 1, id = Math.random().toString(16).slice(2, 10);

@@ -10,7 +10,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}b
 /* 顶栏（Elementor Header） */
 .hd{position:sticky;top:0;z-index:40;background:#fff;box-shadow:0 2px 14px #0000000f}
 .hd .wrap{display:flex;align-items:center;height:78px;gap:26px}
-.hd .lg img{height:30px;display:block}
+.hd .lg{font-size:22px;font-weight:900;color:#1d1d1d;text-decoration:none;letter-spacing:-.3px}
 .mn{display:flex;gap:2px;flex:1;align-items:center}.mn>a,.mn>.dd>a{display:block;padding:8px 11px;color:#222;font-weight:500;font-size:14.5px;border-radius:4px;white-space:nowrap;cursor:pointer}.mn>a:hover,.mn>.dd:hover>a,.mn a.on{color:#e3262a}
 .dd{position:relative}.dd>a::after{content:" ▾";font-size:10px}.dd .sub{display:none;position:absolute;left:0;top:100%;background:#fff;box-shadow:0 8px 24px #0002;border-top:3px solid #e3262a;min-width:190px;padding:6px 0}.dd:hover .sub{display:block}.dd .sub a{display:block;padding:8px 18px;color:#333;font-size:14px}.dd .sub a:hover{background:#fdf3d0;color:#e3262a}
 .addp{background:#e3262a;color:#fff;font-weight:700;font-size:14px;border-radius:30px;padding:10px 20px;border:0;white-space:nowrap}.addp:hover{background:#c71e22}
@@ -22,7 +22,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}b
 .hero h1{margin:0;color:#1d1d1d;font-size:52px;line-height:1.08;font-weight:900;letter-spacing:-.5px}.hero h1 em{font-style:normal;color:#e3262a}
 .hero p.k{font-size:18px;color:#3d3420;margin:16px 0 0}
 .hero .badge{display:inline-block;background:#1d1d1d;color:#f9d96a;font-weight:700;font-size:12px;letter-spacing:2px;padding:4px 10px;border-radius:3px;margin-bottom:16px}
-.hero .lgbig{width:300px;justify-self:center;filter:drop-shadow(0 18px 30px #0000002a)}
+.hero .hpic{width:300px;height:300px;object-fit:cover;border-radius:14px;justify-self:end;box-shadow:0 18px 34px #0000002e}
 .sbox{background:#fff;border-radius:10px;box-shadow:0 18px 40px #0000001f;padding:22px;margin-top:-56px;position:relative;z-index:2}
 .sbox .row{display:grid;grid-template-columns:1.3fr 1fr 1fr auto auto;gap:10px}
 .sbox select{height:46px;border:1px solid #e2e2e2;border-radius:6px;padding:0 12px;background:#fafafa;color:#333}
@@ -70,15 +70,16 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}b
 .side h4{color:#1d1d1d;margin:0 0 12px;font-size:17px;border-left:4px solid #e3262a;padding-left:10px}.side .box{background:#fbf8ef;border-radius:10px;padding:20px;margin-bottom:24px}
 .side .mini{display:flex;gap:10px;cursor:pointer}.side .mini img{width:84px;height:64px;object-fit:cover;border-radius:6px}.side .mini b{display:block;font-size:13.5px;color:#1d1d1d;line-height:1.3}.side .mini span{color:#e3262a;font-weight:700;font-size:13px}
 .side .types a{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e8dfc4;font-size:14px;cursor:pointer}.side .types a:hover,.side .types a.on{color:#e3262a}
-.lrow{display:grid;grid-template-columns:300px 1fr;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px #0000000f;margin-bottom:20px;cursor:pointer}.lrow .ph{background:#f3ecd6 center/cover;min-height:200px}.lrow .ph.noimg{background:#f9e7a6 url(img/logo.webp) center/90px no-repeat}.lrow .bd{padding:18px 22px}.lrow h3{margin:2px 0 6px;color:#1d1d1d;font-size:19px}.lrow .pr{color:#e3262a;font-weight:900;font-size:20px}.lrow p{font-size:14px;color:#777;margin:6px 0 10px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lrow{display:grid;grid-template-columns:300px 1fr;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px #0000000f;margin-bottom:20px;cursor:pointer}.lrow .ph{background:#f3ecd6 center/cover;min-height:200px}.lrow .ph.noimg{background:#f9e7a6}.lrow .bd{padding:18px 22px}.lrow h3{margin:2px 0 6px;color:#1d1d1d;font-size:19px}.lrow .pr{color:#e3262a;font-weight:900;font-size:20px}.lrow p{font-size:14px;color:#777;margin:6px 0 10px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .map{position:relative;height:430px;border-radius:10px;overflow:hidden;background:#efe9da;margin-bottom:26px;box-shadow:0 6px 20px #0000000f}.map svg{width:100%;height:100%;display:block}
 .map .tabs{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2}.map .tabs button{border:0;background:#fff;border-radius:30px;padding:6px 14px;font-weight:600;font-size:13px;box-shadow:0 2px 8px #0002}.map .tabs button.on{background:#e3262a;color:#fff}
 .pin{cursor:pointer}.pin rect{fill:#e3262a}.pin text{fill:#fff;font:700 12px Roboto,Arial,sans-serif}.pin:hover rect{fill:#1d1d1d}
-.pop{position:absolute;z-index:3;width:240px;background:#fff;border-radius:8px;box-shadow:0 10px 30px #0003;overflow:hidden;cursor:pointer;transform:translate(-50%,calc(-100% - 8px))}.pop .ph{height:110px;background:#f3ecd6 center/cover}.pop .ph.noimg{background:#f9e7a6 url(img/logo.webp) center/60px no-repeat}.pop>div:last-child{padding:8px 12px;font-size:13px}.pop b{display:block;color:#1d1d1d}.pop span{color:#e3262a;font-weight:700}
+.pop{position:absolute;z-index:3;width:240px;background:#fff;border-radius:8px;box-shadow:0 10px 30px #0003;overflow:hidden;cursor:pointer;transform:translate(-50%,calc(-100% - 8px))}.pop .ph{height:110px;background:#f3ecd6 center/cover}.pop .ph.noimg{background:#f9e7a6}.pop>div:last-child{padding:8px 12px;font-size:13px}.pop b{display:block;color:#1d1d1d}.pop span{color:#e3262a;font-weight:700}
 .mapnote{position:absolute;right:10px;bottom:8px;font-size:11px;color:#8a7f66;background:#fffc;padding:2px 8px;border-radius:4px}
 /* 房源详情 */
 .det{padding:36px 0 0}.det .hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;gap:30px}.det h1{margin:4px 0 0;color:#1d1d1d;font-size:30px;line-height:1.25}.det .big{color:#e3262a;font-size:32px;font-weight:900;white-space:nowrap}.det .big small{font-size:14px;color:#888;font-weight:400}
-.gal{display:grid;grid-template-columns:2fr 1fr;gap:10px;height:440px;margin-bottom:28px}.gal div{background:#f3ecd6 center/cover;border-radius:10px}.gal.one{grid-template-columns:1fr}.gal .noimg{background:#f9e7a6 url(img/logo.webp) center/140px no-repeat}
+.noimg{display:grid;place-items:center}.noimg::before{content:"Sin fotos";color:#8a6d1f;font-weight:700;font-size:14px}:lang(en) .noimg::before{content:"No photos yet"}:lang(zh) .noimg::before{content:"暂无照片"}
+.gal{display:grid;grid-template-columns:2fr 1fr;gap:10px;height:440px;margin-bottom:28px}.gal div{background:#f3ecd6 center/cover;border-radius:10px}.gal.one{grid-template-columns:1fr}.gal .noimg{background:#f9e7a6}
 .facts{display:flex;gap:12px;margin-bottom:22px}.facts div{background:#fbf8ef;border-radius:8px;padding:12px 18px;font-size:13px;color:#888}.facts b{display:block;color:#1d1d1d;font-size:18px}
 .desc{white-space:pre-line;color:#555;font-size:15px}.det h3{color:#1d1d1d;font-size:20px;margin:34px 0 12px}
 .am{display:flex;gap:10px;flex-wrap:wrap}.am span{border:1px solid #e8dfc4;border-radius:30px;padding:5px 14px;font-size:13.5px}.am span.no{color:#bbb;text-decoration:line-through}
@@ -109,7 +110,7 @@ main{min-height:60vh}
 </style></head>
 <body>
 <header class="hd"><div class="wrap">
-  <a class="lg" href="#/"><img src="img/logo-text.webp" alt="Habitake"></a>
+  <a class="lg" href="#/">Habitake</a>
   <nav class="mn" id="mn"></nav>
   <button class="addp" data-act="add"></button>
   <div class="lang" id="lang"><button aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><span id="lcur">ES</span> ▾</button><div class="sub"><button data-l="es">Español</button><button data-l="en">English</button><button data-l="zh">中文 (简体)</button></div></div>
@@ -250,7 +251,7 @@ const IC = {
   area: '<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v2H5v6H3V3zm18 18h-8v-2h6v-6h2v8z"/></svg>'
 };
 const photo = (l, cls = 'ph') => l.img.length ? `<div class="${cls}" style="background-image:url(${img(l.img[0])})">` : `<div class="${cls} noimg">`;
-const card = l => `<article class="card" data-go="#/l/${l.id}">${photo(l)}${l.img.length ? '' : `<img src="${img('logo')}" alt="">`}<span class="tg">${t('rent')}</span><span class="pr">€ ${l.price}</span></div>
+const card = l => `<article class="card" data-go="#/l/${l.id}">${photo(l)}<span class="tg">${t('rent')}</span><span class="pr">€ ${l.price}</span></div>
   <div class="bd"><div class="loc">${IC.pin}${esc(l.loc)} · ${tt(l.type)}</div><h3>${esc(P3(l.title))}</h3><p class="ex">${esc(P3(l.ex))}</p></div>
   <div class="ft">${l.beds ? `<span>${IC.bed}${t('beds')}: ${l.beds}</span>` : ''}<span>${IC.bath}${t('baths')}: ${l.baths}</span><span>${IC.area}${l.m2}m²</span></div></article>`;
 const searchBox = () => `<div class="sbox" id="sbox"><div class="row">
@@ -279,7 +280,7 @@ const filtered = () => {
 const sec = (cls, s, h, inner) => `<section class="sec ${cls}"><div class="wrap"><div class="st"><small>${s}</small><h2>${h}</h2></div>${inner}</div></section>`;
 function home() {
   const pop = L.filter(l => l.pop), nw = [L[0], L[1], L[2]];
-  return `<section class="hero"><div class="wrap"><div><span class="badge">${t('heroBadge')}</span><h1>${t('heroH')}</h1><p class="k">${esc(t('heroP'))}</p></div><img class="lgbig" src="${img('logo')}" alt=""></div></section>
+  return `<section class="hero"><div class="wrap"><div><span class="badge">${t('heroBadge')}</span><h1>${t('heroH')}</h1><p class="k">${esc(t('heroP'))}</p></div><img class="hpic" src="${img('srv-agente')}" alt=""></div></section>
   <div class="wrap">${searchBox()}</div>
   ${sec('', t('mostS'), t('mostH'), `<div class="grid2">${pop.map(card).join('')}</div>`)}
   <section class="sec y"><div class="wrap"><div class="st"><small>${t('helpS')}</small><h2>${t('helpH')}</h2></div><div class="srv">
@@ -352,7 +353,7 @@ function contact() {
   <h3 style="color:#1d1d1d;margin:0 0 10px">${t('where')}</h3><div class="map" style="height:220px"><svg viewBox="0 0 1000 430">${MAPS.Valladolid}<g class="pin" transform="translate(655,170)"><rect x="-30" y="-34" width="60" height="24" rx="12"/><text x="0" y="-17" text-anchor="middle">UVa</text></g></svg></div></div></div>`;
 }
 function footer() {
-  return `<div class="wrap"><div><img src="${img('logo-text')}" alt="" style="height:30px;filter:brightness(0) invert(1);margin-bottom:12px"><h5>${t('fC')}</h5><div>+34 123465789</div><div>${t('mailHidden')}</div><div class="soc">${['Facebook', 'Twitter', 'Youtube', 'Github', 'Weibo', 'Steam'].map(s => `<a data-act="soc">${s}</a>`).join('')}</div></div>
+  return `<div class="wrap"><div><b style="display:block;color:#fff;font-size:20px;font-weight:900;margin-bottom:12px">Habitake</b><h5>${t('fC')}</h5><div>+34 123465789</div><div>${t('mailHidden')}</div><div class="soc">${['Facebook', 'Twitter', 'Youtube', 'Github', 'Weibo', 'Steam'].map(s => `<a data-act="soc">${s}</a>`).join('')}</div></div>
   <div><h5>${t('fL')}</h5><a href="#/l/amor-de-dios-1">${t('piso')}</a><a href="#/list">${t('fLatest')}</a><a href="#/">${t('fPop')}</a><a data-act="egg">${t('fDont')}</a></div>
   <div><h5>${t('fS')}</h5><p style="margin:0 0 12px">${t('fSp')}</p><div class="sb"><input placeholder="${t('email')}"><button data-act="sub">${t('fSb')}</button></div><div class="msg" id="submsg"></div></div></div><div class="cp">${t('copy')}</div>`;
 }

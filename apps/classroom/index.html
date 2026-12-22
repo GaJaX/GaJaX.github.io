@@ -13,10 +13,9 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 .v1{flex:1;display:flex;flex-direction:column;font-family:"Segoe UI","Microsoft YaHei",sans-serif;background:#e9e9e9;min-height:0}
 .v1 .tool{display:flex;gap:6px;align-items:center;padding:6px 10px;border-bottom:1px solid #d0d0d0;background:#f3f3f3;font-size:12px}
 .v1 .tool button{border:1px solid #c4c4c4;background:#fdfdfd;border-radius:3px;padding:2px 12px;font-size:12px}.v1 .tool button:hover{background:#e5f1fb;border-color:#0078d4}
-.v1 .tool label{margin-left:8px;color:#444}.v1 .tool code{font:12px Consolas,monospace;background:#fff;border:1px solid #d0d0d0;border-radius:3px;padding:1px 6px;color:#333}
+.v1 .tool label{margin-left:8px;color:#444}.v1 .tool code{font:12px Consolas,PingFang SC,Microsoft YaHei,monospace;background:#fff;border:1px solid #d0d0d0;border-radius:3px;padding:1px 6px;color:#333}
 .cmdwin{flex:1;min-height:0;margin:10px 14px;display:flex;flex-direction:column;border:1px solid #5a5a5a;box-shadow:0 6px 24px #0003;background:#0c0c0c}
 .cmdbar{height:30px;flex:none;display:flex;align-items:center;gap:8px;padding-left:10px;background:#fff;color:#000;font-size:12px}
-.cmdbar i{width:16px;height:14px;background:#0c0c0c;border:1px solid #888;color:#ccc;font:bold 7px/12px Consolas,monospace;font-style:normal;text-align:center}
 .cmdbar .wb{margin-left:auto;display:flex;height:100%}.cmdbar .wb span{width:46px;display:grid;place-items:center;font-size:13px;color:#333}.cmdbar .wb span:last-child:hover{background:#e81123;color:#fff}
 .v1 .con{flex:1;min-height:0;overflow:auto;padding:4px 8px 10px;color:#cccccc;font:15px/1.5 Consolas,"NSimSun","新宋体","SimSun",monospace;white-space:pre-wrap;word-break:break-all;scrollbar-color:#5a5a5a #171717}
 .con .d{color:#767676}.con .w{color:#f2f2f2}.con .y{color:#f9f1a5}.con .g{color:#16c60c}.con .r{color:#e74856}.con .c{color:#61d6d6}
@@ -25,12 +24,12 @@ button,select{font:inherit;color:inherit;cursor:pointer}
 /* v2：AutoGPT / Cursor 辅助重写后：本地识别、深色字幕、左侧历史 */
 .v2{flex:1;display:grid;grid-template-columns:270px 1fr;background:#202020;color:#eee;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
 .v2 .his{border-right:1px solid #333;overflow:auto;padding:10px}.v2 .his h4{margin:2px 4px 8px;font-size:12px;color:#aaa;font-weight:600}
-.hi{padding:7px 8px;border-radius:6px;cursor:pointer;font-size:12px;margin-bottom:2px}.hi:hover{background:#2c2c2c}.hi small{color:#888;font:11px Consolas,monospace}.hi .t{color:#9ecbff}
+.hi{padding:7px 8px;border-radius:6px;cursor:pointer;font-size:12px;margin-bottom:2px}.hi:hover{background:#2c2c2c}.hi small{color:#888;font:11px Consolas,PingFang SC,Microsoft YaHei,monospace}.hi .t{color:#9ecbff}
 .v2 .main,.v3 .main{display:flex;flex-direction:column;min-width:0}
 .top2{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #333;font-size:12px;color:#bbb}.top2 .b{border:1px solid #444;background:#2b2b2b;color:#eee;border-radius:6px;padding:4px 14px}.top2 .b.go{background:#0067c0;border-color:#0067c0;color:#fff}.top2 .sp{flex:1}
 .chip{border-radius:10px;padding:1px 8px;background:#2f2f2f;color:#ccc;font-size:11px}.chip.g{background:#1e3a26;color:#7ee2a0}.chip.r{background:#4a1f1f;color:#ff9b9b}
 .stage{flex:1;overflow:auto;padding:20px 28px;display:flex;flex-direction:column;justify-content:flex-end}
-.ln{margin-bottom:16px}.ln .es{font-size:22px;line-height:1.4}.ln .zh{font-size:20px;color:#ffd666;margin-top:4px}.ln .part{color:#8a8a8a}.ln .lat{font:11px Consolas,monospace;color:#777;margin-top:2px}
+.ln{margin-bottom:16px}.ln .es{font-size:22px;line-height:1.4}.ln .zh{font-size:20px;color:#ffd666;margin-top:4px}.ln .part{color:#8a8a8a}.ln .lat{font:11px Consolas,PingFang SC,Microsoft YaHei,monospace;color:#777;margin-top:2px}
 /* v3：GPT 翻译与理解 + 术语表 + 费用 */
 .v3{flex:1;display:grid;grid-template-columns:250px 1fr 300px;background:#f7f7f8;font-family:"Segoe UI","Microsoft YaHei",sans-serif}
 .v3 .his{border-right:1px solid #e3e3e6;overflow:auto;padding:10px;background:#fff}.v3 .his h4{margin:2px 4px 8px;font-size:12px;color:#777}
@@ -96,7 +95,7 @@ function render() {
   $('#vt').textContent = V[v].t;
   const app = $('#app');
   if (v === 1) { app.innerHTML = `<div class="v1"><div class="tool"><button id="go">▶ 运行</button><button id="stop">Ctrl+C</button><label>识别 <code>Microsoft Speech · es-ES</code></label><label>翻译 <code>DeepL · ZH</code></label><label><input type="checkbox" id="net"> 模拟断网</label></div>
-    <div class="cmdwin"><div class="cmdbar"><i>C:\\</i><span id="cmdt">命令提示符</span><span class="wb"><span>─</span><span>☐</span><span>✕</span></span></div><div class="con" id="cap"></div></div>
+    <div class="cmdwin"><div class="cmdbar"><span id="cmdt">命令提示符</span><span class="wb"><span>─</span><span>☐</span><span>✕</span></span></div><div class="con" id="cap"></div></div>
     <div class="stat"><span id="st">就绪</span><span>本月已用 <b id="used">37</b> 分钟 · 免费额度 5 小时，超出按时长计费</span><span>延迟 ≈ 1.8 s</span><span id="ns">网络：在线</span></div></div>`;
     con.reset(); }
   else if (v === 2) app.innerHTML = `<div class="v2"><div class="his"><h4>历史 · 点一句回听</h4><div id="his"></div></div><div class="main"><div class="top2"><button class="b go" id="go">▶ 开始</button><button class="b" id="stop">■ 停止</button><span class="chip g">本地识别 · faster-whisper small · int8 · CPU</span><span class="chip">翻译 · DeepL</span><span class="sp"></span><label><input type="checkbox" id="net"> 模拟断网</label><span class="chip" id="ns">在线</span></div><div class="stage" id="cap"></div></div></div>`;
@@ -160,7 +159,7 @@ function playCmd() {
 }
 $('#vs').onclick = e => { const b = e.target.closest('button'); if (b) { v = +b.dataset.v; render(); } };
 render();
-if (!KIT.thumb) setTimeout(play, 700); else play();
+KIT.onSeen(play);
 })();
 </script>
 </body></html>

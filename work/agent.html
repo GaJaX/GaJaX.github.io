@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AIGC 视频 Agent 工作流 · Jax</title><meta name="description" content="拉美效果广告每周都要新素材。从竞品分析出发：爆款模板进检索，技术指标反推成给剪辑和拍摄看的制作规范；脚本、生成、质检和复盘串成多 Agent 流程，质检按规范卡，人只在关键节点拍板。">
+<title>AIGC 视频 Agent 工作流 · Jax</title><meta name="description" content="拉美效果广告每周都要新素材。我把找参考、写脚本、生成、质检、复盘串成一条多 Agent 流程：重复的活交给机器，关键节点由人拍板。">
 <meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
-<meta property="og:title" content="AIGC 视频 Agent 工作流 · Jax"><meta property="og:description" content="拉美效果广告每周都要新素材。从竞品分析出发：爆款模板进检索，技术指标反推成给剪辑和拍摄看的制作规范；脚本、生成、质检和复盘串成多 Agent 流程，质检按规范卡，人只在关键节点拍板。"><meta property="og:type" content="website">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="../en/work/agent.html">
+<link rel="canonical" href="https://gajax.github.io/work/agent.html"><link rel="alternate" hreflang="zh-CN" href="https://gajax.github.io/work/agent.html"><link rel="alternate" hreflang="en" href="https://gajax.github.io/en/work/agent.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jax"><meta property="og:url" content="https://gajax.github.io/work/agent.html"><meta property="og:title" content="AIGC 视频 Agent 工作流 · Jax"><meta property="og:description" content="拉美效果广告每周都要新素材。我把找参考、写脚本、生成、质检、复盘串成一条多 Agent 流程：重复的活交给机器，关键节点由人拍板。"><meta property="og:image" content="https://gajax.github.io/assets/og.jpg?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=5">
-<script src="../assets/site.js?v=5" defer></script></head>
+<link rel="stylesheet" href="../assets/site.css?v=6">
+<script src="../assets/site.js?v=6" defer></script></head>
 <body class="case"><a class="skip" href="#main">跳到正文</a>
 <header class="bar"><a class="mark" href="../index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
 <nav class="nav" aria-label="主导航"><a href="../index.html#work">作品</a><a href="../contact.html">联系我</a><a href="../notes.html" data-locked>笔记</a><a class="lang" href="../en/work/agent.html" lang="en" hreflang="en">EN</a></nav></header>
@@ -16,22 +16,21 @@
  <a class="back" href="../index.html#work">← 全部作品</a>
  <p class="case-num"><span>02</span> / 10</p>
  <h1>AIGC 视频 Agent 工作流</h1>
- <p class="case-line">拉美效果广告每周都要新素材。从竞品分析出发：爆款模板进检索，技术指标反推成给剪辑和拍摄看的制作规范；脚本、生成、质检和复盘串成多 Agent 流程，质检按规范卡，人只在关键节点拍板。</p>
- <dl class="case-meta"><div><dt>时间</dt><dd>2026.05 — 至今</dd></div><div><dt>角色</dt><dd>海外运营</dd></div><div><dt>在哪</dt><dd>工作项目 · 拉美效果广告</dd></div><div><dt>用到的</dt><dd>Multi-agent · RAG · Skills · ComfyUI · HeyGen · Meta / TikTok / Google</dd></div></dl>
+ <p class="case-line">拉美效果广告每周都要新素材。我把找参考、写脚本、生成、质检、复盘串成一条多 Agent 流程：重复的活交给机器，关键节点由人拍板。</p>
+ <ul class="gains"><li><b>−50%</b><span>AI 视频制作成本</span></li><li><b>−29.5%</b><span>整体制作成本</span></li><li><b>11 → 1</b><span>每月质量问题</span></li><li><b>35%</b><span>本地制作 AI 参与占比</span></li><li><b><i class="w">三等奖</i></b><span>公司 AI 产品应用组</span></li></ul>
+ <dl class="case-meta"><div><dt>时间</dt><dd>2026.05 — 至今</dd></div><div><dt>角色</dt><dd>海外运营</dd></div><div><dt>在哪</dt><dd>工作项目 · 拉美效果广告</dd></div><div><dt>用到的</dt><dd>Multi-agent · RAG · Skill · ComfyUI · HeyGen · FFmpeg</dd></div></dl>
 </header>
 <section class="stage stage-browser" aria-label="界面复现 · 演示数据">
  <div class="stage-bar wrap"><span class="chip"><i></i>界面复现 · 演示数据</span><span class="stage-hint">可以直接点。</span></div>
- <div class="stage-in"><div class="frame frame-browser"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="addr">flow.internal/apps/ugc-mx/workflow</span><a class="full" href="../apps/agent/index.html" target="_blank" rel="noopener">全屏打开 ↗</a></div><div class="viewport" data-vw="1280" data-vh="800"><iframe src="../apps/agent/index.html" title="AIGC 视频 Agent 工作流" loading="lazy" tabindex="0"></iframe></div></div></div>
+ <div class="stage-in"><div class="frame frame-browser"><div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="addr">flow.internal/apps/ugc-mx/workflow</span><a class="full" href="../apps/agent/index.html" target="_blank" rel="noopener">全屏打开 ↗</a></div><div class="viewport" data-vw="1280" data-vh="800" data-shot="../shots/agent.webp?v=38ec5b2e"><iframe src="../apps/agent/index.html" title="AIGC 视频 Agent 工作流" loading="lazy" tabindex="0"></iframe></div></div></div>
 </section>
 <div class="case-body wrap">
- <aside class="try" data-reveal><h2>在复现里可以试试</h2><ol><li>选一个 brief，点「运行」看各节点依次执行</li><li>右侧审批卡片里通过或打回</li><li>看「制作规范」：试听响度反例，拖剪辑节奏和亮度的滑块</li><li>切到「模型评测」按维度排序</li></ol></aside>
  <article class="story">
-  <section data-reveal><h2>为什么做</h2><p>素材供给量是我负责的指标，跟投放一起扛消耗目标。本地团队人手有限，脚本、拍摄、审核排着队；AI 工具每个月冒出来一批，哪个能用在哪一步，没人系统测过。</p></section>
-  <section data-reveal><h2>我做了什么</h2><ul class="ticks"><li>对接投放和拉美本地团队，梳理创意生成、视频制作、质量审核里的痛点，推动 AI 能力选型和方案落地。</li><li>围绕脚本生成、素材检索、视频制作、质量审核和效果复盘，设计多 Agent、RAG 和 Skill 协作流程，把高频创作任务沉淀为可复用模板。</li><li>结合 CTR、UE、CPS、消耗和素材生命周期，分析不同钩子、剧情、视觉和 CTA 的表现，高表现素材结构化沉淀。</li><li>把竞品和我方素材的响度、开口时间、口播占比、切镜、静屏、亮度等技术指标对照，反推成分包、分方向的制作规范，写成剪辑和拍摄同学能直接照做的可视化页面，并接进自动质检。</li><li>测评 16 个生成式 Agent 平台及模型，按角色一致性、可控性、质量、稳定性和成本制定选型策略。</li></ul></section>
-  <section class="results" data-reveal><h2>结果</h2><ul class="nums"><li>内容多样性提升 31%</li><li>核心质量问题由每月 11 个降到 1 个</li><li>AI 视频成本降低 50%，整体制作成本下降 29.5%</li><li>本地制作的 AI 参与占比到 35%</li><li>工作流获公司 AI 产品应用组三等奖</li></ul><p class="fine">数字来自本人简历。</p></section>
-  <section class="era" data-reveal><h2>为什么长这样</h2><ul class="era-tags"><li>2026</li><li>节点式工作流编排</li><li>Skill / RAG / MCP</li><li>IM 审批卡片</li></ul><p>2026 年，Agent、Skill、MCP 已经是日常工具。工作流放在低代码的节点画布上编排，模型按场景路由；人工审核不另做系统，直接走公司 IM 里的审批卡片。复现按这个形态画：画布、审批卡片、制作规范、评测表和素材复盘。</p></section>
-  <section class="about-demo" data-reveal><h2>关于这个复现</h2><p>流程结构按实际工作方式重画；「制作规范」照内部那份规范的结构和阈值重做，产品名换成 A / B 包，示例画面是打了码的关键帧，声音是浏览器现场合成的噪声。平台名称已匿名，评分、素材和投放数字全部是演示数据。上面的结果数字来自本人简历。</p></section>
+  <section data-reveal><h2>为什么做</h2><p>素材供给量是我负责的指标，跟投放一起扛消耗。本地团队人手有限，脚本、拍摄、审核都在排队；AI 工具每个月冒出一批，哪个能用在哪一步，没人系统测过。</p></section>
+  <section data-reveal><h2>我做了什么</h2><ul class="ticks"><li>用 RAG 和 Skill 把参考检索、脚本、审核做成可复用模板，新素材不用每次从零开始。</li><li>评测 16 个视频生成平台和模型，按镜头类型分着用，AI 视频制作成本降了一半。</li><li>对照竞品和我方素材，把响度、开口时间、剪辑节奏写成看图就懂的制作规范，剪辑和拍摄照着做，质检也按它来。</li><li>和投放团队按消耗、点击率、转化成本复盘，把有效的卖点和剪辑节奏写成西语制作指南。</li></ul></section>
+  <section class="about-demo" data-reveal><h2>关于这个复现</h2><p>流程照实际工作方式画。产品和平台都匿名了，评分、成本和投放数字是演示数据，画面打了码。</p></section>
  </article>
+ <aside class="try" data-reveal><h2>可以试试</h2><ol><li>流程会自己跑到「人工审核」，在右侧卡片里通过或打回</li><li>换一个 brief，再点「运行」</li><li>看「制作规范」：试听响度反例，拖剪辑节奏的滑块</li><li>切到「模型评测」，按维度排序</li></ol></aside>
 </div>
 <nav class="pager wrap" aria-label="更多项目">
  <a class="pg prev" href="../work/lci.html"><span>← 上一个</span><strong>素材库与竞品分析平台</strong></a>

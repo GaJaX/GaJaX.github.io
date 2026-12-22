@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>媒体工作流自动化 · Jax</title><meta name="description" content="一批视频要转码、调响度、出字幕、截封面，原来得开四五个软件。我把它们收进一个启动器和一条队列：选预设、拖文件夹、看着跑，哪一步失败就停在哪一步。">
+<title>媒体工作流自动化 · Jax</title><meta name="description" content="一批视频要转码、调响度、出字幕、截封面，原来得开四五个软件。我把它们收进一个启动器：选预设、拖文件夹、等结果。">
 <meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
-<meta property="og:title" content="媒体工作流自动化 · Jax"><meta property="og:description" content="一批视频要转码、调响度、出字幕、截封面，原来得开四五个软件。我把它们收进一个启动器和一条队列：选预设、拖文件夹、看着跑，哪一步失败就停在哪一步。"><meta property="og:type" content="website">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="../en/work/media.html">
+<link rel="canonical" href="https://gajax.github.io/work/media.html"><link rel="alternate" hreflang="zh-CN" href="https://gajax.github.io/work/media.html"><link rel="alternate" hreflang="en" href="https://gajax.github.io/en/work/media.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jax"><meta property="og:url" content="https://gajax.github.io/work/media.html"><meta property="og:title" content="媒体工作流自动化 · Jax"><meta property="og:description" content="一批视频要转码、调响度、出字幕、截封面，原来得开四五个软件。我把它们收进一个启动器：选预设、拖文件夹、等结果。"><meta property="og:image" content="https://gajax.github.io/assets/og.jpg?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=5">
-<script src="../assets/site.js?v=5" defer></script></head>
+<link rel="stylesheet" href="../assets/site.css?v=6">
+<script src="../assets/site.js?v=6" defer></script></head>
 <body class="case"><a class="skip" href="#main">跳到正文</a>
 <header class="bar"><a class="mark" href="../index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
 <nav class="nav" aria-label="主导航"><a href="../index.html#work">作品</a><a href="../contact.html">联系我</a><a href="../notes.html" data-locked>笔记</a><a class="lang" href="../en/work/media.html" lang="en" hreflang="en">EN</a></nav></header>
@@ -16,22 +16,21 @@
  <a class="back" href="../index.html#work">← 全部作品</a>
  <p class="case-num"><span>04</span> / 10</p>
  <h1>媒体工作流自动化</h1>
- <p class="case-line">一批视频要转码、调响度、出字幕、截封面，原来得开四五个软件。我把它们收进一个启动器和一条队列：选预设、拖文件夹、看着跑，哪一步失败就停在哪一步。</p>
- <dl class="case-meta"><div><dt>时间</dt><dd>2025.07 — 2026.02</dd></div><div><dt>角色</dt><dd>产品经理 · 独立开发</dd></div><div><dt>在哪</dt><dd>企业营销团队 · 内部工具</dd></div><div><dt>用到的</dt><dd>FFmpeg · faster-whisper · Python · Task queue · Windows</dd></div></dl>
+ <p class="case-line">一批视频要转码、调响度、出字幕、截封面，原来得开四五个软件。我把它们收进一个启动器：选预设、拖文件夹、等结果。</p>
+ <ul class="gains"><li><b><i>约</i> 35%</b><span>团队周产能提升</span></li><li><b>6–8 <i>小时</i></b><span>人均每周省下</span></li><li><b>1 <i>周</i></b><span>做出首版</span></li></ul>
+ <dl class="case-meta"><div><dt>时间</dt><dd>2025.07 — 2026.02</dd></div><div><dt>角色</dt><dd>设计与开发</dd></div><div><dt>在哪</dt><dd>企业营销团队 · 内部工具</dd></div><div><dt>用到的</dt><dd>Python · FFmpeg · faster-whisper · Windows</dd></div></dl>
 </header>
 <section class="stage stage-window" aria-label="界面复现 · 演示数据">
  <div class="stage-bar wrap"><span class="chip"><i></i>界面复现 · 演示数据</span><span class="stage-hint">可以直接点。</span></div>
- <div class="stage-in"><div class="frame frame-window"><div class="chrome win"><span class="win-title">媒体工作流 · 启动器 v0.3</span><a class="full" href="../apps/media/index.html" target="_blank" rel="noopener">全屏打开 ↗</a><span class="win-ctl" aria-hidden="true"><i>—</i><i>▢</i><i>✕</i></span></div><div class="viewport" data-vw="1280" data-vh="800"><iframe src="../apps/media/index.html" title="媒体工作流自动化" loading="lazy" tabindex="0"></iframe></div></div></div>
+ <div class="stage-in"><div class="frame frame-window"><div class="chrome win"><span class="win-title">媒体工作流 · 启动器 v0.3</span><a class="full" href="../apps/media/index.html" target="_blank" rel="noopener">全屏打开 ↗</a><span class="win-ctl" aria-hidden="true"><i>—</i><i>▢</i><i>✕</i></span></div><div class="viewport" data-vw="1280" data-vh="800" data-shot="../shots/media.webp?v=04a74131"><iframe src="../apps/media/index.html" title="媒体工作流自动化" loading="lazy" tabindex="0"></iframe></div></div></div>
 </section>
 <div class="case-body wrap">
- <aside class="try" data-reveal><h2>在复现里可以试试</h2><ol><li>点「开始队列」看五个阶段依次跑</li><li>有一条会在转写失败，点「只重试这一步」</li><li>打开「预设」改响度目标</li><li>看底部日志实时滚动</li></ol></aside>
  <article class="story">
-  <section data-reveal><h2>为什么做</h2><p>剪辑同学每天重复同样的操作：导出、压缩、改名、跑字幕。出错了也不知道是哪一步，只能整批重来。</p></section>
-  <section data-reveal><h2>我做了什么</h2><ul class="ticks"><li>跟着剪辑同学的实际流程走了一遍，找出转码、字幕识别、音频处理里的重复操作。</li><li>1 周做出首版 MVP：参数预设、任务队列、执行日志、失败定位。</li><li>集成 FFmpeg 和 faster-whisper，统一任务入口，并行处理加状态监控。</li><li>按灰度反馈迭代两轮，加了模板管理、并行队列、文件夹自动处理和监控看板；写了操作 SOP、异常排查文档和后续路线图。</li></ul></section>
-  <section class="results" data-reveal><h2>结果</h2><ul class="nums"><li>灰度期间团队周产能提升约 35%</li><li>人均每周节省 6–8 小时</li></ul><p class="fine">数字来自本人简历。</p></section>
-  <section class="era" data-reveal><h2>为什么长这样</h2><ul class="era-tags"><li>2025 下半年</li><li>Python + FFmpeg + faster-whisper</li><li>Fluent 风格桌面组件</li><li>AI 辅助开发</li></ul><p>2025 年下半年，一个人用 AI 辅助写桌面工具已经很顺手：Python 后端调 FFmpeg 和 faster-whisper，界面用当时国内开发者常用的 Fluent 风格组件，长得像 Windows 11 的设置页。用的人是剪辑同学，所以没有命令行，只有拖文件夹、选预设和点按钮。</p></section>
-  <section class="about-demo" data-reveal><h2>关于这个复现</h2><p>按当时桌面启动器的结构重画，文件名、预设和日志是演示数据；浏览器里不会真的调用 FFmpeg。上面的结果数字来自本人简历。</p></section>
+  <section data-reveal><h2>为什么做</h2><p>剪辑同学每天重复同样的操作，出了错也不知道是哪一步，只能整批重来。</p></section>
+  <section data-reveal><h2>我做了什么</h2><ul class="ticks"><li>1 周做出首版，集成 FFmpeg 和 faster-whisper，转码、转写、字幕和音频处理走一个入口。</li><li>按试用反馈迭代两轮，补上模板、文件夹自动处理和监控看板；哪一步失败，就只重试那一步。</li><li>写了操作 SOP 和排错文档，同事自己就能用。</li></ul></section>
+  <section class="about-demo" data-reveal><h2>关于这个复现</h2><p>照当时桌面启动器的结构重做。文件名和日志是演示数据，浏览器里不会真的跑 FFmpeg。提效数字是灰度试用期间的。</p></section>
  </article>
+ <aside class="try" data-reveal><h2>可以试试</h2><ol><li>队列会自己开始跑，看五个步骤依次完成</li><li>有一条会在转写时失败，点「只重试这一步」</li><li>打开「预设模板」改响度目标</li></ol></aside>
 </div>
 <nav class="pager wrap" aria-label="更多项目">
  <a class="pg prev" href="../work/report.html"><span>← 上一个</span><strong>竞品爆款素材模板报告</strong></a>

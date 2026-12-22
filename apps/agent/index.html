@@ -10,8 +10,8 @@ body{font:13px/1.5 Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;co
 button,select,input{font:inherit;color:inherit}button{cursor:pointer}
 select,input{background:var(--p3);border:1px solid var(--ln2);border-radius:8px;color:var(--ink);outline:0}
 .top{height:52px;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--p2);border-bottom:1px solid var(--ln);flex:none}
-.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#5b54f0,#a855f7);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;flex:none}
-.ttl{position:relative;border-radius:5px;overflow:hidden}.ttl canvas{display:block;width:196px;height:36px;image-rendering:pixelated}
+#kit-badge{left:auto!important;right:12px;transform-origin:100% 100%!important}
+.ttl{display:flex;flex-direction:column;line-height:1.3;white-space:nowrap;flex:none}.ttl b{font-size:14px;color:#fff}.ttl small{font-size:11px;color:var(--mu)}
 .tabs{display:flex;gap:0;margin-left:10px;min-width:0;overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none;border:0;background:none;height:52px;padding:0 10px;color:var(--mu);font-weight:550;border-bottom:2px solid transparent;display:flex;align-items:center;gap:6px}.tabs button:hover{color:var(--ink)}.tabs button.on{color:#fff;border-color:var(--pri)}
 .lockb{font-size:10px;font-weight:600;color:var(--mu);background:var(--p3);border:1px solid var(--ln2);border-radius:4px;padding:0 5px;line-height:16px}
 .sp{flex:1}.who{display:flex;align-items:center;gap:8px;color:var(--ink2)}.av{width:26px;height:26px;border-radius:50%;background:#e8730c;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
@@ -35,19 +35,19 @@ svg.edges path{fill:none;stroke:#45464d;stroke-width:1.6}svg.edges path.go{strok
 .node .d{padding:0 10px 9px;font-size:11px;color:var(--mu);line-height:1.45}
 .node .st{position:absolute;right:-7px;top:-7px;width:18px;height:18px;border-radius:50%;display:none;place-items:center;font-size:10px;color:#fff;font-weight:700}
 .node.run .st{display:grid;background:var(--pri);animation:pulse 1s infinite}.node.done .st{display:grid;background:#1f8f4e}.node.wait .st{display:grid;background:#c98a00}.node.skip{opacity:.35}
-.node .m{display:none;border-top:1px dashed var(--ln2);padding:5px 10px 7px;font:11px ui-monospace,Consolas,monospace;color:var(--ink2)}.node.done .m,.node.wait .m{display:block}
+.node .m{display:none;border-top:1px dashed var(--ln2);padding:5px 10px 7px;font:11px ui-monospace,Consolas,PingFang SC,Microsoft YaHei,monospace;color:var(--ink2)}.node.done .m,.node.wait .m{display:block}
 @keyframes pulse{50%{opacity:.45}}
-.log{position:absolute;left:14px;right:14px;bottom:12px;height:132px;background:#0a0a0c;border:1px solid var(--ln);border-radius:10px;color:#cdd5df;font:11.5px/1.6 ui-monospace,Consolas,monospace;padding:8px 12px;overflow:auto;z-index:3;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.log{position:absolute;left:14px;right:14px;bottom:12px;height:132px;background:#0a0a0c;border:1px solid var(--ln);border-radius:10px;color:#cdd5df;font:11.5px/1.6 ui-monospace,Consolas,PingFang SC,Microsoft YaHei,monospace;padding:8px 12px;overflow:auto;z-index:3;scrollbar-width:thin;scrollbar-color:#333 transparent}
 .log .t{color:#5f6168}.log .g{color:#6ce9a6}.log .y{color:#fec84b}.log .r{color:#fda29b}
 .side{width:340px;flex:none;background:var(--p2);border-left:1px solid var(--ln);display:flex;flex-direction:column;min-height:0}
 .side h3{margin:0;padding:14px 16px 10px;font-size:13px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:8px}
 .sb{flex:1;overflow:auto;padding:14px 16px}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #ffffff0d;font-size:12px}.kv span{color:var(--mu)}.kv b{font-weight:600;text-align:right}
-.code{background:#141517;border:1px solid var(--ln);border-radius:8px;padding:9px 10px;font:11.5px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;color:#c9cad0;margin:8px 0}
+.code{background:#141517;border:1px solid var(--ln);border-radius:8px;padding:9px 10px;font:11.5px/1.6 ui-monospace,Consolas,PingFang SC,Microsoft YaHei,monospace;white-space:pre-wrap;color:#c9cad0;margin:8px 0}
 .chat{background:#141517;border-radius:10px;padding:12px}.msg{display:flex;gap:8px;margin-bottom:10px}.msg .av{width:30px;height:30px;border-radius:8px;background:var(--pri);font-size:11px;flex:none}
 .card{background:var(--p3);border-radius:8px;border:1px solid var(--ln2);overflow:hidden;flex:1}.card .ch{background:#3a2e17;color:#ffcf70;font-weight:700;padding:8px 11px;font-size:12.5px;border-bottom:1px solid #4a3a1c}
 .card .cb{padding:10px 11px;font-size:12px}.thumbs{display:flex;gap:6px;margin:8px 0}.thumbs img{width:54px;height:96px;object-fit:cover;border-radius:6px;image-rendering:pixelated;background:#000}
-.card .cf{display:flex;gap:8px;padding:9px 11px;border-top:1px solid var(--ln2)}
+.card .cf{display:flex;flex-wrap:wrap;gap:8px;padding:9px 11px;border-top:1px solid var(--ln2)}.card .cf .btn{flex:1;justify-content:center;white-space:nowrap}.card .cf select{flex:1 0 100%;min-width:0}
 .muted{color:var(--mu);font-size:12px}
 /* 表格页 */
 .page{flex:1;overflow:auto;padding:20px 24px 40px;scrollbar-width:thin;scrollbar-color:#3a3b40 transparent}
@@ -65,11 +65,11 @@ tbody tr:hover td{background:#ffffff04}
 .res{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.res div{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}.res b{display:block;font-size:22px;letter-spacing:-.02em;color:#fff}.res small{color:var(--mu)}
 .seg{display:inline-flex;background:var(--p3);border-radius:8px;padding:2px}.seg button{border:0;background:none;height:28px;padding:0 12px;border-radius:6px;font-weight:600;color:var(--mu)}.seg button.on{background:#3a3b41;color:#fff}
 .bar1{height:8px;border-radius:4px;background:#2f3035;overflow:hidden;width:120px;display:inline-block;vertical-align:middle;margin-right:8px}.bar1 i{display:block;height:100%;background:var(--pri)}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stg{position:relative;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:14px}.stg .n{font:700 11px ui-monospace,Consolas,monospace;color:#a8a3ff}.stg b{display:block;margin:4px 0 6px}.stg p{margin:0;color:var(--mu);font-size:12px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.stg{position:relative;background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:14px}.stg .n{font:700 11px ui-monospace,Consolas,PingFang SC,Microsoft YaHei,monospace;color:#a8a3ff}.stg b{display:block;margin:4px 0 6px}.stg p{margin:0;color:var(--mu);font-size:12px}
 .stg .s{display:inline-block;margin-top:8px;font-size:11px;border-radius:4px;padding:2px 7px;line-height:1.45}.stg .s.ok{background:var(--okb);color:#6ee7a0}.stg .s.lim{background:var(--warnb);color:#ffd77a}.stg .s.lock{background:#2a2b30;color:#9b9da4}
 .stg.off{border-style:dashed}.stg.off b,.stg.off p{opacity:.6}
 .stg::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:1px;background:var(--ln2)}.stg:nth-child(4n)::after{display:none}
-.clips{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:12px}.clip{background:var(--p3);border-radius:9px;overflow:hidden;cursor:pointer;border:1px solid transparent}.clip:hover{border-color:var(--pri)}.clip img{width:100%;aspect-ratio:9/14;object-fit:cover;display:block;image-rendering:pixelated;background:#000}.clip div{padding:6px 8px 8px;font-size:11px}.clip b{display:block;font:600 11px ui-monospace,Consolas,monospace}.clip small{color:var(--mu)}
+.clips{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:12px}.clip{background:var(--p3);border-radius:9px;overflow:hidden;cursor:pointer;border:1px solid transparent}.clip:hover{border-color:var(--pri)}.clip img{width:100%;aspect-ratio:9/14;object-fit:cover;display:block;image-rendering:pixelated;background:#000}.clip div{padding:6px 8px 8px;font-size:11px}.clip b{display:block;font:600 11px ui-monospace,Consolas,PingFang SC,Microsoft YaHei,monospace}.clip small{color:var(--mu)}
 .q{display:flex;gap:8px;align-items:center}.q input{height:34px;padding:0 12px;flex:1;max-width:420px}
 .ad{display:grid;grid-template-columns:250px 1fr;gap:18px}.ad img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;image-rendering:pixelated;background:#000}
 .ch3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.chc{background:#141517;border:1px solid var(--ln);border-radius:10px;color:#fff;padding:10px 12px}.chc h5{margin:0 0 8px;font-size:12px;color:var(--mu);font-weight:600}.chc .k{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid #ffffff10;font-size:12px}.chc .k b{font-size:15px}
@@ -89,14 +89,14 @@ tbody tr:hover td{background:#ffffff04}
 .blk{background:var(--p2);border:1px solid var(--ln);border-radius:12px;padding:16px 18px;margin-bottom:16px}.blk h3{margin:0 0 4px;font-size:14px;color:#fff}.blk p{margin:0 0 10px;color:var(--mu);font-size:12.5px}
 .lufs svg{width:100%;height:220px;display:block;background:#121315;border-radius:8px}
 .lufs .rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.stat3{display:flex;gap:18px;font:12px ui-monospace,Consolas,monospace;color:var(--ink2);margin-top:8px}.stat3 b{color:#fff}
+.stat3{display:flex;gap:18px;font:12px ui-monospace,Consolas,PingFang SC,Microsoft YaHei,monospace;color:var(--ink2);margin-top:8px}.stat3 b{color:#fff}
 .tl2{position:relative;height:66px;background:#121315;border-radius:8px;margin:6px 0 4px;overflow:hidden}.tl2 .tk{position:absolute;left:0;right:0;height:22px}.tl2 .tk.v{top:8px}.tl2 .tk.a{top:36px}
-.tl2 .sg{position:absolute;top:0;bottom:0;border-radius:4px}.tl2 .tk.v .sg{background:#3b3a7a}.tl2 .tk.a .sg{background:#1f6b45}.tl2 .lab{position:absolute;left:6px;font:10px ui-monospace,Consolas,monospace;color:#9b9da4;z-index:2}
+.tl2 .sg{position:absolute;top:0;bottom:0;border-radius:4px}.tl2 .tk.v .sg{background:#3b3a7a}.tl2 .tk.a .sg{background:#1f6b45}.tl2 .lab{position:absolute;left:6px;font:10px ui-monospace,Consolas,PingFang SC,Microsoft YaHei,monospace;color:#9b9da4;z-index:2}
 .tl2 .red{position:absolute;top:0;bottom:0;width:2px;background:#ff5f5f}
 .syl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.syl button{border:1px solid var(--ln2);background:var(--p3);color:var(--ink2);border-radius:8px;padding:6px 10px;font-size:12px}.syl button.on{border-color:var(--pri);color:#fff;background:var(--pri2)}
-.sylbar{position:relative;height:28px;background:#121315;border-radius:6px;overflow:hidden;margin-top:6px}.sylbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3ccf7e,#2a9d63)}.sylbar i.over{background:linear-gradient(90deg,#f5a524,#ff5f5f)}.sylbar .red{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.85}.sylbar span{position:absolute;right:8px;top:5px;font:11px ui-monospace,Consolas,monospace;color:#fff}
+.sylbar{position:relative;height:28px;background:#121315;border-radius:6px;overflow:hidden;margin-top:6px}.sylbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3ccf7e,#2a9d63)}.sylbar i.over{background:linear-gradient(90deg,#f5a524,#ff5f5f)}.sylbar .red{position:absolute;top:0;bottom:0;width:2px;background:#fff;opacity:.85}.sylbar span{position:absolute;right:8px;top:5px;font:11px ui-monospace,Consolas,PingFang SC,Microsoft YaHei,monospace;color:#fff}
 .es1{font:15px/1.5 Inter,sans-serif;color:#fff;background:#121315;border-radius:8px;padding:10px 12px;margin-top:8px}
-.sl{display:grid;grid-template-columns:130px 1fr 110px;gap:12px;align-items:center;margin:10px 0}.sl label{color:var(--ink2);font-size:12.5px}.sl input{accent-color:var(--pri)}.sl b{font:600 13px ui-monospace,Consolas,monospace;color:#fff;text-align:right}
+.sl{display:grid;grid-template-columns:130px 1fr 110px;gap:12px;align-items:center;margin:10px 0}.sl label{color:var(--ink2);font-size:12.5px}.sl input{accent-color:var(--pri)}.sl b{font:600 13px ui-monospace,Consolas,PingFang SC,Microsoft YaHei,monospace;color:#fff;text-align:right}
 .vd{display:grid;gap:6px;margin-top:10px}.vd div{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;background:#121315;border-radius:8px;padding:8px 10px}.vd div i{font-style:normal;flex:none}
 .bri{display:grid;grid-template-columns:repeat(2,150px) 1fr;gap:14px;align-items:start}.bri figure{margin:0}.bri img{width:150px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;image-rendering:pixelated;display:block;background:#000}.bri figcaption{font-size:11.5px;color:var(--mu);margin-top:4px;text-align:center}
 .phones{display:grid;grid-template-columns:repeat(3,190px);gap:18px}.ph{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;border:3px solid #2c2d32}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;filter:brightness(.8)}
@@ -110,7 +110,7 @@ tbody tr:hover td{background:#ffffff04}
 .gate .ico{width:44px;height:44px;margin:0 auto 12px;border-radius:12px;background:var(--p3);display:grid;place-items:center;font-size:20px}.gate h3{margin:0 0 6px;font-size:16px}.gate p{margin:0 0 4px;color:var(--mu)}
 </style></head>
 <body>
-<div class="top"><div class="logo">fl</div><div class="ttl" title="工作区信息已打码"><canvas id="ttlm" width="33" height="6" aria-label="工作区信息（已打码）"></canvas></div>
+<div class="top"><div class="ttl"><b>素材生产工作流</b><small>已发布 v14</small></div>
 <nav class="tabs" id="tabs"><button data-p="flow" class="on">编排</button><button data-p="spec">制作规范</button><button data-p="eval">模型评测</button><button data-p="review">素材复盘</button><button data-p="dam">DAM 选型</button><button data-p="remix">自动混剪</button><button data-p="perf">素材 × 投放 <span class="lockb">安全起见不让做</span></button></nav>
 <span class="sp"></span><div class="who"><span class="muted">已保存 · 2 分钟前</span><span class="av">J</span></div></div>
 <main>
@@ -127,13 +127,6 @@ tbody tr:hover td{background:#ffffff04}
 (() => {
 const { rng, esc, toast } = KIT, $ = s => document.querySelector(s);
 const F = (a, k) => `../lci/frames/a${String(a).padStart(2, '0')}_${k}.webp`;
-// 顶栏工作区名：画一行占位字，再缩到 1/6 放大显示 = 马赛克。原名不进页面。
-(() => {
-  const big = document.createElement('canvas'); big.width = 198; big.height = 36; const g = big.getContext('2d');
-  g.fillStyle = '#ececef'; g.font = '700 14px Inter, "Microsoft YaHei", sans-serif'; g.fillText('XXXX 素材工作流', 0, 14);
-  g.fillStyle = '#8e9097'; g.font = '11px Inter, "Microsoft YaHei", sans-serif'; g.fillText('工作空间 · XXXXXX / 已发布 vXX', 0, 31);
-  const c = $('#ttlm'), m = c.getContext('2d'); m.fillStyle = '#1c1d20'; m.fillRect(0, 0, c.width, c.height); m.imageSmoothingEnabled = true; m.drawImage(big, 0, 0, c.width, c.height);
-})();
 document.querySelector('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.p)); };
 
 // ---------- 编排：节点画布 ----------
@@ -220,7 +213,7 @@ function select(k) {
   const n = N.find(x => x[0] === k); $('#sh').innerHTML = `<span class="ic" style="background:${n[2]};width:20px;height:20px;border-radius:5px;display:grid;place-items:center;color:#fff;font-size:11px">${n[3]}</span>${n[1]}`;
   if (k === 'human') {
     const b = B(), waiting = $('#n-human').classList.contains('wait');
-    $('#sb').innerHTML = `<p class="muted" style="margin-top:0">审批不另做系统，直接发在团队 IM 群里。</p><div class="chat"><div class="msg"><span class="av">fl</span><div class="card"><div class="ch">【待审批】${esc(b.k)} · 3 条</div><div class="cb">发起：工作流 v14 · 自动质检已过<div class="thumbs">${b.fx.map(a => `<img src="${F(a, 1)}" alt="">`).join('')}</div>审批人：本地审核 · 投放<br><span class="muted">画面已打码</span></div><div class="cf">${waiting ? '<button class="btn ok" id="ap">通过</button><button class="btn bad" id="rj">打回</button><select id="why" style="height:32px;padding:0 8px"><option>理由：口型不自然</option><option>理由：钩子不够狠</option><option>理由：本地说法不对</option></select>' : '<span class="muted">运行到这一步时才能审批</span>'}</div></div></div></div>`;
+    $('#sb').innerHTML = `<p class="muted" style="margin-top:0">审批不另做系统，直接发在团队 IM 群里。</p><div class="chat"><div class="msg"><div class="card"><div class="ch">【待审批】${esc(b.k)} · 3 条</div><div class="cb">发起：工作流 v14 · 自动质检已过<div class="thumbs">${b.fx.map(a => `<img src="${F(a, 1)}" alt="">`).join('')}</div>审批人：本地审核 · 投放<br><span class="muted">画面已打码</span></div><div class="cf">${waiting ? '<button class="btn ok" id="ap">通过</button><button class="btn bad" id="rj">打回</button><select id="why" style="height:32px;padding:0 8px"><option>理由：口型不自然</option><option>理由：钩子不够狠</option><option>理由：本地说法不对</option></select>' : '<span class="muted">运行到这一步时才能审批</span>'}</div></div></div></div>`;
     if (waiting) {
       $('#ap').onclick = () => { set('human', 'done', '已通过 · 2 人'); edge('qa', 'human', 'done'); L('g', '本地审核、投放均已通过'); set('out', 'run'); edge('human', 'out', 'go'); select('out'); timer = setTimeout(() => { set('out', 'done', '3 条入库'); edge('human', 'out', 'done'); L('g', '3 条已写入 DAM 并推送到下周投放排期。本次生成成本 ' + ['¥5.4', '¥9.0', '¥0'][b.route] + '。'); running = false; $('#run').disabled = false; toast('跑完了：3 条入库'); }, 900); };
       $('#rj').onclick = () => { const why = $('#why').value.replace('理由：', ''); set('human', '', '第 1 轮已打回'); L('r', `打回：${why} → 回到「脚本生成」重写，带上审批意见`); ['script', 'board', 'route', 'avatar', 'scene', 'screen', 'edit', 'qa'].forEach(k => { if (!$('#n-' + k).classList.contains('skip')) set(k, ''); }); E.forEach(([a, z]) => { if (a !== 'brief' && a !== 'rag') edge(a, z); }); running = false; select('script'); toast('已打回，意见进了下一轮的提示词'); timer = setTimeout(() => run(2, why), 700); };
@@ -233,6 +226,7 @@ $('#sb').addEventListener('click', e => { if (e.target.closest('.go-spec')) { e.
 nodesEl.onclick = e => { const n = e.target.closest('.node'); if (n) select(n.dataset.k); };
 $('#run').onclick = () => run(); $('#reset').onclick = reset; $('#brief').onchange = reset;
 reset();
+KIT.onSeen(() => { if (!running) run(); }); // 自己跑到「人工审核」，停下来等人点
 
 // ---------- 制作规范：从竞品和我方素材的技术指标反推，给剪辑 / 拍摄同学照着做 ----------
 // 结构照内部的《MX 视频制作技术规范》；包名换成 A / B 包，示例画面用打了码的关键帧，声音是浏览器现场合成的噪声。
