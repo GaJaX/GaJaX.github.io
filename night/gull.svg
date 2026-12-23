@@ -1,0 +1,28 @@
+<svg class="gull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 346" width="470" height="346" aria-hidden="true" focusable="false">
+<polygon fill="#17171c" points="16,314 454,314 454,328 16,328"/>
+<g data-p="bird">
+<polygon data-p="wf1" fill="#4d5059" points="" display="none"/><polygon data-p="wf2" fill="#272831" points="" display="none"/>
+<polygon data-p="leg1" fill="#cfc4bd" points="277,269 294,269 288,306 255,306 243,298 270,293"/><polygon data-p="leg2" fill="#cfc4bd" points="338,269 356,269 355,303 325,303 312,296 336,291"/>
+<polygon data-p="tail1" fill="#272831" points="333,172 383,207 445,291 364,281 318,230"/><polygon data-p="tail2" fill="#4d5059" points="341,178 388,227 425,275 377,263 339,218"/>
+<polygon data-p="body" fill="#b1aeb0" points="270,137 310,141 347,166 389,224 377,257 344,278 288,281 251,268 221,243 216,201"/>
+<polygon data-p="chest" fill="#ddd5ce" points="219,147 274,110 304,145 272,192 270,232 294,280 254,271 217,240 204,194"/>
+<polygon data-p="head" fill="#efdfce" points="197,94 205,67 227,42 263,34 293,43 312,62 320,89 310,115 288,136 264,157 223,154 200,127"/>
+<polygon data-p="shade" fill="#cbbfb8" points="280,39 308,58 320,87 310,115 275,149 245,155 266,118 287,90 293,61"/>
+<polygon data-p="glow" fill="#efbfcf" opacity="0" points="197,94 205,67 227,42 238,88 226,154 200,127"/>
+<polygon data-p="mouth" fill="#7c3038" points=""/>
+<polygon data-p="beakU" fill="#edc087" points="199,90 223,102 211,120 167,125 152,119 160,110 186,97"/><polygon data-p="beakL" fill="#c6805e" points="209,111 215,114 208,121 174,127 155,120 192,118"/>
+<g data-p="eye"><circle cx="228" cy="83" r="9" fill="#d5a278"/><g data-p="pupil"><circle cx="226" cy="84" r="5" fill="#292127"/><circle cx="224.6" cy="82.3" r="1.5" fill="#f8e9db"/></g><polygon data-p="lid" fill="#efdfce" points=""/><polygon data-p="lash" fill="#8d7468" points="" opacity="0"/></g>
+<polygon data-p="w1" fill="#767681" points="294,152 328,159 367,202 394,240 360,239 341,229 314,235 272,221 258,191"/>
+<polygon data-p="w2" fill="#575966" points="328,173 364,205 396,242 359,235 328,219 304,197"/>
+<polygon data-p="w3" fill="#343640" points="366,204 397,240 409,257 383,252 358,238 336,217 359,222"/><polygon data-p="w4" fill="#343640" points="322,227 340,222 383,264 347,255 325,242 311,233"/>
+<polygon data-p="w5" fill="#d6c9c5" points="399,240 409,257 396,254 385,240"/><polygon data-p="w6" fill="#d6c9c5" points="359,251 383,264 369,261 357,254"/>
+</g>
+<g data-p="desk">
+<polygon fill="#292931" points="77,282 282,282 290,294 269,307 78,307"/>
+<polygon data-p="lidBack" fill="#292931" points="29,185 158,185 206,284 77,284"/><polygon data-p="lidFace" fill="#676573" points="31,181 160,181 208,282 79,282"/><polygon data-p="screen" fill="#343641" points="43,190 153,190 193,273 84,273"/>
+<g data-p="code"><polygon fill="#bd879b" points="64,204 82,204 85,209 66,209"/><polygon fill="#615963" points="76,212 124,212 126,217 79,217"/><polygon fill="#bd879b" points="74,223 86,223 89,228 77,228"/><polygon fill="#615963" points="86,231 117,231 120,236 89,236"/><polygon fill="#615963" points="90,240 145,240 147,245 93,245"/></g>
+<polygon fill="#a39ba3" points="78,282 281,282 289,294 86,294"/><polygon fill="#574f5c" points="211,285 255,285 259,289 214,289"/>
+<polygon data-p="key" fill="#efbfcf" opacity="0" points=""/>
+</g>
+<g data-p="fx"></g>
+</svg>

@@ -1,24 +1,55 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>郭冀鑫 Jax</title><meta name="description" content="郭冀鑫（Jax）的个人站：拉美效果广告、AI 视频工作流，和读书时给自己和同学做的工具。">
+<script>(()=>{let m;try{m=localStorage.getItem('port-motion-clean3')}catch{}document.documentElement.dataset.anim=m==='on'||m==='off'?m:matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'on';
+addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(document.documentElement.dataset.anim!=='on')return v.skipTransition();
+const u=window.navigation&&navigation.activation&&navigation.activation.from&&navigation.activation.from.url,m=/work\/([\w-]+)\.html/.exec(u||''),c=m&&document.querySelector('.work-card[data-slug="'+m[1]+'"]');
+if(c){const s=c.querySelector('.wc-shot'),h=c.querySelector('h3');c.classList.add('arrived','settled');s.style.viewTransitionName='shot';h.style.viewTransitionName='case-title';v.finished.finally(()=>{s.style.viewTransitionName=h.style.viewTransitionName=''})}})})()</script>
 <meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
 <link rel="canonical" href="https://gajax.github.io/"><link rel="alternate" hreflang="zh-CN" href="https://gajax.github.io/"><link rel="alternate" hreflang="en" href="https://gajax.github.io/en/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Jax"><meta property="og:url" content="https://gajax.github.io/"><meta property="og:title" content="郭冀鑫 Jax"><meta property="og:description" content="郭冀鑫（Jax）的个人站：拉美效果广告、AI 视频工作流，和读书时给自己和同学做的工具。"><meta property="og:image" content="https://gajax.github.io/assets/og.jpg?v=7"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jax"><meta property="og:url" content="https://gajax.github.io/"><meta property="og:title" content="郭冀鑫 Jax"><meta property="og:description" content="郭冀鑫（Jax）的个人站：拉美效果广告、AI 视频工作流，和读书时给自己和同学做的工具。"><meta property="og:image" content="https://gajax.github.io/assets/og.jpg?v=8"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml"><link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="assets/icon-180.png">
 <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=7">
-<script src="night/night.js?v=7" defer></script>
-<script src="assets/site.js?v=7" defer></script></head>
+<link rel="stylesheet" href="assets/site.css?v=8">
+<script src="night/flock.js?v=8" defer></script><script src="night/night.js?v=8" defer></script><script src="night/gull.js?v=8" defer></script>
+<script src="assets/site.js?v=8" defer></script></head>
 <body class="home"><a class="skip" href="#main">跳到正文</a>
 <header class="bar"><a class="mark" href="index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
 <nav class="nav" aria-label="主导航"><a href="index.html#work">作品</a><a href="contact.html">联系我</a><a href="notes.html" data-locked>笔记</a><a class="lang" href="en/index.html" lang="en" hreflang="en">EN</a></nav></header>
-<div class="port-surface" aria-hidden="true"><div class="chart-plane"><img class="chart-image" src="night/chart.webp?v=7" alt="" width="1650" height="1300" fetchpriority="high"><canvas class="water-light"></canvas></div><div class="port-shade"></div><div class="ripples"></div></div>
+<div class="port-surface" aria-hidden="true"><div class="chart-plane"><img class="chart-image" src="night/chart.webp?v=8" alt="" width="2200" height="1733" fetchpriority="high"><canvas class="water-light"></canvas><img class="chart-land" src="night/land.webp?v=8" alt="" width="2200" height="1733"></div><div class="port-shade"></div><div class="ripples"></div></div>
 <main id="main">
 <section class="hero" id="top" aria-labelledby="hello">
  <div class="hero-in">
   <h1 id="hello"><span class="h-a">Jax</span> <span class="h-b">artificial</span> <span class="h-c">xente</span></h1>
   <p class="hero-sub"><strong>能工智人，100%</strong>人类造物<del>，不是海鸥</del></p>
-  <img class="gull" src="night/afterhours.svg?v=7" width="470" height="346" alt="" decoding="async">
+  <button class="gull-box" type="button" data-gull aria-label="戳一下海鸥"><svg class="gull" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 346" width="470" height="346" aria-hidden="true" focusable="false">
+<polygon fill="#17171c" points="16,314 454,314 454,328 16,328"/>
+<g data-p="bird">
+<polygon data-p="wf1" fill="#4d5059" points="" display="none"/><polygon data-p="wf2" fill="#272831" points="" display="none"/>
+<polygon data-p="leg1" fill="#cfc4bd" points="277,269 294,269 288,306 255,306 243,298 270,293"/><polygon data-p="leg2" fill="#cfc4bd" points="338,269 356,269 355,303 325,303 312,296 336,291"/>
+<polygon data-p="tail1" fill="#272831" points="333,172 383,207 445,291 364,281 318,230"/><polygon data-p="tail2" fill="#4d5059" points="341,178 388,227 425,275 377,263 339,218"/>
+<polygon data-p="body" fill="#b1aeb0" points="270,137 310,141 347,166 389,224 377,257 344,278 288,281 251,268 221,243 216,201"/>
+<polygon data-p="chest" fill="#ddd5ce" points="219,147 274,110 304,145 272,192 270,232 294,280 254,271 217,240 204,194"/>
+<polygon data-p="head" fill="#efdfce" points="197,94 205,67 227,42 263,34 293,43 312,62 320,89 310,115 288,136 264,157 223,154 200,127"/>
+<polygon data-p="shade" fill="#cbbfb8" points="280,39 308,58 320,87 310,115 275,149 245,155 266,118 287,90 293,61"/>
+<polygon data-p="glow" fill="#efbfcf" opacity="0" points="197,94 205,67 227,42 238,88 226,154 200,127"/>
+<polygon data-p="mouth" fill="#7c3038" points=""/>
+<polygon data-p="beakU" fill="#edc087" points="199,90 223,102 211,120 167,125 152,119 160,110 186,97"/><polygon data-p="beakL" fill="#c6805e" points="209,111 215,114 208,121 174,127 155,120 192,118"/>
+<g data-p="eye"><circle cx="228" cy="83" r="9" fill="#d5a278"/><g data-p="pupil"><circle cx="226" cy="84" r="5" fill="#292127"/><circle cx="224.6" cy="82.3" r="1.5" fill="#f8e9db"/></g><polygon data-p="lid" fill="#efdfce" points=""/><polygon data-p="lash" fill="#8d7468" points="" opacity="0"/></g>
+<polygon data-p="w1" fill="#767681" points="294,152 328,159 367,202 394,240 360,239 341,229 314,235 272,221 258,191"/>
+<polygon data-p="w2" fill="#575966" points="328,173 364,205 396,242 359,235 328,219 304,197"/>
+<polygon data-p="w3" fill="#343640" points="366,204 397,240 409,257 383,252 358,238 336,217 359,222"/><polygon data-p="w4" fill="#343640" points="322,227 340,222 383,264 347,255 325,242 311,233"/>
+<polygon data-p="w5" fill="#d6c9c5" points="399,240 409,257 396,254 385,240"/><polygon data-p="w6" fill="#d6c9c5" points="359,251 383,264 369,261 357,254"/>
+</g>
+<g data-p="desk">
+<polygon fill="#292931" points="77,282 282,282 290,294 269,307 78,307"/>
+<polygon data-p="lidBack" fill="#292931" points="29,185 158,185 206,284 77,284"/><polygon data-p="lidFace" fill="#676573" points="31,181 160,181 208,282 79,282"/><polygon data-p="screen" fill="#343641" points="43,190 153,190 193,273 84,273"/>
+<g data-p="code"><polygon fill="#bd879b" points="64,204 82,204 85,209 66,209"/><polygon fill="#615963" points="76,212 124,212 126,217 79,217"/><polygon fill="#bd879b" points="74,223 86,223 89,228 77,228"/><polygon fill="#615963" points="86,231 117,231 120,236 89,236"/><polygon fill="#615963" points="90,240 145,240 147,245 93,245"/></g>
+<polygon fill="#a39ba3" points="78,282 281,282 289,294 86,294"/><polygon fill="#574f5c" points="211,285 255,285 259,289 214,289"/>
+<polygon data-p="key" fill="#efbfcf" opacity="0" points=""/>
+</g>
+<g data-p="fx"></g>
+</svg></button>
  </div>
  <div class="hero-foot"><a class="scroll-cue" href="#work"><span>往下看作品</span><i aria-hidden="true"></i></a></div>
  <div class="night-tools glass" hidden><button data-sound aria-pressed="false" type="button">开启环境声</button><button data-motion aria-pressed="true" type="button">静止地图</button><span class="sound-status" role="status"></span></div>
@@ -32,52 +63,52 @@
 </section>
 <section class="work wrap" id="work" aria-labelledby="work-t">
  <header class="sec-head" data-reveal><h2 id="work-t">做过的东西<sup>10</sup></h2><p>每个项目都能直接点开玩。界面照当时的样子重做，里面的数据是演示的。</p></header>
- <div class="work-group"><h3 class="group-title" data-reveal><span>工作</span><i>05</i></h3><div class="work-list"><article class="work-card" data-reveal data-work data-device="browser">
+ <div class="work-group"><h3 class="group-title" data-reveal><span>工作</span><i>05</i></h3><div class="work-list"><article class="work-card" data-reveal data-work data-slug="lci" data-device="browser">
  <a class="wc-link" href="work/lci.html" aria-label="素材库与竞品分析平台"></a>
  <div class="wc-meta"><span class="wc-num">01</span><span class="wc-year">2026.07 — 至今</span><span class="wc-role">独立开发</span><span class="wc-org">工作项目 · 海外效果广告</span></div>
  <div class="wc-body"><h3>素材库与竞品分析平台</h3><p>团队找素材、看竞品的地方。竞品广告自动抓取，我方素材统一归档，AI 给每条视频打上钩子、剧情、卖点和 CTA 标签，点标签就能跳到对应那一帧。</p><ul class="wc-gains"><li><b>5,000+</b><span>条素材首批跑通</span></li></ul><ul class="wc-tags"><li>VLM</li><li>faster-whisper</li><li>OCR</li><li>FastAPI</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>
  <figure class="wc-shot shot-browser"><img src="shots/lci.webp?v=e406acac" alt="" loading="lazy" decoding="async" width="1440" height="900"></figure>
-</article><article class="work-card" data-reveal data-work data-device="browser">
+</article><article class="work-card" data-reveal data-work data-slug="agent" data-device="browser">
  <a class="wc-link" href="work/agent.html" aria-label="AIGC 视频 Agent 工作流"></a>
  <div class="wc-meta"><span class="wc-num">02</span><span class="wc-year">2026.05 — 至今</span><span class="wc-role">海外运营</span><span class="wc-org">工作项目 · 拉美效果广告</span></div>
  <div class="wc-body"><h3>AIGC 视频 Agent 工作流</h3><p>拉美效果广告每周都要新素材。我把找参考、写脚本、生成、质检、复盘串成一条多 Agent 流程：重复的活交给机器，关键节点由人拍板。</p><ul class="wc-gains"><li><b>−50%</b><span>AI 视频制作成本</span></li><li><b>−29.5%</b><span>整体制作成本</span></li></ul><ul class="wc-tags"><li>Multi-agent</li><li>RAG</li><li>Skill</li><li>ComfyUI</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>
  <figure class="wc-shot shot-browser"><img src="shots/agent.webp?v=38ec5b2e" alt="" loading="lazy" decoding="async" width="1440" height="900"></figure>
-</article><article class="work-card" data-reveal data-work data-device="browser">
+</article><article class="work-card" data-reveal data-work data-slug="report" data-device="browser">
  <a class="wc-link" href="work/report.html" aria-label="竞品爆款素材模板报告"></a>
  <div class="wc-meta"><span class="wc-num">03</span><span class="wc-year">2026.09 — 2026.10</span><span class="wc-role">分析与方法设计</span><span class="wc-org">工作项目 · 竞品素材分析</span></div>
  <div class="wc-body"><h3>竞品爆款素材模板报告</h3><p>创意会上人人都有「爆款感觉」。我拿 2,716 条竞品广告验了一遍，看哪些拍法真能拿到更高曝光，做成一份点开就能看的交互报告。</p><ul class="wc-tags"><li>AI 标签</li><li>技术指标</li><li>跨期验证</li><li>交互报告</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>
  <figure class="wc-shot shot-browser"><img src="shots/report.webp?v=84de5002" alt="" loading="lazy" decoding="async" width="1440" height="900"></figure>
-</article><article class="work-card" data-reveal data-work data-device="window">
+</article><article class="work-card" data-reveal data-work data-slug="media" data-device="window">
  <a class="wc-link" href="work/media.html" aria-label="媒体工作流自动化"></a>
  <div class="wc-meta"><span class="wc-num">04</span><span class="wc-year">2025.07 — 2026.02</span><span class="wc-role">设计与开发</span><span class="wc-org">企业营销团队 · 内部工具</span></div>
  <div class="wc-body"><h3>媒体工作流自动化</h3><p>一批视频要转码、调响度、出字幕、截封面，原来得开四五个软件。我把它们收进一个启动器：选预设、拖文件夹、等结果。</p><ul class="wc-gains"><li><b><i>约</i> 35%</b><span>团队周产能提升</span></li><li><b>6–8 <i>小时</i></b><span>人均每周省下</span></li></ul><ul class="wc-tags"><li>Python</li><li>FFmpeg</li><li>faster-whisper</li><li>Windows</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>
  <figure class="wc-shot shot-window"><img src="shots/media.webp?v=04a74131" alt="" loading="lazy" decoding="async" width="1440" height="900"></figure>
-</article><article class="work-card" data-reveal data-work data-device="browser">
+</article><article class="work-card" data-reveal data-work data-slug="iberia" data-device="browser">
  <a class="wc-link" href="work/iberia.html" aria-label="伊比利亚高校调研库"></a>
  <div class="wc-meta"><span class="wc-num">05</span><span class="wc-year">2025.02 — 2025.10</span><span class="wc-role">国际营销</span><span class="wc-org">Faro Education</span></div>
  <div class="wc-body"><h3>伊比利亚高校调研库</h3><p>公司要做西班牙、葡萄牙的留学业务，得先弄清 170 所学校招什么、要什么、什么时候截止。我把散在官网和 PDF 里的信息抓下来，整理成一个能筛能查的库。</p><ul class="wc-gains"><li><b>170 <i>所</i></b><span>西葡高校入库</span></li><li><b>+21%</b><span>公众号内容点击率</span></li></ul><ul class="wc-tags"><li>Python</li><li>Excel</li><li>MySQL</li><li>Lark / Teams</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>
  <figure class="wc-shot shot-browser"><img src="shots/iberia.webp?v=bfe99c3f" alt="" loading="lazy" decoding="async" width="1440" height="900"></figure>
-</article></div></div><div class="work-group"><h3 class="group-title" data-reveal><span>读书和学联的时候</span><i>05</i></h3><div class="work-list"><article class="work-card" data-reveal data-work data-device="window">
+</article></div></div><div class="work-group"><h3 class="group-title" data-reveal><span>读书和学联的时候</span><i>05</i></h3><div class="work-list"><article class="work-card" data-reveal data-work data-slug="classroom" data-device="window">
  <a class="wc-link" href="work/classroom.html" aria-label="实时课堂 AI 助理"></a>
  <div class="wc-meta"><span class="wc-num">06</span><span class="wc-year">2022.02 — 2026.03</span><span class="wc-role">独立开发</span><span class="wc-org">留学时自己做的</span></div>
  <div class="wc-body"><h3>实时课堂 AI 助理</h3><p>在西班牙上课，低头查一个词，抬头就漏了一句。做了个悬浮字幕：西语原文和中文译文一起滚，专业词按术语表翻，漏了能回听。</p><ul class="wc-gains"><li><b>3 <i>年</i>+</b><span>持续迭代</span></li><li><b>30+</b><span>位同学用过</span></li></ul><ul class="wc-tags"><li>faster-whisper</li><li>GPT-4o mini</li><li>DeepL</li><li>Python</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>
  <figure class="wc-shot shot-window"><img src="shots/classroom.webp?v=e182adf0" alt="" loading="lazy" decoding="async" width="1440" height="900"></figure>
-</article><article class="work-card" data-reveal data-work data-device="browser">
+</article><article class="work-card" data-reveal data-work data-slug="habitake" data-device="browser">
  <a class="wc-link" href="work/habitake.html" aria-label="Habitake 租房信息平台"></a>
  <div class="wc-meta"><span class="wc-num">07</span><span class="wc-year">2024.03 — 2024.06</span><span class="wc-role">产品负责人</span><span class="wc-org">巴利亚多利德 · 5 人团队</span></div>
  <div class="wc-body"><h3>Habitake 租房信息平台</h3><p>在西班牙租房，网站上看不到住过的人怎么说，人在外地也没法看房。我们五个人搭了个租房站：能找房，能请人代看，还能看住客评价。</p><ul class="wc-tags"><li>WordPress</li><li>Elementor</li><li>用户访谈</li><li>竞品分析</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>
  <figure class="wc-shot shot-browser"><img src="shots/habitake.webp?v=5ecb8ae0" alt="" loading="lazy" decoding="async" width="1440" height="900"></figure>
-</article><article class="work-card" data-reveal data-work data-device="browser">
+</article><article class="work-card" data-reveal data-work data-slug="udc-wiki" data-device="browser">
  <a class="wc-link" href="work/udc-wiki.html" aria-label="UDC.wiki 校园学生服务平台"></a>
  <div class="wc-meta"><span class="wc-num">08</span><span class="wc-year">2021.06 — 2023.06</span><span class="wc-role">创始人</span><span class="wc-org">拉科鲁尼亚 · 非营利</span></div>
  <div class="wc-body"><h3>UDC.wiki 校园学生服务平台</h3><p>群里同一个问题能被问一百遍：居留卡怎么约、注册登记要什么、学校邮箱怎么开。UDC.wiki 把答案写成中、西、英三语指南，有人核对，有人更新。</p><ul class="wc-tags"><li>WordPress</li><li>三语内容</li><li>多人复核</li><li>FAQ</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>
  <figure class="wc-shot shot-browser"><img src="shots/udc-wiki.webp?v=2a43aa38" alt="" loading="lazy" decoding="async" width="1440" height="900"></figure>
-</article><article class="work-card" data-reveal data-work data-device="phone">
+</article><article class="work-card" data-reveal data-work data-slug="events" data-device="phone">
  <a class="wc-link" href="work/events.html" aria-label="加利西亚学联活动通"></a>
  <div class="wc-meta"><span class="wc-num">09</span><span class="wc-year">2021.06 — 2023.06</span><span class="wc-role">产品负责人</span><span class="wc-org">微信小程序 · 加利西亚学联</span></div>
  <div class="wc-body"><h3>加利西亚学联活动通</h3><p>活动报名散在微信群、问卷和海报里，签到靠翻截图。活动通把报名、提醒、扫码签到和名单核验放进了一个小程序。</p><ul class="wc-tags"><li>微信小程序</li><li>订阅消息</li><li>扫码签到</li><li>MVP</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>
  <figure class="wc-shot shot-phone"><img src="shots/events.webp?v=cb4f5d04" alt="" loading="lazy" decoding="async" width="780" height="1688"></figure>
-</article><article class="work-card" data-reveal data-work data-device="browser">
+</article><article class="work-card" data-reveal data-work data-slug="relief" data-device="browser">
  <a class="wc-link" href="work/relief.html" aria-label="学联与健康包分发"></a>
  <div class="wc-meta"><span class="wc-num">10</span><span class="wc-year">2020.09 — 2023.09</span><span class="wc-role">学联主席</span><span class="wc-org">拉科鲁尼亚中国学生学者联合会</span></div>
  <div class="wc-body"><h3>学联与健康包分发</h3><p>参与创立拉科鲁尼亚学联并做主席。疫情那几年，大使馆的健康包、新春包要发到每个在读同学手里，从收信息、核名单到送到人手上，6 个批次都是这么走下来的。</p><ul class="wc-gains"><li><b>6 <i>批次</i></b><span>健康包 / 新春包发放</span></li><li><b><i class="w">数十场</i></b><span>线上线下活动</span></li></ul><ul class="wc-tags"><li>组织管理</li><li>名单核验</li><li>物流协调</li><li>社群</li></ul><span class="wc-open">打开看看 <span aria-hidden="true">→</span></span></div>

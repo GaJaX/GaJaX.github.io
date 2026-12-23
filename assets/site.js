@@ -2,25 +2,59 @@
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const en = document.documentElement.lang === 'en';
-const quiet = matchMedia('(prefers-reduced-motion: reduce)');
+const root = document.documentElement, moving = () => root.dataset.anim === 'on'; // 动效档位，见 site.css
 
 // 顶栏：离开首屏后加底
 const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 // 逐块进场：同一批进入视口的按上下顺序错开
-if ('IntersectionObserver' in window && !quiet.matches) {
+if ('IntersectionObserver' in window && moving()) {
   document.body.classList.add('reveal-ready');
   const io = new IntersectionObserver(recs => {
     recs.filter(r => r.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((r, i) => {
       r.target.style.setProperty('--entrance', Math.min(i * 110, 440) + 'ms');
-      r.target.classList.add('arrived'); io.unobserve(r.target);
+      r.target.classList.add('arrived'); io.unobserve(r.target); setTimeout(() => r.target.classList.add('settled'), 1700);
     });
   }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
   $$('[data-reveal]').forEach(el => io.observe(el));
 }
 
-$$('[data-top]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: quiet.matches ? 'auto' : 'smooth' }); }));
+// 从首页点进项目页：被点的那张截图和标题直接变成下一页的界面和大标题（浏览器不支持就是普通跳转）
+addEventListener('pageswap', e => {
+  if (!e.viewTransition) return; if (!moving()) return e.viewTransition.skipTransition();
+  const m = /work\/([\w-]+)\.html/.exec(e.activation?.entry?.url || ''), c = m && $(`.work-card[data-slug="${m[1]}"]`); if (!c) return;
+  const b = c.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return;
+  const s = $('.wc-shot', c), h = $('h3', c); s.style.transform = 'none'; s.style.viewTransitionName = 'shot'; h.style.viewTransitionName = 'case-title';
+  e.viewTransition.finished.finally(() => { s.style.transform = s.style.viewTransitionName = h.style.viewTransitionName = ''; });
+});
+
+// 顶栏高亮块：滑到指针所在的那一项，离开就回到当前页
+const nav = $('.nav');
+if (nav && matchMedia('(hover:hover)').matches) {
+  const ink = document.createElement('span'); ink.className = 'nav-ink'; ink.setAttribute('aria-hidden', 'true'); nav.prepend(ink); nav.classList.add('has-ink');
+  const home = $('a[aria-current=page]', nav);
+  const go = a => { if (!a) { ink.style.opacity = 0; return; } if (ink.style.opacity !== '1') { ink.style.transition = 'opacity .25s'; place(a); ink.offsetWidth; ink.style.transition = ''; } ink.style.opacity = 1; place(a); };
+  const place = a => { ink.style.transform = `translateX(${a.offsetLeft}px)`; ink.style.width = a.offsetWidth + 'px'; };
+  $$('a', nav).forEach(a => { a.addEventListener('pointerenter', () => go(a)); a.addEventListener('focus', () => go(a)); a.addEventListener('blur', () => go(home)); });
+  nav.addEventListener('pointerleave', () => go(home)); go(home); document.fonts?.ready.then(() => home && place(home));
+}
+
+// 作品卡：截图跟着指针轻轻转，松开弹回去
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) $$('.work-card').forEach(card => {
+  const shot = $('.wc-shot', card); let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, raf = 0, last = 0, inside = false;
+  const step = now => {
+    const dt = Math.min(.032, last ? (now - last) / 1000 : .016); last = now;
+    vx += ((tx - x) * 150 - vx * 17) * dt; vy += ((ty - y) * 150 - vy * 17) * dt; x += vx * dt; y += vy * dt;
+    shot.style.transform = `perspective(1400px) rotateY(${(x * 7).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg) translateY(-4px)`;
+    raf = inside || Math.abs(vx) + Math.abs(vy) > .01 ? requestAnimationFrame(step) : 0;
+  };
+  card.addEventListener('pointerenter', () => { if (!moving() || innerWidth <= 1080) return; inside = true; card.classList.add('lean'); x = -.7; y = -.3; vx = vy = last = 0; if (!raf) raf = requestAnimationFrame(step); });
+  card.addEventListener('pointermove', e => { if (!inside) return; const r = card.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; tx = px / r.width * 2 - 1; ty = py / r.height * 2 - 1; card.style.setProperty('--px', px + 'px'); card.style.setProperty('--py', py + 'px'); });
+  card.addEventListener('pointerleave', () => { inside = false; cancelAnimationFrame(raf); raf = 0; card.classList.remove('lean'); shot.style.transform = ''; });
+});
+
+$$('[data-top]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: moving() ? 'smooth' : 'auto' }); }));
 $$('[data-print]').forEach(b => b.addEventListener('click', () => print()));
 
 // 首页一分钟音频
@@ -55,7 +89,7 @@ $$('.viewport').forEach(vp => {
     const w = vp.clientWidth, narrow = w < 620;
     vp.classList.toggle('narrow', narrow);
     if (narrow) return;
-    if (!loaded) { frame.src = src; loaded = true; }
+    if (!loaded) { vp.classList.add('wait'); frame.addEventListener('load', () => setTimeout(() => vp.classList.remove('wait'), 60), { once: true }); frame.src = src; loaded = true; }
     const s = w / W; frame.style.transform = `scale(${s})`; frame.style.width = W + 'px'; frame.style.height = H + 'px';
   };
   new ResizeObserver(fit).observe(vp); fit();
@@ -179,7 +213,7 @@ if (gate) {
       try {
         const html = await unseal(phone);
         store.set('cvGate', {}); try { sessionStorage.setItem(KEY, html); } catch {}
-        show(html); out.scrollIntoView({ behavior: quiet.matches ? 'auto' : 'smooth', block: 'start' });
+        show(html); out.scrollIntoView({ behavior: moving() ? 'smooth' : 'auto', block: 'start' });
       } catch {
         const n = (store.get('cvGate').n || 0) + 1;
         store.set('cvGate', { n, until: n < 2 ? 0 : Date.now() + Math.min(300, 2 ** (n - 1)) * 1000 });

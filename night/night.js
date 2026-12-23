@@ -2,33 +2,37 @@
 'use strict';
 const en=document.documentElement.lang==='en', t=(z,e)=>en?e:z, $=s=>document.querySelector(s);
 const BASE=((document.currentScript&&document.currentScript.src)||location.href).replace(/night\/night\.js.*$/,'');
-const quiet=matchMedia('(prefers-reduced-motion: reduce)'), sound=$('[data-sound]'), motion=$('[data-motion]');
+const quiet=matchMedia('(prefers-reduced-motion: reduce)'), sound=$('[data-sound]'), motion=$('button[data-motion]'), root=document.documentElement;
 const canvas=$('.water-light'), plane=$('.chart-plane'), circles=$('.ripples'), status=$('.sound-status');
 if(!canvas || !sound) return;
 const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const bound=(v,a,b)=>Math.min(b,Math.max(a,v));
-let still=quiet.matches||read('port-motion-clean3')==='off', rect;
+// 开关状态放在 <html data-anim>（on / calm / off），head 里的内联脚本先定好；这里只负责切换
+let still=root.dataset.anim!=='on', rect;
 function measure(){rect=plane.getBoundingClientRect()}
 measure();
 addEventListener('resize',measure,{passive:true});
+const surface=$('.port-surface');let dimmed='';
 const scene=$('.night-tools'); scene.hidden=false;
 let mask, W,H,N,a,b,data,ctx2, nStep=0, stamp=0,nextFrame=0,gauge=0,heavy=0;
 let tier=((navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||4)<=2)?0:1;
 const cadence=()=>tier===1?1000/30:1000/20;
 const wet=new Image();
 wet.onload=()=>{mask=wet;setup();wake();};
-wet.src=BASE+'night/wet.png?v=clean3';
+wet.src=BASE+'night/wet.png?v=tone1';
 function setMotion(){
- document.body.classList.toggle('freeze',still);motion.setAttribute('aria-pressed',String(still));
- motion.textContent=still?t('让水动起来','Move the water'):t('静止地图','Still the water');
- if(still&&nextFrame){cancelAnimationFrame(nextFrame);nextFrame=0;} else wake();
+ still=root.dataset.anim!=='on';
+ document.body.classList.toggle('freeze',still);motion.setAttribute('aria-pressed',String(!still));
+ motion.textContent=still?t('开启动效','Turn motion on'):t('暂停动效','Pause motion');
+ if(still&&nextFrame){cancelAnimationFrame(nextFrame);nextFrame=0;} else {stamp=0;wake();}
 }
 motion.onclick=()=>{
- if(quiet.matches){status.textContent=t('设备设为减少动态效果。','Your device requests reduced motion.');return;}
- still=!still;save('port-motion-clean3',still?'off':'on');setMotion();
+ const v=root.dataset.anim==='on'?'off':'on';
+ root.dataset.anim=v;save('port-motion-clean3',v);status.textContent='';document.dispatchEvent(new CustomEvent('motion'));
 };
-quiet.addEventListener('change',()=>{still=quiet.matches||read('port-motion-clean3')==='off';setMotion();});
+document.addEventListener('motion',setMotion);
+quiet.addEventListener('change',()=>{if(read('port-motion-clean3'))return;root.dataset.anim=quiet.matches?'calm':'on';document.dispatchEvent(new CustomEvent('motion'));});
 const TABLE=2048, sine=Float32Array.from({length:TABLE},(_,i)=>Math.sin(i/TABLE*Math.PI*2)), sm=TABLE-1;
 let fronts=[];
 function setup(){
@@ -53,6 +57,13 @@ function setup(){
   data.phase3[i]=(TABLE*(12.7*nx+18.6*ny+.46*Math.sin(nx*9+ny*9)))|0;
   const rim=4-data.wet[i-1]-data.wet[i+1]-data.wet[i-W]-data.wet[i+W];
   data.shore[i]=rim?14:0;
+ }
+ // 岸线由上层 land.webp 盖住，水光往岸里多画两格，放大后边缘才不会露锯齿
+ data.bleed=[];
+ for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){
+  const i=y*W+x;if(data.wet[i])continue;let best=9,from=-1;
+  for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){const q=i+j*W+k,d=j*j+k*k;if(data.wet[q]&&d<best){best=d;from=q;}}
+  if(from>=0)data.bleed.push(i*4,from*4);
  }
  for(const [x,y] of [[.14,.68],[.39,.79],[.74,.59],[.11,.14]])pulse(x,y,1.25);
 }
@@ -100,13 +111,16 @@ function step(now){
     }
   }
   const light=bound(22+sheen+crest+shore[i]*(.5+lift*.45),0,248), k=i*4;
-  p[k]=bound(12+light*.61,0,255);p[k+1]=bound(59+light*.83,0,255);p[k+2]=bound(114+light*.65,0,255);p[k+3]=bound(55+light*.92+28*a2,0,230);
+  // 只用灰：亮部是很淡的冷灰，暗部完全透明，露出下面的深浅层次
+  p[k]=bound(120+light*.42,0,255);p[k+1]=bound(120+light*.43,0,255);p[k+2]=bound(128+light*.44,0,255);p[k+3]=bound((light-26)*.62,0,190);
  }
+ for(let e=data.bleed,q=0;q<e.length;q+=2){const i=e[q],j=e[q+1];p[i]=p[j];p[i+1]=p[j+1];p[i+2]=p[j+2];p[i+3]=p[j+3];}
  [a,b]=[b,a];ctx2.putImageData(frame,0,0);
 }
 function tick(now){
  nextFrame=0;
  if(still||document.hidden||!data)return;
+ if(window.scrollY>innerHeight*1.15){stamp=0;wake();return;} // 滚过首屏，水面已被盖住，不用算
  if(!stamp||now-stamp>=cadence()-2){
   const dt=stamp?now-stamp:cadence();stamp=now;
   const start=performance.now();
@@ -120,12 +134,14 @@ function tick(now){
 }
 function wake(){if(!nextFrame&&!still&&data&&!document.hidden)nextFrame=requestAnimationFrame(tick);}
 setMotion();
-let ac,master,windGain,windPan,windSource,buffers={}, enabled=false,wanted=read('port-sound-clean3')!=='off',launch=0,gullTimer,surf=0,scrollT=0,
- lastY=window.scrollY, lastScroll=performance.now(), windStop=0, gustPending=0,pendingTap=null,summer=0;
-const leaders=['gull1','gull4','gull5','gull10'];
-const replies=['gull6','gull7','gull8','gull9','gull11'];
-const boot=performance.now(), mix=.39, clips=[...leaders,...replies,'gull0','gull2','sea0','sea1','sea2','wind'];
+let ac,master,windGain,windPan,windSource,buffers={}, enabled=false,wanted=read('port-sound-clean3')!=='off',launch=0,surf=0,scrollT=0,
+ lastY=window.scrollY, lastScroll=performance.now(), windStop=0, gustPending=0,pendingTap=null;
+// 海鸥声在 flock.js（独立的一条总线）；这里只管海浪、风和开关
+const boot=performance.now(), mix=.39, clips=['sea0','sea1','sea2','wind'], flock=window.Flock;
+const fade=(v,tc)=>{if(!ac)return;master.gain.setTargetAtTime(v*mix,ac.currentTime,tc);flock.level(v,tc)};
 const fetches={};
+// 系统关了动画的人看到的是安静版，告诉他去哪开，只说一次
+if(root.dataset.anim==='calm'&&!read('port-motion-hint')){setTimeout(()=>{if(root.dataset.anim!=='calm')return;status.textContent=t('你的系统关了动画效果，点「开启动效」看完整版','Animations are off on your system. Turn motion on here.');setTimeout(()=>{if(root.dataset.anim==='calm')status.textContent='';save('port-motion-hint','1');},9000);},1800);}
 function drawSound(){
  sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?t('关掉环境声','Turn sound off'):t('开启环境声','Turn sound on');
 }
@@ -143,6 +159,7 @@ async function openAudio(manual=false){
   const compressor=ac.createDynamicsCompressor();compressor.threshold.value=-19;compressor.knee.value=15;
   master.connect(compressor);compressor.connect(ac.destination);
   windGain=ac.createGain();windGain.gain.value=0;windPan=ac.createStereoPanner();windGain.connect(windPan).connect(master);
+  flock.attach(ac);
  }
  const token=++launch;
  try{
@@ -150,21 +167,22 @@ async function openAudio(manual=false){
    if(token!==launch||ac.state!=='running'||!wanted||document.hidden)return;
    if(!enabled){
     enabled=true;drawSound();status.textContent='';
-    master.gain.setTargetAtTime($('.feature audio')?.paused===false?0:mix,ac.currentTime,.18);
-    const first=ready('gull1');
-    [...replies,...leaders.slice(1)].forEach(ready);
-    setTimeout(()=>clips.filter(s=>!s.startsWith('gull')||['gull0','gull2'].includes(s)).forEach(ready),650);
-    if(!(await first)&&token===launch){await ready('gull4');if(!buffers.gull4)status.textContent=t('海鸥采样暂时无法载入。','The gull recording did not load.');}
+    fade($('.feature audio')?.paused===false?0:1,.18);
+    openedAt=performance.now();
+    setTimeout(()=>clips.forEach(ready),1200);
+    if(!(await flock.load())&&token===launch)status.textContent=t('海鸥的录音没载下来，刷新再试。','The gull recordings did not load. Try refreshing.');
     if(token!==launch||!enabled)return;
-    chorus(true);
+    // 首屏那只在的话由它先开口，远处再接；不在就远处自己起头
+    flock.start(1.1);
+    document.dispatchEvent(new CustomEvent('flock-ready'));
     if(pendingTap&&performance.now()-pendingTap.ts<900&&performance.now()-boot>2200)waveSound(pendingTap.x,true);
     pendingTap=null;
    }
  }catch{if(manual)status.textContent=t('没能开启声音，请再点一下。','Audio didn’t start. Please tap again.');}
 }
 function stopAudio(retry=false){
- enabled=false;launch++;drawSound();clearTimeout(gullTimer);clearTimeout(windStop);
- if(ac){master.gain.setTargetAtTime(0,ac.currentTime,.04);windGain.gain.setTargetAtTime(0,ac.currentTime,.08);}
+ enabled=false;launch++;drawSound();clearTimeout(windStop);flock.stop();
+ if(ac){fade(0,.06);windGain.gain.setTargetAtTime(0,ac.currentTime,.08);}
  if(!retry)pendingTap=null;
 }
 function play(name,pan,level,wait=0,pitch=1){
@@ -178,23 +196,7 @@ function play(name,pan,level,wait=0,pitch=1){
  src.onended=()=>{src.disconnect();filter.disconnect();vol.disconnect();st.disconnect();};
  src.start(ac.currentTime+wait);
 }
-let openedAt=-Infinity, lastReply=-1;
-function chorus(first=false){
- if(!enabled)return;
- const dir=first?-.28:(Math.random()-.5)*1.38, k=summer++%leaders.length;
- const name=leaders[k], lead=buffers[name]?name:(buffers.gull1?'gull1':'gull4');
- if(first)openedAt=performance.now();
- play(lead,dir,first?.19:.14,.052,.975+Math.random()*.06);
- // Borrow the timing of a group: a recognizable leader, two related
- // directions answering, occasional longer call farther from the listener.
- for(let i=0;i<(first?2:(Math.random()<.7?3:2));i++){
-   const ix=(lastReply+1+Math.floor(Math.random()*(replies.length-1)))%replies.length;
-   lastReply=ix;
-   play(replies[ix],dir+(i%2===0?.19:-.21),.083-i*.013,.55+.43*i+Math.random()*.16,.95+Math.random()*.09);
- }
- if(!first&&k%2===0)play(k===0?'gull0':'gull2',-dir*.78,.036,2.3,.95);
- gullTimer=setTimeout(chorus, (first?4750:5300)+Math.random()*3900);
-}
+let openedAt=-Infinity;
 let lastTap=-1000;
 function waveSound(x,explicit=false){
  if(!enabled||(!explicit&&performance.now()-openedAt<1550)||performance.now()-lastTap<190)return;
@@ -243,14 +245,14 @@ addEventListener('scroll',()=>{
  const y=window.scrollY, now=performance.now(), dy=y-lastY, diff=bound(now-lastScroll,12,120);lastY=y;lastScroll=now;
  gustPending=Math.max(gustPending,bound(Math.abs(dy)/diff*.64,0,.92));
  if(scrollT)return;
- scrollT=requestAnimationFrame(()=>{scrollT=0;document.body.style.setProperty('--reading',bound((window.scrollY/innerHeight-.50)*1.85,0,.99).toFixed(3));gust(gustPending,Math.sign(dy));gustPending=0;});
+ scrollT=requestAnimationFrame(()=>{scrollT=0;const dim=bound((window.scrollY/innerHeight-.50)*1.85,0,.99).toFixed(2);if(dim!==dimmed)surface.style.setProperty('--reading',dimmed=dim);gust(gustPending,Math.sign(dy));gustPending=0;});
 },{passive:true});
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){if(nextFrame)cancelAnimationFrame(nextFrame);nextFrame=0;stopAudio(true);if(ac&&ac.state==='running')ac.suspend().catch(()=>{});}
  else {stamp=0;wake();if(wanted&&activated)openAudio();}
 });
 const recorded=$('.feature audio');
-for(const evt of ['play','pause','ended'])recorded?.addEventListener(evt,()=>{if(ac&&enabled)master.gain.setTargetAtTime(recorded.paused?mix:0,ac.currentTime,.22)});
+for(const evt of ['play','pause','ended'])recorded?.addEventListener(evt,()=>{if(ac&&enabled)fade(recorded.paused?1:0,.22)});
 drawSound();
 // Browsers which already allow autoplay can start without an interaction. Otherwise a trusted click unlocks audio.
 if(wanted&&!document.hidden){
