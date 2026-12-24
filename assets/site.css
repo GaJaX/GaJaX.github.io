@@ -520,3 +520,51 @@ html[data-anim=calm] .night-tools [data-motion]{box-shadow:inset 0 0 0 1px #efbf
 
 /* ---------- 中文小标签：不用等宽，字号略大、字距收一点 ---------- */
 :lang(zh-CN):is(.kicker,.facts dt,.case-meta dt,.try h2,.story h2,.group-title,.chip,.pg span,.cv-sec>h2,.field>span:first-child){font-family:var(--sans);font-size:13px;letter-spacing:.06em}
+
+/* ---------- 12-24：主次两档、流程图、工具页、三种语言 ---------- */
+:lang(es) .intro-lead{letter-spacing:-.035em}
+:lang(es) .prose blockquote{font:italic 400 26px/1.45 var(--serif)}
+.intro-plain{margin:30px 0 0;max-width:40em;font-size:17px;line-height:1.75;color:var(--ink2);text-wrap:pretty}
+.wc-tags .live{border-color:#efbfcf66;background:#efbfcf17;color:var(--blush);font-family:var(--sans);font-weight:550}
+.work-group.more{margin-top:72px}.work-group.more .group-title{padding-left:0}
+.mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mini-card{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:border-color .3s,background .3s}
+.mini-card:hover{border-color:#efbfcf55;background:var(--card)}
+.mc-shot{margin:0;overflow:hidden;background:#0b0b0e;border-bottom:1px solid var(--line)}
+.mc-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left;filter:brightness(.78) saturate(.9);transition:filter .4s,scale .8s var(--ease)}
+.mini-card[data-device=phone] .mc-shot img{object-position:50% 8%}
+.mini-card:hover .mc-shot img,.mini-card:focus-within .mc-shot img{filter:none;scale:1.03}
+.mc-body{display:flex;flex-direction:column;flex:1;padding:16px 16px 15px}
+.mc-body h3{margin:0;font:600 17px/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.mc-body p{margin:7px 0 14px;font-size:13.5px;line-height:1.6;color:var(--ink2)}
+.mc-meta{margin-top:auto;font-size:12px;line-height:1.5;color:var(--mute)}
+.desk{grid-template-columns:1fr}
+
+.flow{--me:var(--blush);--ai:var(--amber);--sys:var(--sea2);padding:clamp(48px,7vh,72px) 0 0}
+.flow h2{margin:0 0 26px;font:600 24px/1.3 var(--sans);letter-spacing:-.03em;color:var(--ink)}
+.flow ol{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 18px;margin:0;padding:0;list-style:none}
+.flow ol::before{content:"";position:absolute;left:0;right:0;top:15px;height:1px;background:var(--line2)}
+.flow li{position:relative;font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.flow li i{position:relative;display:inline-grid;place-items:center;min-width:48px;height:30px;margin-bottom:14px;padding:0 12px;border-radius:999px;background:var(--bg);border:1px solid;font:600 12.5px/1 var(--sans)}
+.flow li span{display:block;padding-right:6px}
+.by-me i{color:var(--me)}.by-ai i{color:var(--ai)}.by-sys i{color:var(--sys)}
+
+.case-tool .case-head{padding:clamp(24px,4vh,44px) 0 26px}.case-tool .case-head h1{font-size:clamp(40px,5.4vw,76px)}
+.case-tool .case-line{margin-top:18px}.case-tool .case-meta{margin-top:56px}
+.prose .btn{display:inline-grid;place-items:center;text-decoration:none}
+.app-shows{width:100%;padding:26px 0 0}
+.app-shows>h2{margin:0;font:600 clamp(30px,3.6vw,46px)/1.15 var(--sans);letter-spacing:-.045em;color:var(--ink)}
+.app-shows>.app-show+h2{margin-top:clamp(64px,10vh,96px)}
+.app-text p{color:var(--ink2);line-height:1.75;margin:0 0 18px}
+.case-apps .stage-in>:first-child{view-transition-name:none}
+
+@media (max-width:1080px){.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow ol{grid-template-columns:1fr;gap:16px}.flow ol::before{left:26px;right:auto;top:14px;bottom:14px;width:1px;height:auto}
+ .flow li{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center}.flow li i{justify-self:start;margin:0;min-width:54px}}
+@media (max-width:760px){
+ .mini-grid{grid-template-columns:1fr;gap:10px}.work-group.more{margin-top:52px}
+ .mini-card{flex-direction:row}.mc-shot{flex:0 0 32%;border-bottom:0;border-right:1px solid var(--line)}.mc-shot img{height:100%;aspect-ratio:auto}
+ .mc-body{padding:13px 14px}.mc-body p{margin:4px 0 8px}.mc-body h3{font-size:16px}
+ .intro-plain{font-size:16px}
+}
+:lang(es) .nav a{padding:0 12px}@media (max-width:760px){:lang(es) .nav a{padding:0 8px}}

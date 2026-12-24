@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>广告体检 · Jax</title><meta name="description" content="拖一条竖版广告进来，当场告诉你：几秒才开口，声音够不够响，剪得够不够快，按钮会不会被平台挡住。">
+<script>(()=>{let m;try{m=localStorage.getItem('port-motion-clean3')}catch{}document.documentElement.dataset.anim=m==='on'||m==='off'?m:matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'on';
+addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(document.documentElement.dataset.anim!=='on')return v.skipTransition();
+const u=window.navigation&&navigation.activation&&navigation.activation.from&&navigation.activation.from.url,m=/work\/([\w-]+)\.html/.exec(u||''),c=m&&document.querySelector('[data-slug="'+m[1]+'"]'),b=c&&c.getBoundingClientRect();
+if(c&&b.bottom>0&&b.top<innerHeight){const s=c.querySelector('.wc-shot,.mc-shot'),h=c.querySelector('h3');c.classList.add('arrived','settled');s.style.viewTransitionName='shot';h.style.viewTransitionName='case-title';v.finished.finally(()=>{s.style.viewTransitionName=h.style.viewTransitionName=''})}})})()</script>
+<meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://gajax.github.io/work/adcheck.html"><link rel="alternate" hreflang="zh-CN" href="https://gajax.github.io/work/adcheck.html"><link rel="alternate" hreflang="en" href="https://gajax.github.io/en/work/adcheck.html"><link rel="alternate" hreflang="es" href="https://gajax.github.io/es/work/adcheck.html"><link rel="alternate" hreflang="x-default" href="https://gajax.github.io/work/adcheck.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jax"><meta property="og:url" content="https://gajax.github.io/work/adcheck.html"><meta property="og:title" content="广告体检 · Jax"><meta property="og:description" content="拖一条竖版广告进来，当场告诉你：几秒才开口，声音够不够响，剪得够不够快，按钮会不会被平台挡住。"><meta property="og:image" content="https://gajax.github.io/assets/og.jpg?v=11"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="icon" href="../assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=11">
+<link rel="stylesheet" href="../apps/adcheck/adcheck.css?v=11"><script type="module" src="../apps/adcheck/adcheck.js?v=11"></script>
+<script src="../assets/site.js?v=11" defer></script></head>
+<body class="case case-tool"><a class="skip" href="#main">跳到正文</a>
+<header class="bar"><a class="mark" href="../index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
+<nav class="nav" aria-label="主导航"><a href="../index.html#work">作品</a><a href="../contact.html">联系我</a><a class="lang" href="../en/work/adcheck.html" lang="en" hreflang="en">EN</a><a class="lang" href="../es/work/adcheck.html" lang="es" hreflang="es">ES</a></nav></header>
+<main id="main" class="case-main">
+<header class="case-head wrap" id="top">
+ <a class="back" href="../index.html#p-adcheck" data-back>← 全部作品</a>
+ <p class="case-num"><span>03</span> / 12</p>
+ <h1>广告体检</h1>
+ <p class="case-line">拖一条竖版广告进来，当场告诉你：几秒才开口，声音够不够响，剪得够不够快，按钮会不会被平台挡住。</p>
+ 
+</header>
+<section class="stage stage-tool" aria-label="真能用 · 视频不上传">
+ <div class="stage-bar wrap"><span class="chip live"><i></i>真能用 · 视频不上传</span><span class="stage-hint">把你的视频拖进来就行。</span></div>
+ <div class="stage-in"><div class="ac" data-adcheck><noscript>这个工具要开着 JavaScript 才能用。</noscript></div></div>
+</section>
+<section class="flow wrap" data-reveal aria-labelledby="flow-t"><h2 id="flow-t">怎么运转</h2><ol style="--n:5"><li class="by-me"><i>人</i><span>拖一条视频进来</span></li><li class="by-sys"><i>程序</i><span>拆出每一帧和声音</span></li><li class="by-ai"><i>AI</i><span>找出第几秒开口</span></li><li class="by-sys"><i>程序</i><span>量响度、数镜头，对平台要求</span></li><li class="by-me"><i>人</i><span>看安全区，决定改不改</span></li></ol></section>
+<div class="case-body wrap">
+ <article class="story">
+  <section data-reveal><h2>为什么做</h2><p>素材被打回来，常常是同样几个毛病：开口太晚，声音太小，按钮被平台盖住。这些不用等人审，机器几秒就看得出来。</p></section>
+  <section data-reveal><h2>我做了什么</h2><ul class="ticks"><li>把制作规范里能量出来的部分做成工具：开口、黑屏、响度、破音、剪辑节奏、画幅和文件。</li><li>量不准的不装懂：字幕和按钮有没有被挡，标出安全区，让人自己看。</li><li>不光挑毛病，还给改法：点一行跳到那一秒，先试听改后的音量，再一键复制修复命令。</li><li>可以一次拖一批，导出表格。响度和 ffmpeg 对过，结果一致。</li></ul></section>
+  <section class="about-demo" data-reveal><h2>关于这个工具</h2><p>平台要求来自 TikTok、Meta、Google 的官方说明，2026 年 12 月核对。−14 LUFS 和剪辑节奏是行业经验值，不是平台规定；TikTok 的安全区官方只给模板，这里是近似。代码用 AI 编程工具写。「薯条险」是虚构的。</p></section>
+ </article>
+ <aside class="try" data-reveal><h2>可以试试</h2><ol><li>先看有毛病的那条，再切到「改好的」</li><li>点任意一行，跳到出问题的那一秒</li><li>点「试听改后的音量」</li><li>把你自己的广告拖进来</li></ol></aside>
+</div><div class="wrap"><dl class="case-meta"><div><dt>时间</dt><dd>2026.12</dd></div><div><dt>角色</dt><dd>独立开发</dd></div><div><dt>在哪</dt><dd>公开工具 · 直接能用</dd></div><div><dt>用到的</dt><dd>WebCodecs · EBU R128 · Silero VAD · JavaScript</dd></div></dl></div>
+<nav class="pager wrap" aria-label="更多项目">
+ <a class="pg prev" href="../work/agent.html"><span>← 上一个</span><strong>AIGC 视频 Agent 工作流</strong></a>
+ <a class="pg next" href="../work/soundatlas.html"><span>下一个 →</span><strong>声境</strong></a>
+</nav>
+</main><footer class="foot"><div class="foot-in"><span class="foot-name">Jax <i>/</i> 郭冀鑫</span><span class="foot-links"><a href="../night/credits.html">地图 © OpenStreetMap 贡献者 · 采样来源</a><a href="https://github.com/GaJaX" rel="me">GitHub</a><a href="#top" data-top>回到顶部 ↑</a></span></div></footer></body></html>

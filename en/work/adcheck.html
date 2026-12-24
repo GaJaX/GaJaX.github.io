@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad check-up · Jax</title><meta name="description" content="Drop in a vertical ad and find out on the spot: how long until someone speaks, whether it’s loud enough, whether it moves fast enough, and whether the platform will cover your button.">
+<script>(()=>{let m;try{m=localStorage.getItem('port-motion-clean3')}catch{}document.documentElement.dataset.anim=m==='on'||m==='off'?m:matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'on';
+addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(document.documentElement.dataset.anim!=='on')return v.skipTransition();
+const u=window.navigation&&navigation.activation&&navigation.activation.from&&navigation.activation.from.url,m=/work\/([\w-]+)\.html/.exec(u||''),c=m&&document.querySelector('[data-slug="'+m[1]+'"]'),b=c&&c.getBoundingClientRect();
+if(c&&b.bottom>0&&b.top<innerHeight){const s=c.querySelector('.wc-shot,.mc-shot'),h=c.querySelector('h3');c.classList.add('arrived','settled');s.style.viewTransitionName='shot';h.style.viewTransitionName='case-title';v.finished.finally(()=>{s.style.viewTransitionName=h.style.viewTransitionName=''})}})})()</script>
+<meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://gajax.github.io/en/work/adcheck.html"><link rel="alternate" hreflang="zh-CN" href="https://gajax.github.io/work/adcheck.html"><link rel="alternate" hreflang="en" href="https://gajax.github.io/en/work/adcheck.html"><link rel="alternate" hreflang="es" href="https://gajax.github.io/es/work/adcheck.html"><link rel="alternate" hreflang="x-default" href="https://gajax.github.io/work/adcheck.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jax"><meta property="og:url" content="https://gajax.github.io/en/work/adcheck.html"><meta property="og:title" content="Ad check-up · Jax"><meta property="og:description" content="Drop in a vertical ad and find out on the spot: how long until someone speaks, whether it’s loud enough, whether it moves fast enough, and whether the platform will cover your button."><meta property="og:image" content="https://gajax.github.io/assets/og.jpg?v=11"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=11">
+<link rel="stylesheet" href="../../apps/adcheck/adcheck.css?v=11"><script type="module" src="../../apps/adcheck/adcheck.js?v=11"></script>
+<script src="../../assets/site.js?v=11" defer></script></head>
+<body class="case case-tool"><a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="mark" href="../../en/index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
+<nav class="nav" aria-label="Main"><a href="../../en/index.html#work">Work</a><a href="../../en/contact.html">Contact</a><a class="lang" href="../../work/adcheck.html" lang="zh-CN" hreflang="zh-CN">中文</a><a class="lang" href="../../es/work/adcheck.html" lang="es" hreflang="es">ES</a></nav></header>
+<main id="main" class="case-main">
+<header class="case-head wrap" id="top">
+ <a class="back" href="../../en/index.html#p-adcheck" data-back>← All work</a>
+ <p class="case-num"><span>03</span> / 12</p>
+ <h1>Ad check-up</h1>
+ <p class="case-line">Drop in a vertical ad and find out on the spot: how long until someone speaks, whether it’s loud enough, whether it moves fast enough, and whether the platform will cover your button.</p>
+ 
+</header>
+<section class="stage stage-tool" aria-label="The real tool · nothing is uploaded">
+ <div class="stage-bar wrap"><span class="chip live"><i></i>The real tool · nothing is uploaded</span><span class="stage-hint">Drop your own video in.</span></div>
+ <div class="stage-in"><div class="ac" data-adcheck><noscript>This tool needs JavaScript.</noscript></div></div>
+</section>
+<section class="flow wrap" data-reveal aria-labelledby="flow-t"><h2 id="flow-t">How it runs</h2><ol style="--n:5"><li class="by-me"><i>Person</i><span>Drop in a video</span></li><li class="by-sys"><i>Code</i><span>Split it into frames and sound</span></li><li class="by-ai"><i>AI</i><span>Find when someone first speaks</span></li><li class="by-sys"><i>Code</i><span>Measure loudness and cuts, compare with platform rules</span></li><li class="by-me"><i>Person</i><span>Look at the safe zone and decide</span></li></ol></section>
+<div class="case-body wrap">
+ <article class="story">
+  <section data-reveal><h2>Why</h2><p>Ads often get sent back for the same few reasons: it takes too long to speak, it’s too quiet, the platform covers the button. Nobody should have to wait for a reviewer to hear that.</p></section>
+  <section data-reveal><h2>What I did</h2><ul class="ticks"><li>Turned the measurable half of a production guide into a tool: first words, black openings, loudness, clipping, pacing, frame and file.</li><li>It doesn’t pretend to know what it can’t measure. For captions and buttons it draws the safe zone and leaves the call to you.</li><li>It fixes as well as finds: click a line to jump to that second, listen to the corrected volume, then copy the command that does it.</li><li>Takes a whole batch and exports a table. Loudness was checked against ffmpeg and matches.</li></ul></section>
+  <section class="about-demo" data-reveal><h2>About this tool</h2><p>Platform requirements come from TikTok’s, Meta’s and Google’s own pages, checked in December 2026. −14 LUFS and the pacing limits are rules of thumb, not platform rules, and TikTok only publishes its safe zone as a template, so that one is approximate. Written with AI coding tools. The fries insurance is fictional.</p></section>
+ </article>
+ <aside class="try" data-reveal><h2>Things to try</h2><ol><li>Look at the one with problems, then switch to the fixed one</li><li>Click any line to jump to the second it happens</li><li>Press “Hear it fixed”</li><li>Drop in an ad of your own</li></ol></aside>
+</div><div class="wrap"><dl class="case-meta"><div><dt>When</dt><dd>Dec 2026</dd></div><div><dt>Role</dt><dd>Solo developer</dd></div><div><dt>Where</dt><dd>Free tool · works right here</dd></div><div><dt>Tools</dt><dd>WebCodecs · EBU R128 · Silero VAD · JavaScript</dd></div></dl></div>
+<nav class="pager wrap" aria-label="More projects">
+ <a class="pg prev" href="../../en/work/agent.html"><span>← Previous</span><strong>AI video agent workflow</strong></a>
+ <a class="pg next" href="../../en/work/soundatlas.html"><span>Next →</span><strong>SoundAtlas</strong></a>
+</nav>
+</main><footer class="foot"><div class="foot-in"><span class="foot-name">Jax <i>/</i> Jixin Guo</span><span class="foot-links"><a href="../../night/credits.html">Map © OpenStreetMap contributors · sound credits</a><a href="https://github.com/GaJaX" rel="me">GitHub</a><a href="#top" data-top>Back to top ↑</a></span></div></footer></body></html>

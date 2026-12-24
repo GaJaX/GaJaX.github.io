@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const en=document.documentElement.lang==='en', t=(z,e)=>en?e:z, $=s=>document.querySelector(s);
+const LG=document.documentElement.lang.slice(0,2), t=(z,e,s)=>LG==='zh'?z:LG==='es'?s:e, $=s=>document.querySelector(s);
 const BASE=((document.currentScript&&document.currentScript.src)||location.href).replace(/night\/night\.js.*$/,'');
 const quiet=matchMedia('(prefers-reduced-motion: reduce)'), sound=$('[data-sound]'), motion=$('button[data-motion]'), root=document.documentElement;
 const canvas=$('.water-light'), plane=$('.chart-plane'), circles=$('.ripples'), status=$('.sound-status');
@@ -24,7 +24,7 @@ wet.src=BASE+'night/wet.png?v=tone1';
 function setMotion(){
  still=root.dataset.anim!=='on';
  document.body.classList.toggle('freeze',still);motion.setAttribute('aria-pressed',String(!still));
- motion.textContent=still?t('开启动效','Turn motion on'):t('暂停动效','Pause motion');
+ motion.textContent=still?t('开启动效','Turn motion on','Activar movimiento'):t('暂停动效','Pause motion','Pausar movimiento');
  if(still&&nextFrame){cancelAnimationFrame(nextFrame);nextFrame=0;} else {stamp=0;wake();}
 }
 motion.onclick=()=>{
@@ -137,13 +137,13 @@ setMotion();
 let ac,master,windGain,windPan,windSource,buffers={}, enabled=false,wanted=read('port-sound-clean3')!=='off',launch=0,surf=0,scrollT=0,
  lastY=window.scrollY, lastScroll=performance.now(), windStop=0, gustPending=0,pendingTap=null;
 // 海鸥声在 flock.js（独立的一条总线）；这里只管海浪、风和开关
-const boot=performance.now(), mix=.39, clips=['sea0','sea1','sea2','wind'], flock=window.Flock;
+const boot=performance.now(), mix=.39, clips=['sea0','sea1','sea2','wind'], flock=window.Flock||{level(){},attach(){},load:async()=>false,start(){},stop(){}}; // 海鸥声的脚本没载到时，海浪和风照常
 const fade=(v,tc)=>{if(!ac)return;master.gain.setTargetAtTime(v*mix,ac.currentTime,tc);flock.level(v,tc)};
 const fetches={};
 // 系统关了动画的人看到的是安静版，告诉他去哪开，只说一次
-if(root.dataset.anim==='calm'&&!read('port-motion-hint')){setTimeout(()=>{if(root.dataset.anim!=='calm')return;status.textContent=t('你的系统关了动画效果，点「开启动效」看完整版','Animations are off on your system. Turn motion on here.');setTimeout(()=>{if(root.dataset.anim==='calm')status.textContent='';save('port-motion-hint','1');},9000);},1800);}
+if(root.dataset.anim==='calm'&&!read('port-motion-hint')){setTimeout(()=>{if(root.dataset.anim!=='calm')return;status.textContent=t('你的系统关了动画效果，点「开启动效」看完整版','Animations are off on your system. Turn motion on here.','Tu sistema tiene las animaciones desactivadas. Actívalas aquí.');setTimeout(()=>{if(root.dataset.anim==='calm')status.textContent='';save('port-motion-hint','1');},9000);},1800);}
 function drawSound(){
- sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?t('关掉环境声','Turn sound off'):t('开启环境声','Turn sound on');
+ sound.setAttribute('aria-pressed',String(enabled));sound.textContent=enabled?t('关掉环境声','Turn sound off','Quitar sonido'):t('开启环境声','Turn sound on','Activar sonido');
 }
 function ready(name){
  if(!fetches[name])fetches[name]=fetch(BASE+'night/'+name+'.mp3?v=g2').then(r=>{if(!r.ok)throw Error(name);return r.arrayBuffer()}).then(raw=>ac.decodeAudioData(raw)).then(buf=>(buffers[name]=buf)).catch(()=>(buffers[name]={url:BASE+'night/'+name+'.mp3?v=g2'}));
@@ -151,7 +151,7 @@ function ready(name){
 }
 async function openAudio(manual=false){
  const Context=window.AudioContext||window.webkitAudioContext;
- if(!Context){status.textContent=t('这个浏览器不支持互动环境声。','This browser does not support interactive audio.');return;}
+ if(!Context){status.textContent=t('这个浏览器不支持互动环境声。','This browser does not support interactive audio.','Este navegador no admite sonido interactivo.');return;}
  wanted=true;
  if(!ac){
   ac=new Context();
@@ -170,7 +170,7 @@ async function openAudio(manual=false){
     fade($('.feature audio')?.paused===false?0:1,.18);
     openedAt=performance.now();
     setTimeout(()=>clips.forEach(ready),1200);
-    if(!(await flock.load())&&token===launch)status.textContent=t('海鸥的录音没载下来，刷新再试。','The gull recordings did not load. Try refreshing.');
+    if(!(await flock.load())&&token===launch)status.textContent=t('海鸥的录音没载下来，刷新再试。','The gull recordings did not load. Try refreshing.','Las gaviotas no se cargaron. Recarga la página.');
     if(token!==launch||!enabled)return;
     // 首屏那只在的话由它先开口，远处再接；不在就远处自己起头
     flock.start(1.1);
@@ -178,7 +178,7 @@ async function openAudio(manual=false){
     if(pendingTap&&performance.now()-pendingTap.ts<900&&performance.now()-boot>2200)waveSound(pendingTap.x,true);
     pendingTap=null;
    }
- }catch{if(manual)status.textContent=t('没能开启声音，请再点一下。','Audio didn’t start. Please tap again.');}
+ }catch{if(manual)status.textContent=t('没能开启声音，请再点一下。','Audio didn’t start. Please tap again.','El sonido no arrancó. Toca otra vez.');}
 }
 function stopAudio(retry=false){
  enabled=false;launch++;drawSound();clearTimeout(windStop);flock.stop();

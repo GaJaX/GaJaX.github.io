@@ -51,7 +51,7 @@ footer{flex-direction:column;gap:16px;margin-top:50px}
 <script>
 (() => {
 const { esc, toast } = KIT, $ = s => document.querySelector(s);
-let lang = KIT.lang === 'en' ? 'en' : 'zh', page = 'post', cur = 'tie', q = '';
+let lang = KIT.site, page = 'post', cur = 'tie', q = '';
 const UI = {
   zh: { tag: '拉科鲁尼亚中国学生的办事指南', menu: ['首页', '办事指南', '答疑登记', '关于'], search: '搜索…', go: '搜索', by: '作者', rev: '核对人', upd: '最后更新', revs: '修订版本', ft: '学生志愿者维护 · 非官方 · 办事以官方最新要求为准', res: '搜索结果：', none: '没有找到。换个词试试，或者去「答疑登记」提问。', rh: ['时间', '修改人', '说明', '对比', '当前'], ask: '留下问题，值班志愿者两天内回复。不要写证件号和手机号。', cat: '分类', qq: '问题', send: '提交', tbl: '答疑登记表', srch: '搜索：',
     nw: '＋ 新建', ed: '✎ 编辑文章', hi: '你好，jax', pw: '由 WordPress 强力驱动', vol: '志愿者 ', th: ['编号', '日期', '分类', '问题', '值班', '状态'], st: ['新提交', '已分配', '处理中', '已回复', '已回访'], cats: ['TIE', 'Padrón', '医保', '邮箱', '银行', '其他'],

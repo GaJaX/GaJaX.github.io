@@ -269,7 +269,7 @@ function bindSearch() {
   $('fMore').onclick = () => $('moreBox').classList.toggle('on');
   $('fMax').oninput = e => $('fMaxV').textContent = '≤ € ' + e.target.value;
   const read = () => { F.loc = $('fLoc').value; F.cat = $('fCat').value; F.max = +$('fMax').value; F.am = [...document.querySelectorAll('#moreBox input:checked')].map(c => c.value); };
-  $('fGo').onclick = () => { read(); if (location.hash === '#/list') route(); else location.hash = '#/list'; };
+  $('fGo').onclick = () => { read(); if (location.hash === '#/list') route(); else KIT.go('#/list'); };
   $('fReset').onclick = () => { F = { loc: '', cat: '', max: 800, am: [], sort: F.sort }; if (/list|map|search/.test(location.hash)) route(); else bindSearch(); };
 }
 const filtered = () => {
@@ -318,7 +318,7 @@ function drawMap(city) {
     e.stopPropagation(); const l = L.find(x => x.id === g.dataset.id), box = document.getElementById('map'), r = box.getBoundingClientRect();
     document.querySelector('#map .pop')?.remove();
     const p = document.createElement('div'); p.className = 'pop'; p.style.left = l.map[0] / 1000 * r.width + 'px'; p.style.top = (l.map[1] - 34) / 430 * r.height + 'px';
-    p.innerHTML = `${photo(l)}</div><div><b>${esc(P3(l.title))}</b><span>€ ${l.price}</span></div>`; p.onclick = () => location.hash = '#/l/' + l.id; box.append(p);
+    p.innerHTML = `${photo(l)}</div><div><b>${esc(P3(l.title))}</b><span>€ ${l.price}</span></div>`; p.onclick = () => KIT.go('#/l/' + l.id); box.append(p);
   });
 }
 function detail(id) {
@@ -385,7 +385,7 @@ function route() {
 }
 function setLang(l) { LG = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : l; document.body.classList.toggle('zh', l === 'zh'); document.title = l === 'zh' ? 'Habitake – 选择您理想的栖息地' : 'Habitake – Choose your ideal habitat'; }
 document.addEventListener('click', e => {
-  const go = e.target.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
+  const go = e.target.closest('[data-go]'); if (go) { KIT.go(go.dataset.go); return; }
   const lg = document.getElementById('lang');
   if (e.target.closest('#lang>button')) { lg.classList.toggle('on'); return; }
   const lb = e.target.closest('#lang .sub button'); if (lb) { setLang(lb.dataset.l); lg.classList.remove('on'); const y = scrollY; route(); scrollTo({ top: y, behavior: 'instant' }); return; }
@@ -404,7 +404,7 @@ document.addEventListener('click', e => {
 document.getElementById('mdl').onclick = e => { if (e.target.id === 'mdl') e.target.classList.remove('on'); };
 document.getElementById('chat').onclick = () => { const p = document.getElementById('chatp'); p.innerHTML = `<div class="h">Habitake<small>${t('chatS')}</small></div><div class="b"><div>${t('chat1')}</div><div>${t('chat2')}</div><input disabled placeholder="${t('chatIn')}"></div>`; p.classList.toggle('on'); };
 addEventListener('hashchange', route);
-setLang(KIT.lang === 'en' ? 'en' : 'es');
+setLang(KIT.site === 'en' ? 'en' : 'es');
 route();
 })();
 </script>

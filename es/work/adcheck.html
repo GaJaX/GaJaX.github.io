@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chequeo de anuncios · Jax</title><meta name="description" content="Arrastra un anuncio vertical y te dice al momento cuánto tarda en hablar, si suena lo suficiente, si el ritmo aguanta y si la plataforma va a tapar tu botón.">
+<script>(()=>{let m;try{m=localStorage.getItem('port-motion-clean3')}catch{}document.documentElement.dataset.anim=m==='on'||m==='off'?m:matchMedia('(prefers-reduced-motion: reduce)').matches?'calm':'on';
+addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(document.documentElement.dataset.anim!=='on')return v.skipTransition();
+const u=window.navigation&&navigation.activation&&navigation.activation.from&&navigation.activation.from.url,m=/work\/([\w-]+)\.html/.exec(u||''),c=m&&document.querySelector('[data-slug="'+m[1]+'"]'),b=c&&c.getBoundingClientRect();
+if(c&&b.bottom>0&&b.top<innerHeight){const s=c.querySelector('.wc-shot,.mc-shot'),h=c.querySelector('h3');c.classList.add('arrived','settled');s.style.viewTransitionName='shot';h.style.viewTransitionName='case-title';v.finished.finally(()=>{s.style.viewTransitionName=h.style.viewTransitionName=''})}})})()</script>
+<meta name="theme-color" content="#111114"><meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://gajax.github.io/es/work/adcheck.html"><link rel="alternate" hreflang="zh-CN" href="https://gajax.github.io/work/adcheck.html"><link rel="alternate" hreflang="en" href="https://gajax.github.io/en/work/adcheck.html"><link rel="alternate" hreflang="es" href="https://gajax.github.io/es/work/adcheck.html"><link rel="alternate" hreflang="x-default" href="https://gajax.github.io/work/adcheck.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Jax"><meta property="og:url" content="https://gajax.github.io/es/work/adcheck.html"><meta property="og:title" content="Chequeo de anuncios · Jax"><meta property="og:description" content="Arrastra un anuncio vertical y te dice al momento cuánto tarda en hablar, si suena lo suficiente, si el ritmo aguanta y si la plataforma va a tapar tu botón."><meta property="og:image" content="https://gajax.github.io/assets/og.jpg?v=11"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml"><link rel="icon" href="../../assets/icon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../../assets/icon-180.png">
+<link rel="preload" href="../../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=11">
+<link rel="stylesheet" href="../../apps/adcheck/adcheck.css?v=11"><script type="module" src="../../apps/adcheck/adcheck.js?v=11"></script>
+<script src="../../assets/site.js?v=11" defer></script></head>
+<body class="case case-tool"><a class="skip" href="#main">Ir al contenido</a>
+<header class="bar"><a class="mark" href="../../es/index.html" aria-label="Jax"><span class="mark-j">jax</span><span class="mark-dot">.</span></a>
+<nav class="nav" aria-label="Principal"><a href="../../es/index.html#work">Trabajos</a><a href="../../es/contact.html">Contacto</a><a class="lang" href="../../work/adcheck.html" lang="zh-CN" hreflang="zh-CN">中文</a><a class="lang" href="../../en/work/adcheck.html" lang="en" hreflang="en">EN</a></nav></header>
+<main id="main" class="case-main">
+<header class="case-head wrap" id="top">
+ <a class="back" href="../../es/index.html#p-adcheck" data-back>← Todos los trabajos</a>
+ <p class="case-num"><span>03</span> / 12</p>
+ <h1>Chequeo de anuncios</h1>
+ <p class="case-line">Arrastra un anuncio vertical y te dice al momento cuánto tarda en hablar, si suena lo suficiente, si el ritmo aguanta y si la plataforma va a tapar tu botón.</p>
+ 
+</header>
+<section class="stage stage-tool" aria-label="Herramienta real · no se sube nada">
+ <div class="stage-bar wrap"><span class="chip live"><i></i>Herramienta real · no se sube nada</span><span class="stage-hint">Arrastra tu propio video.</span></div>
+ <div class="stage-in"><div class="ac" data-adcheck><noscript>Esta herramienta necesita JavaScript.</noscript></div></div>
+</section>
+<section class="flow wrap" data-reveal aria-labelledby="flow-t"><h2 id="flow-t">Cómo funciona</h2><ol style="--n:5"><li class="by-me"><i>Persona</i><span>Arrastras un video</span></li><li class="by-sys"><i>Código</i><span>Separa cuadros y sonido</span></li><li class="by-ai"><i>IA</i><span>Encuentra la primera voz</span></li><li class="by-sys"><i>Código</i><span>Mide volumen y cortes, y los compara con cada plataforma</span></li><li class="by-me"><i>Persona</i><span>Miras la zona segura y decides</span></li></ol></section>
+<div class="case-body wrap">
+ <article class="story">
+  <section data-reveal><h2>Por qué</h2><p>Muchos anuncios se devuelven por lo mismo: tardan en hablar, suenan bajo o la plataforma tapa el botón. Para eso no hace falta esperar a que alguien los revise.</p></section>
+  <section data-reveal><h2>Qué hice</h2><ul class="ticks"><li>Convertí en herramienta la parte medible de una guía de producción: primera voz, inicio en negro, volumen, distorsión, ritmo, formato y archivo.</li><li>Lo que no puede medir, no se lo inventa: para subtítulos y botones marca la zona segura y decides tú.</li><li>No solo señala, también arregla: haz clic y salta a ese segundo, escucha el volumen corregido y copia el comando.</li><li>Acepta varios videos a la vez y exporta una tabla. El volumen está contrastado con ffmpeg y coincide.</li></ul></section>
+  <section class="about-demo" data-reveal><h2>Sobre esta herramienta</h2><p>Los requisitos salen de las páginas oficiales de TikTok, Meta y Google, revisadas en diciembre de 2026. Los −14 LUFS y los límites de ritmo son referencias del sector, no normas; la zona segura de TikTok solo se publica como plantilla, así que es aproximada. Programado con herramientas de IA. El seguro de papas es ficticio.</p></section>
+ </article>
+ <aside class="try" data-reveal><h2>Para probar</h2><ol><li>Mira el que tiene fallos y luego el corregido</li><li>Haz clic en una línea para ir a ese segundo</li><li>Pulsa «Oír corregido»</li><li>Arrastra un anuncio tuyo</li></ol></aside>
+</div><div class="wrap"><dl class="case-meta"><div><dt>Cuándo</dt><dd>Dic 2026</dd></div><div><dt>Papel</dt><dd>Desarrollo propio</dd></div><div><dt>Dónde</dt><dd>Herramienta abierta · funciona aquí mismo</dd></div><div><dt>Con qué</dt><dd>WebCodecs · EBU R128 · Silero VAD · JavaScript</dd></div></dl></div>
+<nav class="pager wrap" aria-label="Más trabajos">
+ <a class="pg prev" href="../../es/work/agent.html"><span>← Anterior</span><strong>Flujo de video con agentes de IA</strong></a>
+ <a class="pg next" href="../../es/work/soundatlas.html"><span>Siguiente →</span><strong>SoundAtlas</strong></a>
+</nav>
+</main><footer class="foot"><div class="foot-in"><span class="foot-name">Jax <i>/</i> Jixin Guo</span><span class="foot-links"><a href="../../night/credits.html">Mapa © colaboradores de OpenStreetMap · créditos de sonido</a><a href="https://github.com/GaJaX" rel="me">GitHub</a><a href="#top" data-top>Volver arriba ↑</a></span></div></footer></body></html>

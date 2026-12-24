@@ -1,15 +1,26 @@
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const en = document.documentElement.lang === 'en';
+const LG = document.documentElement.lang.slice(0, 2), T = (zh, e, s) => LG === 'zh' ? zh : LG === 'es' ? s ?? e : e;
 const root = document.documentElement, moving = () => root.dataset.anim === 'on'; // 动效档位，见 site.css
 
 // 顶栏：离开首屏后加底
 const onScroll = () => document.body.classList.toggle('scrolled', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-// 逐块进场：同一批进入视口的按上下顺序错开
-if ('IntersectionObserver' in window && moving()) {
+// 返回：前面有首页就真的「后退」过去，停在离开时的位置；没有（直接打开的项目页）才走链接，落到首页对应的那张卡
+$$('a[data-back]').forEach(a => a.addEventListener('click', e => {
+  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const path = u => { try { const x = new URL(u); return x.origin + x.pathname.replace(/index\.html$/, ''); } catch { return ''; } }, home = path(a.href), nv = window.navigation;
+  if (nv?.entries && nv.currentEntry) {
+    const hit = nv.entries().slice(0, nv.currentEntry.index).reverse().find(x => path(x.url) === home);
+    if (hit) { e.preventDefault(); nv.traverseTo(hit.key); }
+  } else if (path(document.referrer) === home) { e.preventDefault(); history.back(); }
+}));
+
+// 逐块进场：同一批进入视口的按上下顺序错开。后退回来、或者直接落到某张卡的，不再从头播一遍
+const returning = performance.getEntriesByType?.('navigation')[0]?.type === 'back_forward' || /^#p-/.test(location.hash);
+if ('IntersectionObserver' in window && moving() && !returning) {
   document.body.classList.add('reveal-ready');
   const io = new IntersectionObserver(recs => {
     recs.filter(r => r.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((r, i) => {
@@ -23,9 +34,9 @@ if ('IntersectionObserver' in window && moving()) {
 // 从首页点进项目页：被点的那张截图和标题直接变成下一页的界面和大标题（浏览器不支持就是普通跳转）
 addEventListener('pageswap', e => {
   if (!e.viewTransition) return; if (!moving()) return e.viewTransition.skipTransition();
-  const m = /work\/([\w-]+)\.html/.exec(e.activation?.entry?.url || ''), c = m && $(`.work-card[data-slug="${m[1]}"]`); if (!c) return;
+  const m = /work\/([\w-]+)\.html/.exec(e.activation?.entry?.url || ''), c = m && $(`[data-slug="${m[1]}"]`); if (!c) return;
   const b = c.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) return;
-  const s = $('.wc-shot', c), h = $('h3', c); s.style.transform = 'none'; s.style.viewTransitionName = 'shot'; h.style.viewTransitionName = 'case-title';
+  const s = $('.wc-shot,.mc-shot', c), h = $('h3', c); s.style.transform = 'none'; s.style.viewTransitionName = 'shot'; h.style.viewTransitionName = 'case-title';
   e.viewTransition.finished.finally(() => { s.style.transform = s.style.viewTransitionName = h.style.viewTransitionName = ''; });
 });
 
@@ -81,7 +92,7 @@ if (audio && controls) {
 $$('.viewport').forEach(vp => {
   const frame = $('iframe', vp), src = frame.getAttribute('src'), W = +vp.dataset.vw, H = +vp.dataset.vh;
     const fb = document.createElement('div'); fb.className = 'vp-fallback';
-  fb.innerHTML = `<img src="${vp.dataset.shot}" alt="" loading="lazy"><a href="${src}" target="_blank" rel="noopener">${en ? 'Open the recreation' : '打开界面复现'} ↗</a>`;
+  fb.innerHTML = `<img src="${vp.dataset.shot}" alt="" loading="lazy"><a href="${src}" target="_blank" rel="noopener">${T('打开界面复现', 'Open the recreation', 'Abrir la reconstrucción')} ↗</a>`;
   vp.append(fb);
   frame.removeAttribute('src');
   let loaded = false;
@@ -120,7 +131,6 @@ const store = {
 };
 
 // ---------- 笔记：看起来有东西，但谁来都验证失败 ----------
-const T = (zh, e) => en ? e : zh;
 function notesForm() {
   const f = document.createElement('form'); f.className = 'lock-form'; f.noValidate = true;
   f.innerHTML = `<label class="field"><span>${T('访问密码', 'Password')}</span><input name="pw" type="password" autocomplete="off"></label>
