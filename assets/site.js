@@ -224,4 +224,19 @@ if (gate) {
     });
   }
 }
+
+// ---------- App 录屏：自己的播放键，不让浏览器的控制条压在 App 的按钮上 ----------
+document.querySelectorAll('[data-reel]').forEach(fig => {
+  const v = fig.querySelector('video'), scr = fig.querySelector('.screen'), d = fig.dataset; if (!v || !scr) return;
+  const b = document.createElement('button'), r = document.createElement('input');
+  b.type = 'button'; b.className = 'reel-play'; b.innerHTML = '<i aria-hidden="true"></i>';
+  r.type = 'range'; r.className = 'reel-seek'; r.min = 0; r.max = 1000; r.value = 0; r.setAttribute('aria-label', d.lSeek);
+  v.controls = false; v.tabIndex = -1; scr.append(b); scr.after(r);
+  const draw = () => { const on = !v.paused && !v.ended; fig.classList.toggle('on', on); b.setAttribute('aria-label', on ? d.lPause : d.lPlay); };
+  const pos = () => { const k = v.duration ? v.currentTime / v.duration : 0; if (!r.matches(':active')) r.value = k * 1000; r.style.setProperty('--k', r.value / 10 + '%'); };
+  b.onclick = () => { if (v.paused || v.ended) { document.querySelectorAll('audio,video').forEach(m => m !== v && m.pause()); v.play().catch(() => {}); } else v.pause(); };
+  r.oninput = () => { r.style.setProperty('--k', r.value / 10 + '%'); const go = () => { v.currentTime = r.value / 1000 * v.duration; }; if (v.duration) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); v.preload = 'metadata'; v.load(); } };
+  ['play', 'pause', 'ended'].forEach(e => v.addEventListener(e, draw)); v.addEventListener('timeupdate', pos); v.addEventListener('ended', () => { v.currentTime = 0; }); draw();
+});
+document.querySelectorAll('audio').forEach(a => a.addEventListener('play', () => document.querySelectorAll('[data-reel] video').forEach(v => v.pause())));
 })();
