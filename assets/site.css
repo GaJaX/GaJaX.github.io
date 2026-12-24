@@ -454,7 +454,7 @@ html[data-anim=calm] .night-tools [data-motion]{box-shadow:inset 0 0 0 1px #efbf
 .long:has(.app-show) .prose>p,.long:has(.app-show) .prose>h2,.long:has(.app-show) .prose>blockquote,.long:has(.app-show) .prose>figure{max-width:760px}
 .app-show{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:start;margin-top:22px}
 .app-video{margin:0;position:sticky;top:96px}
-.app-video video{display:block;width:100%;height:auto;aspect-ratio:540/1176;border-radius:30px;border:1px solid var(--line2);background:#16161a;box-shadow:0 24px 60px #0008}
+.app-video video{display:block;width:100%;height:auto;aspect-ratio:584/1266;border-radius:30px;border:1px solid var(--line2);background:#16161a;box-shadow:0 24px 60px #0008}
 .app-video .screen{position:relative}
 .reel-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;padding:0;border:0;border-radius:30px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .reel-play:focus-visible{border-radius:30px;outline-offset:4px}
