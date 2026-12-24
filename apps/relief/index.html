@@ -51,9 +51,11 @@ const R = rng(2022);
 const SUR = '王李张刘陈杨黄赵周吴徐孙马朱胡郭何林高罗'.split('');
 const CAMP = ['Elviña', 'Zapateira', 'Riazor', 'Oza', 'Ferrol'];
 const ST = ['待发放', '已发放', '已签收', '联系不上'];
-let rows = Array.from({ length: 42 }, (_, i) => ({ id: i, n: SUR[Math.floor(R() * SUR.length)] + '*' + (R() < .3 ? '*' : ''), sc: R() < .8 ? 'UDC' : (R() < .5 ? 'USC' : 'UVigo'), c: CAMP[Math.floor(R() * (R() < .85 ? 3 : 5))], w: R() < .78 ? '自取' : '邮寄', t: `01-${String(10 + Math.floor(i / 4)).padStart(2, '0')} ${String(9 + Math.floor(R() * 13)).padStart(2, '0')}:${String(Math.floor(R() * 60)).padStart(2, '0')}`, s: R() < .55 ? 2 : R() < .6 ? 1 : R() < .8 ? 0 : 3, nw: 0 }));
+let rows = Array.from({ length: 42 }, (_, i) => ({ id: i, n: SUR[Math.floor(R() * SUR.length)] + (R() < .3 ? 'xx' : 'x'), sc: R() < .8 ? 'UDC' : (R() < .5 ? 'USC' : 'UVigo'), c: CAMP[Math.floor(R() * (R() < .85 ? 3 : 5))], w: R() < .78 ? '自取' : '邮寄', t: `01-${String(10 + Math.floor(i / 4)).padStart(2, '0')} ${String(9 + Math.floor(R() * 13)).padStart(2, '0')}:${String(Math.floor(R() * 60)).padStart(2, '0')}`, s: R() < .55 ? 2 : R() < .6 ? 1 : R() < .8 ? 0 : 3, nw: 0 }));
 // 判重用的是问卷里的完整姓名（这里用 id 代替），表里只显示打码后的姓
 rows[17].id = rows[5].id; rows[17].n = rows[5].n; rows[17].c = rows[5].c; rows[31].id = rows[22].id; rows[31].n = rows[22].n; rows[31].c = rows[22].c;
+// Ferrol 校区一共四个人
+{ const st = [2, 2, 1, 2], at = ['01-11 19:42', '01-13 12:08', '01-15 21:30', '01-17 10:16']; rows = rows.filter(r => r.c !== 'Ferrol').concat(['郭', '蔡', '何', '李'].map((x, i) => ({ id: 900 + i, n: x + 'xx', sc: 'UDC', c: 'Ferrol', w: i === 2 ? '邮寄' : '自取', t: at[i], s: st[i], nw: 0 }))).sort((a, b) => (a.t < b.t ? -1 : 1)); }
 let filt = -1, tab = 2;
 const COLS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'];
 const W = [44, 70, 64, 84, 110, 74, 96, 92, 170];
@@ -74,7 +76,7 @@ function draw() {
 $('#grid').onclick = e => { const td = e.target.closest('td[data-c]'); if (!td) return; document.querySelectorAll('td.sel').forEach(x => x.classList.remove('sel')); td.classList.add('sel'); $('#cn').textContent = td.dataset.c; $('#cf').innerHTML = '<em>fx</em>' + (td.dataset.f || td.textContent); };
 $('#grid').onchange = e => { const s = e.target.closest('select'); if (!s) return; rows[+s.dataset.i].s = +s.value; draw(); toast(`第 ${+s.dataset.i + 2} 行改为「${ST[+s.value]}」，汇总已更新`); };
 $('#ffilter').onclick = () => { filt = filt === 3 ? -1 : filt + 1; draw(); toast(filt < 0 ? '已清除筛选' : `筛选：状态 = ${ST[filt]}`); };
-$('#sub').onclick = () => { const n = $('#fn').value.trim(); if (!n) return toast('姓名必填'); rows.forEach(r => r.nw = 0); rows.push({ id: 'new' + rows.length, n: n[0] + '*', sc: $('#fs').value, c: $('#fp').value, w: document.querySelector('input[name=w]:checked').value, t: '01-23 22:4' + (rows.length % 10), s: 0, nw: 1 }); $('#fn').value = ''; filt = -1; draw(); $('#grid').scrollTop = 1e6; toast('问卷已同步到表格第 ' + (rows.length + 1) + ' 行'); };
+$('#sub').onclick = () => { const n = $('#fn').value.trim(); if (!n) return toast('姓名必填'); rows.forEach(r => r.nw = 0); rows.push({ id: 'new' + rows.length, n: n[0] + 'x'.repeat(Math.max(1, Math.min(2, [...n].length - 1))), sc: $('#fs').value, c: $('#fp').value, w: document.querySelector('input[name=w]:checked').value, t: '01-23 22:4' + (rows.length % 10), s: 0, nw: 1 }); $('#fn').value = ''; filt = -1; draw(); $('#grid').scrollTop = 1e6; toast('问卷已同步到表格第 ' + (rows.length + 1) + ' 行'); };
 $('#tabs').onclick = e => { const s = e.target.closest('span'); if (!s) return; const i = [...$('#tabs').children].indexOf(s); if (i !== 2) return toast(i === 3 ? '汇总页：三批合计 400+ 份（演示只做了第 3 批）' : '演示只做了第 3 批'); };
 draw();
 })();
